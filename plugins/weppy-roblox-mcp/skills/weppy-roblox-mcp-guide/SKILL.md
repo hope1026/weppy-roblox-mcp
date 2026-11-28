@@ -1,6 +1,6 @@
 ---
 name: weppy-roblox-mcp-guide
-description: Use when controlling Roblox Studio through WEPPY Roblox MCP, choosing MCP tool actions, selecting among multiple connected Studio targets, creating or checking UI Studio interfaces, running playtests, inspecting logs, or verifying direct Studio workflows.
+description: Use when controlling Roblox Studio through WEPPY Roblox MCP, choosing MCP tool actions, selecting among multiple connected Studio targets, creating or checking UI Studio interfaces, running playtests, inspecting logs, verifying direct Studio workflows, or building or reviewing Roblox chat and player-written text visible to other players.
 ---
 
 # WEPPY Roblox MCP Guide
@@ -13,11 +13,12 @@ Use this skill to operate Roblox Studio through WEPPY Roblox MCP with the right 
 
 1. Check connection, tier, and connected Studio targets before mutating Studio. Use Basic-safe status actions first when available.
 2. If more than one Studio target is connected, read `references/multi-studio-routing.md`, select one target, and keep its selector on related calls.
-3. Choose the narrowest MCP action that matches the request. Read `references/mcp-actions.md` for exact action names, params, tier, route, and aliases.
-4. For UI work, consult `references/ui-studio.md` for optional planning/review and authorized creation/repair. Briefs and visual review are design aids, not approval gates. Keep observed facts, official platform guidance, and AI recommendations distinct. For world, character, and UI presentation choices, consider the available `weppy-roblox-game-presentation-guide`.
-5. For play mode, test scripts, logs, or dashboard reports, use `references/playtest.md`.
-6. Prefer purpose-built tools over `execute_luau`. Use arbitrary Luau only when no typed action covers the request.
-7. After mutating Studio, verify with a readback action, preview/check, logs, or playtest output depending on the workflow.
+3. When creating, editing, or reviewing player-to-player chat or player-written text visible to others, read `references/chat-and-player-text.md` before designing or changing the feature.
+4. Choose the narrowest MCP action that matches the request. Read `references/mcp-actions.md` for exact action names, params, tier, route, and aliases.
+5. For UI work, consult `references/ui-studio.md` for optional planning/review and authorized creation/repair. Briefs and visual review are design aids, not approval gates. Keep observed facts, official platform guidance, and AI recommendations distinct. For world, character, and UI presentation choices, consider the available `weppy-roblox-game-presentation-guide`.
+6. For play mode, test scripts, logs, or dashboard reports, use `references/playtest.md`.
+7. Prefer purpose-built tools over `execute_luau`. Use arbitrary Luau only when no typed action covers the request.
+8. After mutating Studio, verify with a readback action, preview/check, logs, or playtest output depending on the workflow.
 
 ## References
 
@@ -25,6 +26,7 @@ Use this skill to operate Roblox Studio through WEPPY Roblox MCP with the right 
 - `references/multi-studio-routing.md`: deterministic target selection and selector precedence.
 - `references/ui-studio.md`: UI Studio design brief, create/update, preview, and Design Check loop.
 - `references/playtest.md`: playtest controls, automated test runner, logs, and screenshot limitations.
+- `references/chat-and-player-text.md`: Roblox chat requirements, filtering and rate limits for editable text, and custom chat compatibility testing.
 
 ## Guardrails
 

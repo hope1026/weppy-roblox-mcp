@@ -187,7 +187,7 @@ Open **Before publishing** from the Playtest page header for a plain-language re
 - "Check that the HUD appears and the selected card activates after input."
 - "Validate that the script I just changed runs without errors in Playtest."
 
-Run mode is reserved for an explicitly requested server-only check. Raw Luau remains available as an advanced explicit opt-in for diagnostics that do not fit the structured steps. Play-mode screenshot capture is not supported; UI structure, geometry, input delivery, activation, and server observations are recorded instead. Reports stay local, existing Raw Luau reports remain readable, and no setting change is required.
+Run mode is reserved for an explicitly requested server-only check. Raw Luau remains available as an advanced explicit opt-in for diagnostics that do not fit the structured steps. WEPPY prefers the official Studio MCP for Play captures. With it turned off, WEPPY can take Play screenshots and, on supported systems, record world-only footage. For video that includes game UI, turn on **Enable Studio as MCP server** in Studio under **Assistant Settings → MCP Servers**. Request the capture as part of the structured run and open it from **Dashboard → Playtest → Automated Test Results**. Reports and captures stay local, and existing Raw Luau reports remain readable.
 
 ![WEPPY Playtest Dashboard - Live test controls and runtime values](https://raw.githubusercontent.com/hope1026/weppy-roblox-mcp/main/docs/assets/screenshots/dashboard/dashboard_playtest.png)
 
@@ -199,7 +199,7 @@ The WEPPY AI Agent Plugin also provides game presentation guidance for worlds, c
 
 UI reviews distinguish observed overlap, Roblox guidance, and AI suggestions. Unavailable control geometry stays unverified. Recommendations respect your chosen design; changes follow the scope you requested.
 
-For UI created by LocalScripts, UI Studio distinguishes Edit `StarterGui` from a structured Play Client `PlayerGui` observation. If runtime UI has not been reviewed, it reports that missing evidence instead of assuming the game has no UI. Play-mode screenshots remain unsupported, so semantic runtime checks and visual screenshot review stay separate.
+For UI created by LocalScripts, UI Studio distinguishes Edit `StarterGui` from a structured Play Client `PlayerGui` observation. If runtime UI has not been reviewed, it reports that missing evidence instead of assuming the game has no UI. Semantic runtime checks and visual screenshots provide separate evidence. For Play screenshots, open the result of a structured Playtest that requested capture.
 
 - Start from your request and existing game, with optional guidance for purpose, target devices, and visual direction
 - Create or refine game-style menus, HUDs, buttons, labels, image panels, and other Roblox UI elements directly in Studio

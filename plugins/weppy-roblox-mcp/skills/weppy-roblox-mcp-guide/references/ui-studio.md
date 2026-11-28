@@ -48,7 +48,7 @@ If an asset swap has little visible effect, identify whether the requested chang
 
 Keep input disabled on decorative layers without disabling containers that host actual buttons. When a visible control fails to activate in Play, check the control, its ancestors' `Interactable` state and overlapping surfaces before rerunning input.
 
-Set `reviewContext` from actual evidence. `interactionStatesReviewed` covers only reviewed hover, focus, pressed, and disclosure states; `gameplayContextReviewed` needs representative gameplay or a reviewable gameplay focal region. Leave unreviewed coverage false. Play semantic snapshots are not Play screenshots; preserve `play_screenshot_unsupported`, partial trees and unavailable backgrounds.
+Set `reviewContext` from actual evidence. `interactionStatesReviewed` covers only reviewed hover, focus, pressed, and disclosure states; `gameplayContextReviewed` needs representative gameplay or a reviewable gameplay focal region. Leave unreviewed coverage false. Treat Play semantic snapshots as structure evidence. Review a Play screenshot in the captured test result when available, and preserve partial trees and unavailable backgrounds.
 
 Read these results separately:
 

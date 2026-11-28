@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.19.0] - 2026-11-28
+
+### Added
+
+- **Watch and interact with a playtest** — Ask your AI to click a button, press a key or type into a game input field during a Pro playtest. It can check the next screen and game state to see how the game responded.
+- **Review playtest captures** — Open a saved report in the Dashboard to inspect screenshots and play short recordings. The report shows the available recording details, including whether it covers the game UI or only the 3D world. WEPPY can capture screenshots directly and supports 3D-world recordings on macOS.
+- **Preview Pro reports and UI Studio in Basic** — Explore an inventory screen, select elements to locate them in the capture, and compare changes. Open the sample playtest report to see how input checks and capture results appear.
+- **Check chat setup before publishing** — The Dashboard’s playtest publishing guide includes Roblox chat setup guidance.
+
+## [2.18.3] - 2026-11-28
+
+### Features
+
+- **Publish Roblox reward codes from WEPPY MCP** — Ask for help creating a Share Link in Creator Dashboard or a developer menu. Review the reward post and its current Spark cost before publishing.
+- **Include translations with community posts** — Review and submit translated text with a game introduction, tip, issue, or reward post.
+
 ## [2.18.2] - 2026-11-20
 
 ### Features

@@ -2902,7 +2902,7 @@ enable or disable Dashboard auto-open from the next MCP Server start.
 
 ## Tool: `manage_community`
 
-WEPPY community account, posts, comments and requested play participation.
+WEPPY community account, posts, game reward codes, comments and requested play participation.
 
 ### `manage_community.auth_status`
 
@@ -3078,6 +3078,7 @@ Save a private draft and return its command reference. Use get_draft with target
   - `support` - object - Reviewed issue fields matching category: bug uses steps/expected/actual; feature problem/desired; question install_method/blocked_step/attempted. Never guess unknown environment.
   - `attachmentIds` - array<string> - Reviewed issue attachment IDs. Omit to preserve existing links; [] removes links. Feedback posts only.
   - `clearSupport` - boolean - Explicitly remove structured issue metadata. Feedback only; cannot combine with support. Omit to preserve metadata.
+  - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
 
 ### `manage_community.draft_update`
 
@@ -3101,10 +3102,11 @@ draft update
   - `support` - object - Reviewed issue fields matching category: bug uses steps/expected/actual; feature problem/desired; question install_method/blocked_step/attempted. Never guess unknown environment.
   - `attachmentIds` - array<string> - Reviewed issue attachment IDs. Omit to preserve existing links; [] removes links. Feedback posts only.
   - `clearSupport` - boolean - Explicitly remove structured issue metadata. Feedback only; cannot combine with support. Omit to preserve metadata.
+  - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
 
 ### `manage_community.publish`
 
-Publish the reviewed draft on explicit user request. For games, quote first and confirm a nonzero Spark spend with the user; pass the matching revision, expected cost, and event. Do not approve changed costs automatically.
+Publish the reviewed draft on explicit user request. For games, quote first and confirm a nonzero Spark spend with the user; pass the matching revision, expected cost, and event. Do not approve changed costs automatically. Review the optional translations with the original. For games, save translations in the draft before quoting; for tips and issues, include any translated edits in the final publish request.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3124,6 +3126,8 @@ Publish the reviewed draft on explicit user request. For games, quote first and 
   - `support` - object - Reviewed issue fields matching category: bug uses steps/expected/actual; feature problem/desired; question install_method/blocked_step/attempted. Never guess unknown environment.
   - `attachmentIds` - array<string> - Reviewed issue attachment IDs. Omit to preserve existing links; [] removes links. Feedback posts only.
   - `clearSupport` - boolean - Explicitly remove structured issue metadata. Feedback only; cannot combine with support. Omit to preserve metadata.
+  - `sourceLanguage` - string - sourceLanguage
+  - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
 
 ### `manage_community.quote`
 
@@ -3359,6 +3363,73 @@ Prepare a local diagnostics ZIP only when needed to investigate a product issue.
 - Optional params:
   - `locale` - string - locale
 
+### `manage_community.reward_guide`
+
+Guide Share Link creation without signing in or changing the game. Omit issuanceMethod to ask Creator Dashboard or developer menu regardless of whether a menu exists. Optional developer testing is not a publication condition.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `issuanceMethod` - "creator_dashboard" | "developer_menu" - Choose this only after asking the developer. Omit to show both methods, even if a developer menu already exists.
+  - `locale` - string - locale
+
+### `manage_community.reward_preview`
+
+Preview an unpublished reward post with its current server Spark cost, deletion notice, and selected translations. Show these to the developer and keep the command ID for publication. This action does not publish.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `gameUrl` - string - Public Roblox /games/{PlaceId} URL, inferred from known conversation or read-only Studio context when possible. Ask the user only if the target or public link cannot be confirmed. A positive PlaceId alone does not prove public access.
+  - `commandId` - string - commandId
+  - `title` - string - title
+  - `rewardMethod` - "link" | "code" - Reward redemption method. Use link for an official Roblox Share Link or code as a fallback.
+  - `rewardValue` - string - The Roblox Share Link or exact in-game code supplied by the developer. Never invent a value.
+  - `benefits` - array<string> - Reward items, in display order. Each item may include a quantity.
+- Conditional required params:
+  - When `rewardMethod` is `"code"`:
+    - `codeLocation` - string - Actual in-game location where the player enters the code. Required for rewardMethod=code.
+- Optional params:
+  - `conditions` - string - Optional redemption requirements, such as once per account.
+  - `codeLocation` - string - Actual in-game location where the player enters the code. Required for rewardMethod=code.
+  - `endDate` - string - Optional end date as YYYY-MM-DD in Korea Standard Time.
+  - `sourceLanguage` - string - sourceLanguage
+  - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
+  - `locale` - string - locale
+
+### `manage_community.reward_publish`
+
+Publish the identical reviewed reward on explicit user request, with the same command ID, rewardPreviewId and expectedCost. If the approved cost or any contents change, preview again and ask the user to confirm. Reuse commandId if a result is uncertain.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `gameUrl` - string - Public Roblox /games/{PlaceId} URL, inferred from known conversation or read-only Studio context when possible. Ask the user only if the target or public link cannot be confirmed. A positive PlaceId alone does not prove public access.
+  - `commandId` - string - commandId
+  - `title` - string - title
+  - `rewardMethod` - "link" | "code" - Reward redemption method. Use link for an official Roblox Share Link or code as a fallback.
+  - `rewardValue` - string - The Roblox Share Link or exact in-game code supplied by the developer. Never invent a value.
+  - `benefits` - array<string> - Reward items, in display order. Each item may include a quantity.
+  - `rewardPreviewId` - string - The review ID returned by reward_preview for the identical post, command ID, account and confirmed Spark cost.
+  - `expectedCost` - integer - expectedCost
+- Conditional required params:
+  - When `rewardMethod` is `"code"`:
+    - `codeLocation` - string - Actual in-game location where the player enters the code. Required for rewardMethod=code.
+- Optional params:
+  - `conditions` - string - Optional redemption requirements, such as once per account.
+  - `codeLocation` - string - Actual in-game location where the player enters the code. Required for rewardMethod=code.
+  - `endDate` - string - Optional end date as YYYY-MM-DD in Korea Standard Time.
+  - `sourceLanguage` - string - sourceLanguage
+  - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
+  - `locale` - string - locale
+
 ## Tool: `system_info`
 
 System info: ping, connection status, usage tier, and read-only Studio preflight diagnostics. [PRO] place info and services list.
@@ -3580,14 +3651,14 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
 
 ### `manage_studio.test_session_start`
 
-Start a structured Play-default test session after complete preflight validation.
+Start a structured Play-default test session. Optional Play screenshots and video are saved with the Dashboard result using the best available supported capture path.
 
 - Tier: `pro`
 - Route: `internal`
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params:
-  - `scenario` - TestSessionScenario - Structured protocol v1 scenario. Mode defaults to play and clients defaults to one. Used by: test_session_start.
+  - `scenario` - TestSessionScenario - Structured protocol v1 scenario. Defaults to one Play client. Set visualCapture.screenshot or visualCapture.video only when requested or needed for visual evidence. Used by: test_session_start.
 - Optional params:
   - `idempotencyKey` - string - Optional idempotency key scoped to the pinned Studio target and normalized scenario. Used by: test_session_start.
   - `testProfile` - StudioTestProfile - Optional Player Emulator test profile patch. Used by: test_profile_set, play_start, test_session_start, run_test.
@@ -3798,6 +3869,52 @@ Execute one validated Action from an active Playtest profile without adding it t
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
+### `manage_studio.test_session_frame`
+
+Capture the current Play viewport as MCP image content during an await_input step.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Structured test session identifier returned by test_session_start. Used by: test_session_status, test_session_stop.
+  - `stepId` - string - ID of the active client await_input step.
+- Optional params: none
+
+### `manage_studio.test_session_input`
+
+Send one mouse, keyboard or text input to the active await_input step. Retry using the same requestId.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `unspecified`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Structured test session identifier returned by test_session_start. Used by: test_session_status, test_session_stop.
+  - `stepId` - string - ID of the active client await_input step.
+  - `requestId` - string - Semantic idempotency identity for one Action click. Reusing it with the same input returns the same result; different input is rejected. Used by: playtest_action_execute.
+  - `inputKind` - "click" | "mouseDown" | "mouseUp" | "keyTap" | "keyDown" | "keyUp" | "text" - Virtual input sent to the active Play client.
+- Optional params:
+  - `frameId` - string - Latest frame returned by test_session_frame, required for mouse input.
+  - `x` - number - Horizontal pixel in the referenced image, measured from its left edge.
+  - `y` - number - Vertical pixel in the referenced image, measured from its top edge.
+  - `keyCode` - string - Roblox KeyCode name, for example W or Space.
+  - `inputText` - string - Text for the focused game TextBox.
+
+### `manage_studio.test_session_continue`
+
+Release held input and finish this await_input step so the scenario can continue.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `unspecified`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Structured test session identifier returned by test_session_start. Used by: test_session_status, test_session_stop.
+  - `stepId` - string - ID of the active client await_input step.
+- Optional params: none
 
 ### `manage_studio.test_session_status`
 
