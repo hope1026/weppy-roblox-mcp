@@ -17,7 +17,7 @@ terrain, and more — inside a live Studio session.
 - Bidirectional project sync between Roblox Studio and local files (Pro)
 - Structured Playtest: ordinary checks use Play and record UI, input, and server evidence locally
 - Game presentation guidance: The WEPPY AI Agent Plugin offers adaptable suggestions for world, character, and UI composition, icon alignment, HUD readability, item tiers, stat comparisons, button states, and image parts. Layouts, imagery, and reviews are optional choices.
-- UI Studio: Design briefs and visual reviews are optional; missing review evidence stays unverified. Reviews separate observed facts, official Roblox guidance, and AI suggestions; recommendations are advisory and changes stay within the requested scope. AI creates in-game UI or analyzes existing Edit and Play Client UI; an unreviewed runtime is reported as missing evidence, and Play semantic checks remain separate from unsupported Play screenshots
+- UI Studio: Design briefs and visual reviews are optional; missing review evidence stays unverified. Reviews separate observed facts, official Roblox guidance, and AI suggestions; recommendations are advisory and changes stay within the requested scope. AI creates in-game UI or analyzes existing Edit and Play Client UI; an unreviewed runtime is reported as missing evidence, and Play semantic checks and optional Playtest captures provide separate evidence
 - Web dashboard: monitor AI actions, tool history, sync state, changelog, and multi-agent / multi-Studio Connection topology with Studio Targets at `http://localhost:3002`
 - Dashboard Place scope: published Place names and quick links; valid Place folders are available before the first Sync, with duplicates identified for review
 - Multi-place support (up to 5 places simultaneously)
@@ -94,9 +94,11 @@ through this guide.
 
 Run mode is for an explicitly requested server-only check. Raw Luau is an
 advanced explicit opt-in when a diagnostic does not fit the structured steps.
-Play-mode screenshot capture is not supported; semantic UI, input delivery,
-activation, and server observations are recorded instead. Existing Raw Luau
-reports remain readable and no setting change is required.
+Structured Play can optionally capture screenshots and video. Enable Studio
+as MCP server for viewport video with game UI. WEPPY can also capture screenshots
+and supported world-only video without it. Open
+the run under Dashboard → Playtest → Automated Test Results. Existing Raw Luau
+reports remain readable.
 
 ## Installation
 

@@ -26,7 +26,7 @@ jobs:
           const expectedSkills = [
             {
               name: 'weppy-roblox-mcp-guide',
-              references: ['mcp-actions.md', 'multi-studio-routing.md', 'ui-studio.md', 'playtest.md'],
+              references: ['mcp-actions.md', 'multi-studio-routing.md', 'ui-studio.md', 'playtest.md', 'chat-and-player-text.md'],
             },
             {
               name: 'weppy-roblox-sync-guide',

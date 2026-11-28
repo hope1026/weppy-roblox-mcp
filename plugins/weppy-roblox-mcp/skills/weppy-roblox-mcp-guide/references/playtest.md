@@ -78,7 +78,7 @@ For ordinary runtime verification, use `test_session_start`. It defaults to Play
 
 Poll `test_session_status` with the returned `sessionId`. The default page contains at most 20 step entries; `stepLimit` cannot exceed 50. Use the opaque `stepCursor` for the next page. Call `test_session_stop` to cancel a non-terminal session.
 
-For UI interaction checks, wait for the target UI, capture semantic UI structure and geometry, then use VirtualInput. `snapshot_gui` may target `{root:"PlayerGui",segments:[]}` for a bounded UI Studio runtime review and records stable node identity, viewport, text fit, ScreenGui layer/inset, and truncation. Keep input delivery and `GuiButton.Activated` observation as separate evidence, and verify server effects in a separate server step. Play-mode screenshot capture is not supported, so do not substitute semantic UI or interaction evidence for screenshot evidence.
+For UI interaction checks, wait for the target UI, capture semantic UI structure and geometry, then use VirtualInput. `snapshot_gui` may target `{root:"PlayerGui",segments:[]}` for a bounded UI Studio runtime review and records stable node identity, viewport, text fit, ScreenGui layer/inset, and truncation. Keep input delivery and `GuiButton.Activated` observation as separate evidence, and verify server effects in a separate server step. Semantic UI, interaction, and screenshot evidence are recorded separately.
 
 ## Legacy Raw Luau Runner
 
@@ -86,9 +86,14 @@ For UI interaction checks, wait for the target UI, capture semantic UI structure
 
 The runner wraps the user script, emits `[WEPPY_TEST]` log signals, collects `manage_logs` output, stops playtest during cleanup, and stores report artifacts under the active place test directory.
 
-## Screenshot Limitation
+## Screenshots and Video
 
-`manage_camera.screenshot` is Edit-mode only. If unsure, call `manage_studio.play_status` first and proceed only when the state is edit. Play-mode screenshot capture is not supported in this build.
+`manage_camera.screenshot` is Edit-mode only. If unsure, call `manage_studio.play_status` first and proceed only when the state is edit.
+For a structured Play screenshot or short video, set `scenario.visualCapture` to `{ "screenshot": true }`, `{ "video": true }`, or both. WEPPY tries the official Studio MCP first and can fall back to native screenshots. Video defaults to the viewport including game UI. Choose `"videoCoverage": "world"` with `"video": true` only when 3D footage without game UI meets the request. If the requested coverage is unavailable, enable Studio as MCP server under Assistant Settings → MCP Servers. The capture belongs to the test run and opens under **Dashboard → Playtest → Automated Test Results**.
+
+On macOS, requesting a live frame during native world recording ends that recording early and retains the clip as partial. For uninterrupted footage with interactive screenshots, enable the official Studio MCP before starting Play.
+
+Request media when it is needed for visual evidence. Set `requiredEvidence.visual` to `true` when every requested capture is needed to pass. An unavailable optional capture leaves the test assertions to determine the result.
 
 ## Sync Interaction
 
@@ -97,3 +102,8 @@ Ordinary edit tools target the Edit DataModel. The Test Agent observes and chang
 Play pauses change sending from Edit. Do not start full sync during Play. After the last test connection exits, Sync checks the final Edit state against its last confirmed sent state, applies the existing direction and review policy, and then resumes normal change sending. A Play session with no lasting Edit changes should produce no mirror writes. If a conflict or error prevents completion, resolve the reported reason in the Studio Plugin before treating local files as current.
 
 `manage_sync.status_current_place`, the Studio Plugin Sync tab, and the Dashboard Sync details report change sending separately: off, enabled, paused for Play, checking Edit changes, needs attention, or unknown. “Enabled” means normal sending is available; it does not prove every local file is current. A disconnected or unreported session has unknown status.
+
+
+### Interactive Play input
+
+Use a client step with `action: "await_input"`, `args: {}` and enough `timeoutSeconds` for the interaction. After `test_session_status` shows the step, call `test_session_frame` with its sessionId and stepId. It returns MCP image content and a frameId. Use `test_session_input` with a unique requestId and inputKind. Mouse actions take frameId and image x/y pixels. Keyboard actions take keyCode, and text takes inputText for an already focused game TextBox. Reuse a requestId only for the identical input. Capture a new frame after resizing. Call `test_session_continue` with the same sessionId and stepId when done. Verify the game effect with another frame or assertion.
