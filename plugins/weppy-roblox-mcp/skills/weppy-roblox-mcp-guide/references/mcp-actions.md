@@ -2659,7 +2659,8 @@ read a synced file.
 - Required params:
   - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
   - `instancePath` - string - Instance path for file read/write. Used by: read_file, write_file.
-- Optional params: none
+- Optional params:
+  - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
 
 ### `manage_sync.write_file`
 
@@ -2673,7 +2674,9 @@ write to a synced file.
   - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
   - `instancePath` - string - Instance path for file read/write. Used by: read_file, write_file.
   - `content` - string - File content to write. Used by: write_file.
-- Optional params: none
+- Optional params:
+  - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
+  - `resolutionIntent` - object - For an explicit simple Value edit, bind the requested value in content to the observed Studio value and local version. Requires artifact=value. Check status_current_place for confirmed results.
 
 ### `manage_sync.progress`
 

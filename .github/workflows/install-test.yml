@@ -41,6 +41,10 @@ jobs:
               references: ['environment-workflow.md', 'preset-catalog.md'],
             },
             {
+              name: 'weppy-roblox-project-guide',
+              references: ['project-layout.md', 'runtime-and-naming.md', 'content-design.md'],
+            },
+            {
               name: 'weppy-roblox-game-feel-guide',
               references: ['game-feel-patterns.md'],
             },
@@ -70,6 +74,7 @@ jobs:
             'plugins/weppy-roblox-mcp/skills/weppy-roblox-environment-guide/SKILL.md',
             'plugins/weppy-roblox-mcp/skills/weppy-roblox-game-feel-guide/SKILL.md',
             'plugins/weppy-roblox-mcp/skills/weppy-roblox-game-presentation-guide/SKILL.md',
+            'plugins/weppy-roblox-mcp/skills/weppy-roblox-project-guide/SKILL.md',
           ];
           const forbidden = [
             'package.json',
@@ -169,6 +174,13 @@ jobs:
             }
             return values;
           };
+
+          const inventory = fs.readFileSync(path.join(root, 'plugins/weppy-roblox-mcp/required-skill-files.txt'), 'utf8').trim().split(/\r?\n/).sort();
+          const requiredFiles = expectedSkills.flatMap(({ name, references }) =>
+            ['SKILL.md', 'agents/openai.yaml', ...references.map((file) => `references/${file}`)]
+              .map((file) => `skills/${name}/${file}`),
+          ).sort();
+          if (JSON.stringify(inventory) !== JSON.stringify(requiredFiles)) throw new Error('Skill file inventory differs from the public skill layout');
 
           for (const skill of expectedSkills) {
             const skillRoot = path.join(root, 'plugins/weppy-roblox-mcp/skills', skill.name);
@@ -429,11 +441,16 @@ jobs:
                 ;;
               outdated)
                 seed_native_plugin "$target"
-                node -e "const fs=require('fs');const p=process.argv[1];const v=JSON.parse(fs.readFileSync(p));v.description='old release';fs.writeFileSync(p,JSON.stringify(v,null,2)+'\\n')" "$target/plugin.json"
+                rm -r "$target/skills/weppy-roblox-project-guide"
+                rm "$target/required-skill-files.txt"
                 ;;
               damaged)
                 seed_native_plugin "$target"
-                rm -f "$target/skills/weppy-roblox-game-presentation-guide/SKILL.md"
+                rm -f "$target/skills/weppy-roblox-project-guide/SKILL.md"
+                ;;
+              damaged-reference)
+                seed_native_plugin "$target"
+                rm "$target/skills/weppy-roblox-project-guide/references/project-layout.md"
                 ;;
               install-failure)
                 seed_native_plugin "$target"
@@ -495,8 +512,9 @@ jobs:
           if (mode.startsWith('cli-missing')) {
             if (fs.existsSync(cli)) throw new Error('CLI-missing fixture unexpectedly installed a plugin');
           } else {
-            for (const skill of ['weppy-roblox-mcp-guide', 'weppy-roblox-sync-guide', 'weppy-roblox-assets-guide', 'weppy-roblox-environment-guide', 'weppy-roblox-game-feel-guide', 'weppy-roblox-game-presentation-guide']) {
-              if (!fs.existsSync(path.join(cli, 'skills', skill, 'SKILL.md'))) throw new Error(`CLI skill missing: ${skill}`);
+            const requiredFiles = fs.readFileSync(path.join(process.env.WEPPY_ANTIGRAVITY_PLUGIN_SOURCE, 'required-skill-files.txt'), 'utf8').trim().split(/\r?\n/);
+            for (const file of requiredFiles) {
+              if (!fs.existsSync(path.join(cli, file))) throw new Error(`CLI skill file missing: ${file}`);
             }
           }
           if (mode === 'install-failure' && !fs.existsSync(path.join(cli, 'rollback-marker'))) {
@@ -510,6 +528,7 @@ jobs:
           run_antigravity_fixture 'Antigravity current reinstall' 'reinstalled:' current
           run_antigravity_fixture 'Antigravity outdated update' 'updated:' outdated
           run_antigravity_fixture 'Antigravity damaged repair' 'repaired:' damaged
+          run_antigravity_fixture 'Antigravity missing reference repair' 'repaired:' damaged-reference
           run_antigravity_fixture 'Antigravity CLI missing fallback' 'fallback:' cli-missing
           run_antigravity_fixture 'Antigravity empty shared config fallback' 'fallback:' cli-missing-empty
           run_antigravity_fixture 'Antigravity whitespace shared config fallback' 'fallback:' cli-missing-whitespace
@@ -552,6 +571,7 @@ jobs:
           test -f "$target/skills/weppy-roblox-environment-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-game-feel-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-game-presentation-guide/SKILL.md"
+          test -f "$target/skills/weppy-roblox-project-guide/SKILL.md"
           test ! -f "$target/mcp_config.json"
           node <<'NODE'
           const fs = require('fs');
@@ -582,6 +602,7 @@ jobs:
           test -f "$target/skills/weppy-roblox-environment-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-game-feel-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-game-presentation-guide/SKILL.md"
+          test -f "$target/skills/weppy-roblox-project-guide/SKILL.md"
           test ! -e "$target/.claude-plugin"
           printf '✓ Antigravity CLI hybrid skill-only plugin verified\n'
 
@@ -878,14 +899,16 @@ jobs:
               }
               'outdated' {
                 Copy-NativePlugin $target
-                $manifestPath = Join-Path $target 'plugin.json'
-                $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
-                $manifest.description = 'old release'
-                $manifest | ConvertTo-Json -Depth 10 | Set-Content $manifestPath -Encoding UTF8
+                Remove-Item (Join-Path $target 'skills/weppy-roblox-project-guide') -Recurse -Force
+                Remove-Item (Join-Path $target 'required-skill-files.txt') -Force
               }
               'damaged' {
                 Copy-NativePlugin $target
-                Remove-Item (Join-Path $target 'skills\weppy-roblox-game-presentation-guide\SKILL.md') -Force
+                Remove-Item (Join-Path $target 'skills\weppy-roblox-project-guide\SKILL.md') -Force
+              }
+              'damaged-reference' {
+                Copy-NativePlugin $target
+                Remove-Item (Join-Path $target 'skills/weppy-roblox-project-guide/references/project-layout.md') -Force
               }
               'install-failure' {
                 Copy-NativePlugin $target
@@ -971,15 +994,8 @@ jobs:
               if (Test-Path $target) { throw "$Name unexpectedly installed a plugin" }
             }
             else {
-              @(
-                'skills\weppy-roblox-mcp-guide\SKILL.md',
-                'skills\weppy-roblox-sync-guide\SKILL.md',
-                'skills\weppy-roblox-assets-guide\SKILL.md',
-                'skills\weppy-roblox-environment-guide\SKILL.md',
-                'skills\weppy-roblox-game-feel-guide\SKILL.md',
-                'skills\weppy-roblox-game-presentation-guide\SKILL.md'
-              ) | ForEach-Object {
-                if (-not (Test-Path (Join-Path $target $_))) { throw "$Name missing CLI skill: $_" }
+              Get-Content (Join-Path $pluginSource 'required-skill-files.txt') | ForEach-Object {
+                if (-not (Test-Path -LiteralPath (Join-Path $target $_) -PathType Leaf)) { throw "$Name missing CLI skill file: $_" }
               }
             }
             if ($Mode -eq 'install-failure' -and -not (Test-Path (Join-Path $target 'rollback-marker'))) {
@@ -992,6 +1008,7 @@ jobs:
           Invoke-AntigravityFixture 'Antigravity current reinstall' 'reinstalled:' 'current'
           Invoke-AntigravityFixture 'Antigravity outdated update' 'updated:' 'outdated'
           Invoke-AntigravityFixture 'Antigravity damaged repair' 'repaired:' 'damaged'
+          Invoke-AntigravityFixture 'Antigravity missing reference repair' 'repaired:' 'damaged-reference'
           Invoke-AntigravityFixture 'Antigravity CLI missing fallback' 'fallback:' 'cli-missing'
           Invoke-AntigravityFixture 'Antigravity empty shared config fallback' 'fallback:' 'cli-missing-empty'
           Invoke-AntigravityFixture 'Antigravity whitespace shared config fallback' 'fallback:' 'cli-missing-whitespace'
@@ -1058,7 +1075,8 @@ jobs:
             'skills\weppy-roblox-assets-guide\SKILL.md',
             'skills\weppy-roblox-environment-guide\SKILL.md',
             'skills\weppy-roblox-game-feel-guide\SKILL.md',
-            'skills\weppy-roblox-game-presentation-guide\SKILL.md'
+            'skills\weppy-roblox-game-presentation-guide\SKILL.md',
+            'skills\weppy-roblox-project-guide\SKILL.md'
           ) | ForEach-Object {
             if (-not (Test-Path (Join-Path $target $_))) { throw "Missing hybrid plugin file: $_" }
           }

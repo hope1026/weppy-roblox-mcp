@@ -16,7 +16,7 @@ Use this skill when local files and Roblox Studio state must stay aligned throug
 3. Confirm the relevant semantic scope and effective direction: `forward`, `reverse`, or `bidirectional`.
 4. Use the v2 nested directory format when reading or editing mirrored files.
 5. Treat play mode as a sync suppression window; reconcile after play exits.
-6. Resolve conflicts according to the effective policy, not by silently overwriting both sides.
+6. For a requested scalar Value edit or a conflict, read [Conflict review](references/conflicts.md) before choosing a writer. Link the live Studio observation and the local version to this task, then check the confirmed result.
 7. Confirm destructive local deletes before applying them to Studio unless delete auto-apply was explicitly enabled.
 8. Verify by checking sync status, changed files, sourcemaps, and Roblox Explorer when relevant.
 

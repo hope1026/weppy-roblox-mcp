@@ -195,6 +195,8 @@ Run mode is reserved for an explicitly requested server-only check. Raw Luau rem
 
 UI Studio lets AI agents create in-game UI that matches your game's style, or analyze the UI you already have and suggest improvements. Design briefs and visual reviews are optional; unreviewed results stay marked as unreviewed.
 
+The [Roblox project guide](plugins/weppy-roblox-mcp/skills/weppy-roblox-project-guide/SKILL.md) helps your agent add features using an existing game's folder structure and naming, find the source of a gameplay value, and share code across Places in a new game. It follows your project's Studio or Git workflow.
+
 The WEPPY AI Agent Plugin also provides game presentation guidance for worlds, characters, and UI. It helps agents choose a direction from a short game request, with suggestions for icon alignment, HUD readability, item tiers, stat comparisons, button states, and image parts. These are adaptable choices, including image-free designs, rather than fixed layouts or mandatory styles.
 
 UI reviews distinguish observed overlap, Roblox guidance, and AI suggestions. Unavailable control geometry stays unverified. Recommendations respect your chosen design; changes follow the scope you requested.

@@ -1003,20 +1003,8 @@ $script:AntigravityPluginPreState = 'absent'
 function Get-AntigravityPluginSource {
     if (-not [string]::IsNullOrWhiteSpace($env:WEPPY_ANTIGRAVITY_PLUGIN_SOURCE)) {
         $source = $env:WEPPY_ANTIGRAVITY_PLUGIN_SOURCE
-        $required = @(
-            'plugin.json',
-            'mcp_config.json',
-            'skills\weppy-roblox-mcp-guide\SKILL.md',
-            'skills\weppy-roblox-sync-guide\SKILL.md',
-            'skills\weppy-roblox-assets-guide\SKILL.md',
-            'skills\weppy-roblox-environment-guide\SKILL.md',
-            'skills\weppy-roblox-game-feel-guide\SKILL.md',
-            'skills\weppy-roblox-game-presentation-guide\SKILL.md'
-        )
-        foreach ($relativePath in $required) {
-            if (-not (Test-Path (Join-Path $source $relativePath))) {
-                throw "Invalid WEPPY AI Agent Plugin source for Antigravity: missing $relativePath"
-            }
+        if (-not (Test-Path (Join-Path $source 'mcp_config.json')) -or -not (Test-AntigravityViewHealthy $source)) {
+            throw "Invalid WEPPY AI Agent Plugin source for Antigravity."
         }
         return $source
     }
@@ -1052,7 +1040,21 @@ function Get-AntigravityPluginSource {
     }
 }
 
-function Test-AntigravityViewHealthy($Root) {
+function Test-AntigravityViewHealthy($Root, [switch]$Installed) {
+    if (-not (Test-Path -LiteralPath (Join-Path $Root 'plugin.json') -PathType Leaf)) { return $false }
+    $inventory = Join-Path $Root 'required-skill-files.txt'
+    if (Test-Path -LiteralPath $inventory -PathType Leaf) {
+        $files = @(Get-Content -LiteralPath $inventory)
+        if ($files.Count -eq 0) { return $false }
+        foreach ($file in $files) {
+            if ($file -notmatch '^skills/' -or $file.Contains('..') -or $file.Contains('\')) { return $false }
+            $installedFile = Get-Item -LiteralPath (Join-Path $Root $file) -ErrorAction SilentlyContinue
+            if (-not $installedFile -or $installedFile.PSIsContainer -or $installedFile.Length -eq 0) { return $false }
+        }
+        return $true
+    }
+    # 목록 도입 전의 여섯 스킬 설치는 교체 전 상태를 판정할 때만 인정한다.
+    if (-not $Installed -or (Test-Path (Join-Path $Root 'skills/weppy-roblox-project-guide'))) { return $false }
     $required = @(
         'plugin.json',
         'skills\weppy-roblox-mcp-guide\SKILL.md',
@@ -1097,7 +1099,7 @@ function Get-AntigravityPreState($StagedCli, $CliTarget, $StagedIde, $IdeTarget,
             continue
         }
         $seen = $true
-        if (-not (Test-AntigravityViewHealthy $pair[1])) {
+        if (-not (Test-AntigravityViewHealthy $pair[1] -Installed)) {
             $damaged = $true
             continue
         }
@@ -1121,7 +1123,7 @@ function New-AntigravityNativeView($source) {
         if (Test-Path $claudeManifest) {
             Remove-Item $claudeManifest -Recurse -Force
         }
-        if (-not (Test-Path (Join-Path $nativeView 'plugin.json')) -or
+        if (-not (Test-AntigravityViewHealthy $nativeView) -or
             -not (Test-Path (Join-Path $nativeView 'mcp_config.json'))) {
             throw 'Invalid Antigravity native plugin view'
         }
@@ -1269,7 +1271,7 @@ function Write-AntigravityResult($PreState, $Message) {
 function Enable-AntigravityFallback($configPath, $Message, [bool]$PreferRestoredPlugin = $false) {
     $cliTarget = Join-Path $env:USERPROFILE '.gemini\antigravity-cli\plugins\weppy-roblox-ai-toolkit'
     if ($PreferRestoredPlugin -and
-        (Test-AntigravityViewHealthy $cliTarget) -and
+        (Test-AntigravityViewHealthy $cliTarget -Installed) -and
         (Test-Path (Join-Path $cliTarget 'mcp_config.json')) -and
         (Remove-WeppyAntigravityMcpEntry $configPath)) {
         Write-AntigravityStatus 'fallback' $Message

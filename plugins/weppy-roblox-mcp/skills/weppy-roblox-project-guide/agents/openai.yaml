@@ -1,0 +1,4 @@
+interface:
+  display_name: "WEPPY Roblox Project Guide"
+  short_description: "Plan Roblox game structure and Luau modules"
+  default_prompt: "Use $weppy-roblox-project-guide to place a Roblox feature in the right source and follow its Luau conventions."

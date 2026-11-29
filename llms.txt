@@ -139,7 +139,7 @@ Codex:
 codex plugin marketplace add hope1026/weppy-roblox-mcp
 ```
 
-After adding the Codex marketplace, restart Codex, open Plugin Directory, and install WEPPY AI Agent Plugin.
+After adding the Codex marketplace, restart Codex, open Plugin Directory, and install WEPPY AI Agent Plugin. The Roblox project guide helps the agent locate the editable source in existing games and organise shared code and Place-specific configuration in new games.
 
 Antigravity:
 

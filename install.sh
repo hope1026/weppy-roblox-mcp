@@ -873,14 +873,8 @@ prepare_antigravity_plugin_source() {
   local tmp archive marker release_json release_tag
 
   if [ -n "${WEPPY_ANTIGRAVITY_PLUGIN_SOURCE:-}" ]; then
-    [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/plugin.json" ] || return 1
     [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/mcp_config.json" ] || return 1
-    [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/skills/weppy-roblox-mcp-guide/SKILL.md" ] || return 1
-    [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/skills/weppy-roblox-sync-guide/SKILL.md" ] || return 1
-    [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/skills/weppy-roblox-assets-guide/SKILL.md" ] || return 1
-    [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/skills/weppy-roblox-environment-guide/SKILL.md" ] || return 1
-    [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/skills/weppy-roblox-game-feel-guide/SKILL.md" ] || return 1
-    [ -f "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE/skills/weppy-roblox-game-presentation-guide/SKILL.md" ] || return 1
+    antigravity_view_healthy "$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE" || return 1
     ANTIGRAVITY_PLUGIN_SOURCE_PATH="$WEPPY_ANTIGRAVITY_PLUGIN_SOURCE"
     return 0
   fi
@@ -915,11 +909,26 @@ prepare_antigravity_plugin_source() {
 
 antigravity_view_healthy() {
   local root="$1"
-  local skill
+  local mode="${2:-current}" file skill
+  local inventory="$root/required-skill-files.txt"
 
   [ -f "$root/plugin.json" ] || return 1
+  if [ -s "$inventory" ]; then
+    while IFS= read -r file || [ -n "$file" ]; do
+      file="${file%$'\r'}"
+      case "$file" in
+        *..*|*\\*) return 1 ;;
+        skills/*) ;;
+        *) return 1 ;;
+      esac
+      [ -f "$root/$file" ] && [ -s "$root/$file" ] || return 1
+    done < "$inventory"
+    return 0
+  fi
+  # 목록 도입 전의 여섯 스킬 설치는 교체 전 상태를 판정할 때만 인정한다.
+  [ "$mode" = installed ] && [ ! -e "$inventory" ] && [ ! -e "$root/skills/weppy-roblox-project-guide" ] || return 1
   for skill in weppy-roblox-mcp-guide weppy-roblox-sync-guide weppy-roblox-assets-guide weppy-roblox-environment-guide weppy-roblox-game-feel-guide weppy-roblox-game-presentation-guide; do
-    [ -f "$root/skills/$skill/SKILL.md" ] || return 1
+    [ -s "$root/skills/$skill/SKILL.md" ] || return 1
   done
 }
 
@@ -965,7 +974,7 @@ classify_antigravity_pre_state() {
 
   if [ -e "$cli_target" ]; then
     seen=true
-    if ! antigravity_view_healthy "$cli_target"; then
+    if ! antigravity_view_healthy "$cli_target" installed; then
       damaged=true
     elif [ "$(antigravity_tree_digest "$cli_target")" != "$(antigravity_tree_digest "$staged_cli")" ]; then
       outdated=true
@@ -977,7 +986,7 @@ classify_antigravity_pre_state() {
   if [ "$require_ide" = true ]; then
     if [ -e "$ide_target" ]; then
       seen=true
-      if ! antigravity_view_healthy "$ide_target"; then
+      if ! antigravity_view_healthy "$ide_target" installed; then
         damaged=true
       elif [ "$(antigravity_tree_digest "$ide_target")" != "$(antigravity_tree_digest "$staged_ide")" ]; then
         outdated=true
@@ -1007,7 +1016,7 @@ stage_antigravity_native_view() {
   }
   # agy 1.0.0은 이 manifest가 있으면 Claude import로 오분류한다.
   rm -rf "$native_view/.claude-plugin"
-  [ -f "$native_view/plugin.json" ] && [ -f "$native_view/mcp_config.json" ] || {
+  antigravity_view_healthy "$native_view" && [ -f "$native_view/mcp_config.json" ] || {
     rm -rf "$native_view"
     return 1
   }
@@ -1233,7 +1242,7 @@ activate_antigravity_fallback() {
   local cli_target="$HOME/.gemini/antigravity-cli/plugins/weppy-roblox-ai-toolkit"
 
   if [ "$prefer_restored_plugin" = true ]; then
-    if antigravity_view_healthy "$cli_target"; then
+    if antigravity_view_healthy "$cli_target" installed; then
       if [ -f "$cli_target/mcp_config.json" ]; then
         if remove_weppy_antigravity_mcp_entry "$ANTIGRAVITY_SHARED_CONFIG"; then
           report_antigravity_status fallback "$message"
