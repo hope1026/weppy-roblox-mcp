@@ -6,6 +6,19 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.0] - 2026-11-29
+
+### Added
+
+- **Studio plugin Overview** — See which Studio is connected, the number of AI agent connections, Sync status, and the current selection. Review important activity and open unread release news directly in the Dashboard.
+- **Roblox Project Guide** — The WEPPY AI Toolkit helps AI agents follow the folder structure, naming conventions, and editing workflow of an existing Roblox project. For a new Place, it suggests a structure for the first feature.
+
+### Improved
+
+- **Sync conflict resolution** — In WEPPY Pro, bidirectional Sync can merge edits to different properties when it can verify a safe result and your settings allow automatic application. Review the outcome and restore changes from Sync history.
+- **Conflict review** — Compare Studio and local values side by side, or group multiple conflicts by type or folder and apply one decision to several items at once.
+
 ## [2.19.0] - 2026-11-28
 
 ### Added
