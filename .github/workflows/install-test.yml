@@ -255,9 +255,15 @@ jobs:
           console.log('✓ Public repo WEPPY Roblox AI Toolkit layout verified');
           NODE
 
+      - name: Verify and cache the published npm tarball
+        id: npm-download
+        run: node .github/scripts/verify-npm-download.mjs prepare-install
+
       - name: Verify — published npm package runtime tarball shape
+        env:
+          VERIFIED_NPM_TARBALL: ${{ steps.npm-download.outputs.tarball }}
         run: |
-          npm pack --dry-run --json @weppy/roblox-mcp@latest > npm-pack-published.json
+          npm pack --dry-run --json "$VERIFIED_NPM_TARBALL" > npm-pack-published.json
           node <<'NODE'
           const fs = require('fs');
           const pack = JSON.parse(fs.readFileSync('npm-pack-published.json', 'utf8'))[0];
@@ -549,8 +555,14 @@ jobs:
           }
           EOF
 
+      - name: Verify and cache the published npm tarball
+        id: npm-download
+        run: node .github/scripts/verify-npm-download.mjs prepare-install
+
       - name: Run install.sh (CI mode, pipe — simulates curl | bash)
         env:
+          npm_config_cache: ${{ steps.npm-download.outputs.cache }}
+          npm_config_prefer_offline: 'true'
           CI: true
           WEPPY_ANTIGRAVITY_IDE_PRESENT: '1'
           WEPPY_ANTIGRAVITY_PLUGIN_SOURCE: ${{ github.workspace }}/plugins/weppy-roblox-mcp
@@ -1033,8 +1045,14 @@ jobs:
             }
           } | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $cliDir 'mcp_config.json') -Encoding UTF8
 
+      - name: Verify and cache the published npm tarball
+        id: npm-download
+        run: node .github/scripts/verify-npm-download.mjs prepare-install
+
       - name: Run install.ps1 (CI mode, pipe — simulates irm | iex)
         env:
+          npm_config_cache: ${{ steps.npm-download.outputs.cache }}
+          npm_config_prefer_offline: 'true'
           CI: true
           WEPPY_ANTIGRAVITY_IDE_PRESENT: '1'
           WEPPY_ANTIGRAVITY_PLUGIN_SOURCE: ${{ github.workspace }}\plugins\weppy-roblox-mcp

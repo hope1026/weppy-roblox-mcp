@@ -101,33 +101,11 @@ jobs:
           TARBALL: ${{ steps.asset.outputs.tarball }}
         run: npm publish "$TARBALL" --access public --provenance
 
-      - name: Verify published integrity
-        if: steps.validation.outputs.state == 'publish'
+      - name: Verify registry metadata and downloadable tarball
         env:
           EXPECTED_INTEGRITY: ${{ steps.validation.outputs.integrity }}
           VERSION: ${{ inputs.version }}
-        run: |
-          REGISTRY_JSON="$RUNNER_TEMP/npm-registry-verify.json"
-          REGISTRY_ERROR="$RUNNER_TEMP/npm-registry-verify-error.log"
-          for attempt in $(seq 1 60); do
-            echo "Registry integrity verification attempt $attempt/60"
-            ACTUAL_INTEGRITY=""
-            if npm view "@weppy/roblox-mcp@${VERSION}" dist.integrity --json > "$REGISTRY_JSON" 2> "$REGISTRY_ERROR"; then
-              ACTUAL_INTEGRITY=$(node -e "const fs=require('fs'); const value=JSON.parse(fs.readFileSync(process.argv[1], 'utf8')); if (typeof value === 'string') process.stdout.write(value)" "$REGISTRY_JSON")
-            elif ! grep -q 'E404' "$REGISTRY_ERROR"; then
-              cat "$REGISTRY_ERROR" >&2
-              exit 1
-            fi
-            if [ "$ACTUAL_INTEGRITY" = "$EXPECTED_INTEGRITY" ]; then
-              echo "Verified registry integrity for @weppy/roblox-mcp@${VERSION}"
-              exit 0
-            fi
-            if [ "$attempt" -lt 60 ]; then
-              sleep 10
-            fi
-          done
-          echo "Registry integrity did not converge to the published tarball" >&2
-          exit 1
+        run: node .github/scripts/verify-npm-download.mjs "$VERSION"
 
       - name: Record successful no-op
         if: steps.validation.outputs.state == 'noop'
