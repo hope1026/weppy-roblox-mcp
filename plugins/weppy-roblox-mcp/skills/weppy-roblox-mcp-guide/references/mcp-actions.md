@@ -2297,7 +2297,7 @@ serialize the current Studio selection to a local Asset Library .rbxm asset.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `description` - string - Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, upload_asset.
-  - `thumbnailMode` - "none" | "auto" - Thumbnail capture mode. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: none.
+  - `thumbnailMode` - "none" | "auto" - Optional preview policy for export_selection_rbxm, export_path_rbxm, and review_model. Omit or use auto to follow the Asset Library setting for assets created with WEPPY. Use none to skip automatic creation for this save.
   - `uploadMode` - "auto" | "model" | "embeddedResources" | "localOnly" - Studio-local upload behavior for .rbxm registration actions. auto uploads the selected object as a Roblox Model asset first, model requires that path, embeddedResources uploads only generated Mesh/Image resources, and localOnly skips Roblox upload. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: localOnly.
   - `uploadTemporaryAssets` - boolean - Explicit user approval for Studio-local CreateAssetAsync uploads before .rbxm registration. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: false; set true only after user approval.
   - `creatorType` - "user" | "group" - Optional Roblox creator type for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registration actions. Omit to use the logged-in Studio user.
@@ -2324,7 +2324,7 @@ serialize one Studio instance path to a local Asset Library .rbxm asset.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `description` - string - Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, upload_asset.
-  - `thumbnailMode` - "none" | "auto" - Thumbnail capture mode. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: none.
+  - `thumbnailMode` - "none" | "auto" - Optional preview policy for export_selection_rbxm, export_path_rbxm, and review_model. Omit or use auto to follow the Asset Library setting for assets created with WEPPY. Use none to skip automatic creation for this save.
   - `uploadMode` - "auto" | "model" | "embeddedResources" | "localOnly" - Studio-local upload behavior for .rbxm registration actions. auto uploads the selected object as a Roblox Model asset first, model requires that path, embeddedResources uploads only generated Mesh/Image resources, and localOnly skips Roblox upload. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: localOnly.
   - `uploadTemporaryAssets` - boolean - Explicit user approval for Studio-local CreateAssetAsync uploads before .rbxm registration. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: false; set true only after user approval.
   - `creatorType` - "user" | "group" - Optional Roblox creator type for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registration actions. Omit to use the logged-in Studio user.
@@ -2351,7 +2351,7 @@ Inspect the model, project named parts in the current Studio view for a focused 
   - `sourcePath` - string - Studio instance path to export, review, or upload. Used by: export_path_rbxm, review_model, upload_asset.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `description` - string - Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, upload_asset.
-  - `thumbnailMode` - "none" | "auto" - Thumbnail capture mode. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: none.
+  - `thumbnailMode` - "none" | "auto" - Optional preview policy for export_selection_rbxm, export_path_rbxm, and review_model. Omit or use auto to follow the Asset Library setting for assets created with WEPPY. Use none to skip automatic creation for this save.
   - `uploadMode` - "auto" | "model" | "embeddedResources" | "localOnly" - Studio-local upload behavior for .rbxm registration actions. auto uploads the selected object as a Roblox Model asset first, model requires that path, embeddedResources uploads only generated Mesh/Image resources, and localOnly skips Roblox upload. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: localOnly.
   - `uploadTemporaryAssets` - boolean - Explicit user approval for Studio-local CreateAssetAsync uploads before .rbxm registration. Used by: export_selection_rbxm, export_path_rbxm, review_model. Default: false; set true only after user approval.
   - `creatorType` - "user" | "group" - Optional Roblox creator type for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registration actions. Omit to use the logged-in Studio user.
@@ -2451,7 +2451,7 @@ import an Asset Library .rbxm asset into Studio under a target parent.
 
 ### `manage_assets.generate_thumbnail`
 
-generate or replace thumbnail.png for an Asset Library .rbxm asset.
+generate or replace the thumbnail of an Asset Library .rbxm asset and save a moving preview for supported animation clips and effect presets.
 
 - Tier: `pro`
 - Route: `plugin`
