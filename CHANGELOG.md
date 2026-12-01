@@ -8,6 +8,18 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.2] - 2026-12-01
+
+### Added
+
+- **Original assets and Studio presets** — Find images, decals, audio, animation clips, 3D models and meshes, and videos under Original assets. Organize reusable Studio presets with built-in or custom types. Select multiple formats and types together in the All tab.
+- **Saved asset previews** — Play short previews of supported animation clips and particle or Trail effects in the Dashboard. See thumbnails for regular 3D model presets. With Pro and Studio connected, you can create previews for imported assets on demand. WEPPY can automatically create previews when saving supported assets it made, and you can turn that off in Assets settings.
+
+### Improved
+
+- **Original audio and Studio authoring** — Play original audio from Assets. Set sound, effect, and motion properties in Studio and save the result as a reusable RBXM preset. The Dashboard playback settings editor has been retired, and previously saved settings are retained.
+
 ## [2.20.1] - 2026-11-29
 
 - Improved Roblox Studio plugin stability.
