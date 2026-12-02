@@ -1,0 +1,4 @@
+interface:
+  display_name: "WEPPY Roblox Game Design Guide"
+  short_description: "Design Roblox game loops, rewards, and progression"
+  default_prompt: "Use $weppy-roblox-game-design-guide to shape a Roblox game idea into a playable loop."

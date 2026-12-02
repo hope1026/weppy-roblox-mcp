@@ -80,6 +80,23 @@ Poll `test_session_status` with the returned `sessionId`. The default page conta
 
 For UI interaction checks, wait for the target UI, capture semantic UI structure and geometry, then use VirtualInput. `snapshot_gui` may target `{root:"PlayerGui",segments:[]}` for a bounded UI Studio runtime review and records stable node identity, viewport, text fit, ScreenGui layer/inset, and truncation. Keep input delivery and `GuiButton.Activated` observation as separate evidence, and verify server effects in a separate server step. Semantic UI, interaction, and screenshot evidence are recorded separately.
 
+## Representative models
+
+Use the ordinary camera and encounter distance. Compare the rest silhouettes without relying on labels, then watch one movement cycle and one meaningful action when applicable. Can you tell which machine bites and which one slams before the hit cue? For a prop, approach its working side and try the intended interaction or physical contact. Record what the pose and geometry actually communicated separately from whether damage, rewards or triggers worked.
+
+If the role disappears at a distance, change the silhouette or proportions first. If the close view feels empty, consider an intermediate form such as a cheek, shoulder or entrance canopy. If the motion looks rigid or clips, revisit the pivot, gap and independently moving pieces. A static distant landmark needs only the checks relevant to its role.
+
+## First-visit guidance
+
+Use a fresh test profile or isolated test state and verify three routes for a guided first visit:
+
+- Try a visible destination on a direct approach as well as an obscured turn when applicable. From the default spawn camera, check that the guidance shows the way from the current avatar position to the interaction point. Respect explicitly unguided areas. Step sideways, turn away, leave the route, then rejoin. Check the chosen cue from each new position, including around obstacles or across a bridge where relevant. On arrival, use the indicated control and confirm that success retires the prompt.
+- If movement helps convey direction, watch it while stationary and on a detour. Verify that the reduced-motion presentation still communicates the route, and that arrival or Skip stops tutorial effects.
+- Perform the action before its prompt appears. Confirm that the step recognizes the existing result and play continues without repeating the action or receiving the starter grant twice.
+- Skip midway and rejoin with the same test profile. Confirm immediate return of control, removal of guidance, a usable starter loadout where applicable, and the saved dismissal on return. Check that ordinary progression prerequisites still apply. If replay is offered, exercise it without resetting game progress.
+
+Report the routes actually observed. A successful scripted traversal verifies behavior. To assess whether the cue makes sense to a first-time player, watch someone try it without directions.
+
 ## Legacy Raw Luau Runner
 
 `manage_studio.run_test` requires `script` and represents the Raw Luau explicit advanced diagnostic opt-in. Optional fields include `mode`, `test_name`, `timeout`, `testProfile`, `restoreAfterTest`, `contextId`, `contextSummary`, and `replayMetadata`.

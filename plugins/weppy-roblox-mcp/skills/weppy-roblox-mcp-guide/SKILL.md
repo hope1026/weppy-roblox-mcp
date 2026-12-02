@@ -9,10 +9,12 @@ description: Use when controlling Roblox Studio through WEPPY Roblox MCP, choosi
 
 Use this skill to operate Roblox Studio through WEPPY Roblox MCP with the right tool/action sequence. Keep exact action and parameter lookup in references so the main workflow stays small.
 
+For a request to build an unspecified game in a new Place, [choose the game before building](../weppy-roblox-game-design-guide/SKILL.md#choose-the-game-before-building) before starting the Studio workflow.
+
 ## Workflow
 
 1. Check connection, tier, and connected Studio targets before mutating Studio. Use Basic-safe status actions first when available.
-2. If more than one Studio target is connected, read `references/multi-studio-routing.md`, select one target, and keep its selector on related calls.
+2. If more than one Studio target is connected, read `references/multi-studio-routing.md`, select one target, and keep its selector on related calls. For an existing model, keep the same `clientId` while comparing it in Studio, use the [Asset Library reference](../weppy-roblox-assets-guide/references/asset-library.md) if it needs importing, and finish a comparison-only request with your observations.
 3. When creating, editing, or reviewing player-to-player chat or player-written text visible to others, read `references/chat-and-player-text.md` before designing or changing the feature.
 4. Choose the narrowest MCP action that matches the request. Read `references/mcp-actions.md` for exact action names, params, tier, route, and aliases.
 5. For UI work, consult `references/ui-studio.md` for optional planning/review and authorized creation/repair. Briefs and visual review are design aids, not approval gates. Keep observed facts, official platform guidance, and AI recommendations distinct. For world, character, and UI presentation choices, consider the available `weppy-roblox-game-presentation-guide`.

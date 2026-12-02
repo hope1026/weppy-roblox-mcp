@@ -7,6 +7,12 @@ description: Use when starting or extending a Roblox game, placing a new feature
 
 For an existing game, read its project instructions, one comparable feature and a caller before choosing where a change belongs. A working Studio game connecting to WEPPY for the first time is an existing game. An empty sync folder can belong to an established project.
 
+If the kind of game is still open, [choose the game before building](../weppy-roblox-game-design-guide/SKILL.md#choose-the-game-before-building) before setting up the project. Once the creator has chosen or delegated that decision, use [the first playable scene](../weppy-roblox-game-design-guide/references/playable-loops.md#build-and-review-one-scene) alongside project layout. A narrow implementation change can go straight to its existing owner.
+
+When the build includes a new HUD, use the [UI art choice](../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#choose-the-ui-art) while planning the first scene.
+
+For a playable build, put visible production choices into the first implementation. Make the actor's changing feature independent of its root, give the player a readable action tied to the moving origin, and wire [first-use and skip](../weppy-roblox-game-design-guide/references/first-use-implementation.md) through the real input and profile paths. For the final evidence, keep the view where those choices can be judged (for combat, a normal player view during an exchange as well as any village overview). If you discover that one of them only works in the design description, fix it in the authoring source and replay the affected moment.
+
 Identify where the team authors the affected data. With Studio as the source, edit the intended Place. With separate Git sources, use the project's existing assembly or deployment procedure. With active WEPPY Sync, check the effective direction of both script text and structure before choosing a writer. A new module requires an instance creation as well as source text. Use one writer per resource for this task. The [Sync guide](../weppy-roblox-sync-guide/SKILL.md) covers status, first sync, directions, pending changes and conflicts.
 
 - For a first Place, a new feature, or a second Place, read [Project layout](references/project-layout.md).
@@ -14,3 +20,5 @@ Identify where the team authors the affected data. With Studio as the source, ed
 - For reward values, item definitions, or gameplay tuning, read [Content design](references/content-design.md).
 
 Keep the change proportional to the request. When one value controls the requested result, edit it at its definition and verify its existing consumer.
+
+When the rule itself is undecided, use the [game design guide](../weppy-roblox-game-design-guide/SKILL.md) to work out what earns a reward and how spending it affects future play.

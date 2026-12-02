@@ -4,7 +4,11 @@ Use `manage_ui` for Roblox UI authoring. This reference owns tool execution and 
 
 ## Load the relevant context
 
-Read `weppy://ui-studio/guide` before creating or redesigning UI. Use `weppy://ui-studio/tokens` for optional vocabulary and `weppy://ui-studio/functional-rules` to interpret deterministic findings and platform evidence. These are design aids, not prerequisites for a narrow valid mutation or delivery.
+For new screens, follow “Build game UI” in `weppy://ui-studio/guide`. Connect the selected artwork to the actual UI tree, game values and input handlers.
+
+Read `weppy://ui-studio/guide` before creating or redesigning UI. Use the registered MCP server name from resource discovery. If the host reports an unknown server, list resources and reuse the returned server and URI exactly; a normalized tool prefix may differ from the server name. Use `weppy://ui-studio/tokens` for optional vocabulary and `weppy://ui-studio/functional-rules` to interpret deterministic findings and platform evidence. These are design aids, not prerequisites for a narrow valid mutation or delivery.
+
+For a new set, resolve the [UI art choice](../../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#choose-the-ui-art) before creating the tree. Include the chosen button face, icon treatment and state in the authoring call and check the rendered pair.
 
 Determine whether the request is first creation, quality improvement, a narrow edit, or review only. For first creation, use the runtime guide’s composition advice to read the actual viewport and camera, then plan what players need to see during play or in a focused window. Use the player-facing language the user specifies or the game uses. For improvement, inspect the UI/controller and distinguish preserved behavior from editable composition. For review only, stop at observations and recommendations. Reuse existing scoped creation or repair authority unless the current request narrows it or explicitly prohibits changes.
 
@@ -12,7 +16,7 @@ Assess existing screens before selecting a method. Use the user's description an
 
 Infer unclear scope from project evidence first. For a new screen or set with no review preference, briefly explain the layout-and-parts workflow and offer a draft review or delegated completion. Give a recommendation based on the likely rework. Honor an explicit workflow choice. A requested layout review ends at the draft, and delegated completion continues through implementation, visual refinement and available verification within existing authorization. See the runtime guide for reference and consent handling.
 
-For new UI and visual improvements, always present a short asset recommendation before settling the layout. Give the role, the reason and the source or production route. The user chooses whether to apply it. If the choice is open, include a native UI option. Honor an existing choice or delegation. An empty candidate list or skipped brief still calls for a recommendation from the available evidence. See the runtime guide for authorization boundaries.
+For new UI and visual improvements, always present a short asset recommendation before settling the layout. Give the role, the reason and the source or production route. The user chooses whether to apply it. If the source is open, propose the generated parts and explain the fallback. Honor an existing choice or delegation. An empty candidate list or skipped brief still calls for a recommendation from the available evidence. See the runtime guide for authorization boundaries.
 
 For public Roblox assets, use the [Creator Store reference](../../weppy-roblox-assets-guide/references/creator-store.md) to confirm the free listing, asset ID and Studio fit. External free files follow their own usage terms.
 
@@ -39,6 +43,8 @@ For a semantic `slot_action`, a single-row layout is an option when it fits real
 Use `manage_ui.preview` in Edit mode for a representative primary view when useful. Its sidecar preserves the target, profile and geometry evidence. A still image supports composition review; actual input and state transitions need their own observations. Do not call Edit capture during a Play session.
 
 For optional visual review, the calling agent submits `manage_ui.check` with `visualReview`, the exact saved `snapshotId`, a non-empty summary and `recompose | refine | approved`. The verdict is advisory and cannot expand a review-only or narrow-edit request. Required imagery that is still a placeholder remains an unmet requested outcome. User-selected no-imagery and intentional flat control directions are valid.
+
+For a HUD that changes with gameplay, follow one representative transition in Play. On boss entry, check which objective reads first, whether stage progress is still findable, and whether the attack sightline and inputs remain clear. On exit, check that the boss bar retires and the actual next goal is visible. For a reward, try the offered action at the phase where it is allowed and check the resulting equipment or applied value. Compare persistent backing against both bright and busy or dark scenery at a relevant viewport. Record which transitions and inputs you observed and which remain untested.
 
 Review the reading order, cohesion of icons/type/panels/buttons, finish at actual display size and fit with the world or play situation. Compare with matching camera, viewport, content and state where possible. Record the observed change in the existing summary or findings and keep visual judgment separate from asset provenance, load status and input results.
 

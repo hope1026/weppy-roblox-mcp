@@ -41,12 +41,16 @@ jobs:
               references: ['environment-workflow.md', 'preset-catalog.md'],
             },
             {
+              name: 'weppy-roblox-game-design-guide',
+              references: ['first-use-implementation.md', 'playable-loops.md', 'rewards-and-economy.md'],
+            },
+            {
               name: 'weppy-roblox-project-guide',
               references: ['project-layout.md', 'runtime-and-naming.md', 'content-design.md'],
             },
             {
               name: 'weppy-roblox-game-feel-guide',
-              references: ['game-feel-patterns.md'],
+              references: ['game-feel-patterns.md', 'studio-vfx.md'],
             },
             {
               name: 'weppy-roblox-game-presentation-guide',
@@ -74,6 +78,7 @@ jobs:
             'plugins/weppy-roblox-mcp/skills/weppy-roblox-environment-guide/SKILL.md',
             'plugins/weppy-roblox-mcp/skills/weppy-roblox-game-feel-guide/SKILL.md',
             'plugins/weppy-roblox-mcp/skills/weppy-roblox-game-presentation-guide/SKILL.md',
+            'plugins/weppy-roblox-mcp/skills/weppy-roblox-game-design-guide/SKILL.md',
             'plugins/weppy-roblox-mcp/skills/weppy-roblox-project-guide/SKILL.md',
           ];
           const forbidden = [
@@ -447,8 +452,14 @@ jobs:
                 ;;
               outdated)
                 seed_native_plugin "$target"
-                rm -r "$target/skills/weppy-roblox-project-guide"
+                rm -r "$target/skills/weppy-roblox-project-guide" "$target/skills/weppy-roblox-game-design-guide"
                 rm "$target/required-skill-files.txt"
+                ;;
+              seven-skills)
+                seed_native_plugin "$target"
+                rm -r "$target/skills/weppy-roblox-game-design-guide"
+                sed '/weppy-roblox-game-design-guide/d' "$target/required-skill-files.txt" > "$target/seven-skill-files.txt"
+                mv "$target/seven-skill-files.txt" "$target/required-skill-files.txt"
                 ;;
               damaged)
                 seed_native_plugin "$target"
@@ -456,7 +467,7 @@ jobs:
                 ;;
               damaged-reference)
                 seed_native_plugin "$target"
-                rm "$target/skills/weppy-roblox-project-guide/references/project-layout.md"
+                rm "$target/skills/weppy-roblox-game-design-guide/references/rewards-and-economy.md"
                 ;;
               install-failure)
                 seed_native_plugin "$target"
@@ -533,6 +544,7 @@ jobs:
           run_antigravity_fixture 'Antigravity clean install' 'installed:' clean
           run_antigravity_fixture 'Antigravity current reinstall' 'reinstalled:' current
           run_antigravity_fixture 'Antigravity outdated update' 'updated:' outdated
+          run_antigravity_fixture 'Antigravity seven-skill update' 'updated:' seven-skills
           run_antigravity_fixture 'Antigravity damaged repair' 'repaired:' damaged
           run_antigravity_fixture 'Antigravity missing reference repair' 'repaired:' damaged-reference
           run_antigravity_fixture 'Antigravity CLI missing fallback' 'fallback:' cli-missing
@@ -584,6 +596,7 @@ jobs:
           test -f "$target/skills/weppy-roblox-game-feel-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-game-presentation-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-project-guide/SKILL.md"
+          test -f "$target/skills/weppy-roblox-game-design-guide/SKILL.md"
           test ! -f "$target/mcp_config.json"
           node <<'NODE'
           const fs = require('fs');
@@ -615,6 +628,7 @@ jobs:
           test -f "$target/skills/weppy-roblox-game-feel-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-game-presentation-guide/SKILL.md"
           test -f "$target/skills/weppy-roblox-project-guide/SKILL.md"
+          test -f "$target/skills/weppy-roblox-game-design-guide/SKILL.md"
           test ! -e "$target/.claude-plugin"
           printf '✓ Antigravity CLI hybrid skill-only plugin verified\n'
 
@@ -912,7 +926,15 @@ jobs:
               'outdated' {
                 Copy-NativePlugin $target
                 Remove-Item (Join-Path $target 'skills/weppy-roblox-project-guide') -Recurse -Force
+                Remove-Item (Join-Path $target 'skills/weppy-roblox-game-design-guide') -Recurse -Force
                 Remove-Item (Join-Path $target 'required-skill-files.txt') -Force
+              }
+              'seven-skills' {
+                Copy-NativePlugin $target
+                Remove-Item (Join-Path $target 'skills/weppy-roblox-game-design-guide') -Recurse -Force
+                $inventory = Join-Path $target 'required-skill-files.txt'
+                $previousFiles = Get-Content $inventory | Where-Object { $_ -notlike 'skills/weppy-roblox-game-design-guide/*' }
+                Set-Content $inventory $previousFiles -Encoding utf8NoBOM
               }
               'damaged' {
                 Copy-NativePlugin $target
@@ -920,7 +942,7 @@ jobs:
               }
               'damaged-reference' {
                 Copy-NativePlugin $target
-                Remove-Item (Join-Path $target 'skills/weppy-roblox-project-guide/references/project-layout.md') -Force
+                Remove-Item (Join-Path $target 'skills/weppy-roblox-game-design-guide/references/rewards-and-economy.md') -Force
               }
               'install-failure' {
                 Copy-NativePlugin $target
@@ -1019,6 +1041,7 @@ jobs:
           Invoke-AntigravityFixture 'Antigravity clean install' 'installed:' 'clean'
           Invoke-AntigravityFixture 'Antigravity current reinstall' 'reinstalled:' 'current'
           Invoke-AntigravityFixture 'Antigravity outdated update' 'updated:' 'outdated'
+          Invoke-AntigravityFixture 'Antigravity seven-skill update' 'updated:' 'seven-skills'
           Invoke-AntigravityFixture 'Antigravity damaged repair' 'repaired:' 'damaged'
           Invoke-AntigravityFixture 'Antigravity missing reference repair' 'repaired:' 'damaged-reference'
           Invoke-AntigravityFixture 'Antigravity CLI missing fallback' 'fallback:' 'cli-missing'
@@ -1094,7 +1117,8 @@ jobs:
             'skills\weppy-roblox-environment-guide\SKILL.md',
             'skills\weppy-roblox-game-feel-guide\SKILL.md',
             'skills\weppy-roblox-game-presentation-guide\SKILL.md',
-            'skills\weppy-roblox-project-guide\SKILL.md'
+            'skills\weppy-roblox-project-guide\SKILL.md',
+            'skills\weppy-roblox-game-design-guide\SKILL.md'
           ) | ForEach-Object {
             if (-not (Test-Path (Join-Path $target $_))) { throw "Missing hybrid plugin file: $_" }
           }
