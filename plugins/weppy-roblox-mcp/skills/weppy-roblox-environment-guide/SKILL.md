@@ -1,11 +1,19 @@
 ---
 name: weppy-roblox-environment-guide
-description: Use when building natural Roblox backgrounds through WEPPY Roblox MCP - generating realistic terrain with biome presets, applying environment mood presets (lighting, atmosphere, sky, water), scattering props, and iterating with screenshot verification.
+description: Use when building natural Roblox backgrounds with terrain and mood presets or scattering props through WEPPY Roblox MCP. Use for ambient motion and responsive scenery, or when reviewing map floors and props for flicker or inconsistent player collisions.
 ---
 
 # WEPPY Roblox Environment Guide
 
 For camera, space, character, and UI relationships, consider the available `weppy-roblox-game-presentation-guide`. The natural-landscape workflow below is useful when it fits the request; interiors, cities, and obstacle courses need not begin with terrain. Preserve the user's chosen style and scope.
+
+For layered floors or props along a player route, follow [Walk the affected route](references/environment-workflow.md#walk-the-affected-route). This also applies to existing and hand-built maps.
+
+For a hand-built world, choose the material and collision role of a road, wall or post when placing it. Check the player-height approach and one plausible obstruction before repeating a prop family.
+
+When a space should feel active, choose motion that suits its role using [environment motion](references/environment-workflow.md#give-environment-objects-a-reason-to-move). For smoke, steam or another environmental effect, use the [Studio VFX guide](../weppy-roblox-game-feel-guide/references/studio-vfx.md#moving-airship-exhaust).
+
+For a finished stylized scene, use [the concept-to-Studio workflow](../weppy-roblox-game-presentation-guide/references/world-and-character-presentation.md#art-direct-one-game-view) before choosing terrain and prop tools. A biome preset supplies ground; the landmark and the foreground silhouette often need their own modeled assets. For voxel foliage, test one stepped canopy in the real camera before scattering the family.
 
 ## Suggested Workflow
 

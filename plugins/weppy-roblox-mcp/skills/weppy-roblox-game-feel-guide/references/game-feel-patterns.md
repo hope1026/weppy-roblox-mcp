@@ -4,6 +4,10 @@ Read only the sections relevant to the requested experience. The examples are de
 
 ## Combat impact
 
+**First implementation.** Read the action's timing, hit rule and weapon or character setup. For rapid fire, a short recoil and muzzle cue can acknowledge each shot while the aim stays steady. Show a target reaction at the confirmed contact point on a hit. An unobstructed miss has only the firing cues. For a dodgeable slam, a raised pose and a readable danger area can anticipate the strike, followed by a localized impact when the existing hit window opens and a recovery pose as control returns. Choose movement that reads with the actual rig and gameplay camera. Match the game's visual style and reduce layered effects if repeated use hides the next attack. Try the action at normal speed, including a miss and a repeat or interruption, before copying its timing to other abilities.
+
+For an unclear attack footprint or a burst that obscures the next attack, see the [boss ground slam](studio-vfx.md#boss-ground-slam).
+
 **When it may help:** The player should recognize a successful hit or feel a particular attack's weight, but the current hit is hard to read or feels disconnected.
 
 **Options:**

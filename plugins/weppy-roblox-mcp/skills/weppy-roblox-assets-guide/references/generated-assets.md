@@ -1,8 +1,18 @@
 # Generated Assets Reference
 
+For the production workflow and image-source priority, see “Build game UI” in `weppy://ui-studio/guide`.
+
 When a finished set's visual direction is unresolved or a user reports that native blockout surfaces still look unlike their intended game UI, inspect candidate panel/button/slot parts as well as icons. Consider reviewed project skins, [free Creator Store assets](creator-store.md), and external free packs with confirmed usage terms. Inspect the actual visual fit for the role. Show real inspected examples with a recommendation if the user wants to choose. When the user delegates direction, choose a suitable candidate within existing authorization. Distinguish a functioning blockout from the requested visual result and report an unresolved gap honestly. Explicit native/text-only requests remain valid.
 
 Choose generation only for the part that benefits from it. Existing project assets, reviewed shared parts and native UI are valid alternatives. For local AI images, confirm a callable image tool and a local output channel; do not infer capability from a model or client name. Missing capability uses a supported alternative rather than an invented asset ID.
+
+## Preview generated HUD art locally in Studio
+
+To render a cropped generated PNG in a Studio client without uploading, use the bundled [local image preview converter](local-image-preview.py) with Python and Pillow. For example, run `python3 local-image-preview.py pouch.png PouchPreview.client.luau --max-edge 96` from its directory. Use a larger edge for a wide painted progress rail. Create an ImageButton or ImageLabel in the sample GUI and add the emitted source as a LocalScript child of that image control with `manage_scripts`. Keep the real button hit area and the editable fill separate. Use the target Studio client frame for the visual review; Edit mode does not run LocalScripts. This preview is local; reusable live assets need an authorized published image. If editable images are unavailable, report that evidence and use a supported route. Keep a working image as an image rather than expanding its pixels into hundreds of GuiObjects.
+
+For a visual study without a remote upload, preserve the original PNG and test one small icon on a dedicated ImageLabel first. One verified Edit-mode route uses a local Studio Run Script and an EditableImage. Decode the PNG **outside Studio** into RGBA pixels, size the preview for its target control, and package those pixels in a loader file alongside the sample. In the loader, verify the decoded buffer has exactly width × height × 4 bytes, then use `AssetService:CreateEditableImage({Size = size})`, `image:WritePixelsBuffer(Vector2.zero, size, pixels)` and `label.ImageContent = Content.fromObject(image)`. PNG file bytes themselves are not an RGBA buffer. Load the file through Studio's Run Script action; keep large pixel payloads out of the command bar. Check one real viewport render before loading the rest. Preserve the loader for reopening: an object-backed preview is session-local. Report it as such. If the API is unavailable, use a supported image source in scope.
+
+For a local scene with multiple images, an isolated client-side preview can rebuild the same EditableImages from embedded RGBA data in a sample LocalScript during Studio Play. Set the sample camera to the authored view, render the UI into PlayerGui and capture that client with the WEPPY playtest frame tools. Entering the client for a rendered frame does not require implementing or exercising game mechanics. Keep packed image data separate from the UI layout and write it in bounded chunks when the tool limits payload size. Check real pixels from one small icon, then load the remaining images. Keep the original PNG files. An Edit screenshot alone will not execute this preview script.
 
 ## Source and authorization
 
@@ -41,6 +51,12 @@ For 9-slice, choose `SliceCenter` and `SliceScale` from the actual usable image 
 Check the composed native background, existing `UIStroke`, new image and state overlays together. An uncovered square background or doubled outline can remain outside a cut-corner frame. Decide which layer draws each boundary while preserving meaningful selection, equipment, grade and availability. Reuse a native tint/badge when it serves the state; do not generate one image for every state by default.
 
 Upload completion and `IsLoaded` establish delivery/loading, not clean borders, readability or visual quality. Inspect relevant rendering separately and report what was not checked. Keep reusable approved IDs and known crop/slice choices in existing project/asset records where supported; no new manifest or compulsory review gate is needed. See [game UI patterns](../../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md) for composition rather than asset-only fixes.
+
+## Shape and articulate a model
+
+Start with the major masses. Split a form where it changes thickness, changes direction, needs a visible gap, or moves independently. Taper a tail in sections, separate a jaw at its hinge, or step down from a broad thigh to a narrow shin. Keep a continuous plate or distant wall simple. Place the smallest details where players will see or use them, such as an eye, tooth, grip or boarding latch.
+
+Choose editable Studio parts for modular or block-toy forms when their spacing and angles carry the silhouette. Use an authored mesh from Blender when a distinctive curve, taper or close-up contour benefits from it. Combine the two when useful: a shaped hull can carry a separate rotor and a simple boarding collider. Set the hinge or shaft and leave travel clearance while the pieces are still easy to rearrange. Judge the imported result at its actual distance. A part count or render in a modeling tool cannot establish that result in Studio.
 
 ## Review a model after creation or import
 

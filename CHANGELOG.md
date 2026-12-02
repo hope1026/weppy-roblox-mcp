@@ -9,6 +9,20 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.3] - 2026-12-03
+
+### Improvements
+
+- **Choose a game before building** — For an open-ended game request, the AI can suggest two playable ideas, pair each with a visual style, and wait for your choice. Give it a direction or delegate the decision to start building.
+- **Build a HUD around the game view** — UI Studio guidance covers illustrated buttons, progress frames, readable currency counts and translucent quickslot grids. Preview locally generated artwork in Studio before deciding whether to upload it.
+- **Shape the first scene and tutorial** — The updated skills guide the AI through concept art, environment and character modeling, and checking the result at gameplay size. First-visit guidance covers the route to the objective and how players can skip it.
+- **Stop connected AI agents together** — The Dashboard Connection page can force quit all connected AI agent processes after confirmation.
+
+### Bug Fixes
+
+- **Click game UI during a Play test** — Structured UI clicks now use the Play client that owns the target button, fixing failures when the Edit session could locate a button but could not deliver the click.
+
 ## [2.20.2] - 2026-12-01
 
 ### Added

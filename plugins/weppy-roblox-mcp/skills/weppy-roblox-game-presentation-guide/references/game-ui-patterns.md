@@ -4,7 +4,7 @@ This reference owns visual composition decisions. Use the [UI Studio runtime gui
 
 ## Read the player's decision
 
-Identify what the player must notice, decide and do. Include the camera and input context, information urgency and frequency, actual data, and existing project art. A short request permits a reasonable revisable direction. A missing concept leaves genre and world art unspecified; it does not require a product-dashboard aesthetic or an automatic fantasy/SF preset.
+Identify what the player must notice, decide and do. Include the camera and input context, information urgency and frequency, actual data, and existing project art. For a new HUD or set, resolve its art direction below. A missing concept leaves genre and world art unspecified; it does not require a product-dashboard aesthetic or an automatic fantasy/SF preset.
 
 Determine how the current UI should inform this request. An explicit temporary prototype can provide data and working actions while the appearance changes. An established design is a continuity reference when that matches the user's goal. Keep unknown status explicit, distinguish observations from inference, and judge function, layout, style and assets separately. Offer a concise recommendation grounded in the request and ask only about decisions that affect the result. Record the chosen scope through the UI Studio assessment guidance when useful.
 
@@ -13,6 +13,59 @@ If the screen job remains unclear after inspecting the project, a brief choice b
 For first creation, compose from those decisions. For quality improvement, inspect the visible issue and controller before choosing a repair, refinement or recomposition. Preserve behavior, data and state meaning; if hierarchy is the problem, size and content allocation may change within scope. A narrow edit keeps its narrower boundary. Review-only ends at recommendations.
 
 Screen job and presentation are separate: gameplay HUD supports the world view; inventory can be a focused overlay or a fuller screen; an intro supports entry to play. Share visual expression and state meanings across the game without copying one navigation shell, backdrop or layout into every screen. Modal focus does not authorize pausing the simulation or disabling controls.
+
+## Choose the UI art
+
+Use the requested style, creator-supplied reference or established project UI directly. A reference offered as inspiration can inform several options. If only the game or world is defined, offer two or three suitable treatments for the **same** game button and icon before building. Describe the surface, silhouette, artwork and meaningful state in player language. Recommend one with a reason; ask which to use, adapt or delegate, then wait. A text comparison is sufficient. Carry a selected or explicitly delegated choice through subsequent screens. A small fix to an existing control keeps its established style.
+
+### Offer a screen template with its artwork
+
+From the UI Studio token resource (`weppy://ui-studio/tokens`, `screen_templates`), select candidates by the player's task. The menu includes an open-playfield HUD, illustrated shortcuts, a focused comparison sheet, an equipment catalog and a character-led lobby. A game can combine a quiet field HUD with a fully opaque comparison sheet. With an explicit look, assemble directly within it. For an open request, name the recommended template, which part of the world stays clear, and how the action button and icon will be made. Bundle any missing choice of art source into the same options.
+
+Additional supplied visual references illustrate those differences:
+
+- In the escape scene the runner, parachutist and route occupy the center. Status bars and action chips use their own colored faces near the edges. In the circular menu, by contrast, dark solid wells support pale equipment silhouettes and a colored book. Apply opacity to the local surface that needs it.
+- The rebirth comparison puts arrows and paired values on opaque white while touch controls remain visible outside it. The inventory/shop promotional mockup uses smoky glass, a selected outline, object thumbnails and separate prices. Choose between these by the comparison the player needs to make.
+- The two illustrated lobby references preserve the central character. One groups prominent colored hexagonal actions to the side; the other uses translucent cut-edge mission panels with emblem art. These are composition references; their provenance as Roblox gameplay is unverified.
+
+If the chosen look depends on drawn objects, recommend an actual production route and identify the part: reuse project art, search and apply a verified free compatible Store image, or generate a matched original cutout locally. Use the [Creator Store workflow](../../weppy-roblox-assets-guide/references/creator-store.md) or [generated image workflow](../../weppy-roblox-assets-guide/references/generated-assets.md) when selected. A style name alone gives no specific source permission. Carry an approved route through to a rendered asset, or state what remains at preview stage. Native controls still own changing values, input and state.
+
+### Read the reference at gameplay size
+
+These observations come from particular frames. Use the relationship between art and action to design original parts; a still shows appearance, not press timing or population-wide preferences.
+
+| Observed screen | Transferable art decision |
+| --- | --- |
+| [Adopt Me! hotbar](https://www.playadopt.me/news/profile-and-qol-improvements) shows individually pictured objects on white circular slots, small numbered badges at their lower edge and a contrasting backpack glyph. | Keep the object large and the binding secondary. For a cozy collection game, illustrate the same object at the same angle when it becomes a button. |
+| [Pet Simulator 99 rank rewards and pinned inventory](https://www.biggames.io/post/pet-simulator-99-update-99) use dark contours around bright rewards and type, lime claim buttons and a pink close control. The bag marks the inventory heading and category rail. | A playful set can share ink weight and a lower shadow across objects and buttons while reserving a distinct color and verb for the available action. |
+| [Roblox laser-tag sample](https://create.roblox.com/docs/tutorials/curriculums/user-interface-design/choose-an-art-style) pairs a clipped player strip with a compact white blast silhouette in a hexagonal control. | For a precision action, repeat a cut edge and use a high-contrast silhouette that survives at thumb size. |
+
+The following examples describe creator-supplied gameplay captures. Treat the platform menu separately from game-authored controls.
+
+- **Bright simulator HUD and equipment offer.** A cart and book sit on stud-patterned green and blue buttons; a red badge crosses the corner. In another view the basket itself is the shop button, and a bench preview sits beside its upgrade price. Pick whether the illustrated object or the colored button face leads. Use outlined numerals and keep badges clear of the object.
+- **Class cards and combat HUD.** Five fanned class cards share corner fittings and rays; poses, equipment and hues distinguish the classes. Pixel illustrations carry through to the loading gauge. During combat, painted ability icons sit in a compact hotbar, with separate health and skill gauges. Carry class identity into skill art while freeing the center for play.
+- **Duel lobby and locked equipment.** Flat white task symbols sit on dark translucent surfaces. A gold key above the scene reappears beside the unlock price; the locked silhouette is crossed by chains. Use an object motif to connect balance, cost and state; reserve stronger surface contrast for the current action.
+- **Busy multiplayer lobby.** Large illustrated shop and equipment controls lead a family of smaller illustrated shortcuts. Coin and gem silhouettes repeat beside their balances, while a locked slot shows a padlock and level. Vary backing and label size with priority while retaining a common icon perspective and edge.
+
+### Adapt an observed style to the actual game
+
+| Direction to consider | Button and icon treatment | Meaningful state |
+| --- | --- | --- |
+| Illustrated arcade controls for quick collection | Give the button a bright face and dark lower edge. Use a large drawn object with the same outline weight. Keep an outlined number or short verb legible over busy scenery. | Move the face toward its lower edge on press. Attach a numbered badge only to the control with new content. |
+| Framed fantasy art for choosing a class or ability | Carry a small corner fitting and painted lighting from the portrait frame onto the action button. Crop the ability icon around the recognizable equipment. | Lift the chosen card or add an inset selection mark; preserve the class color when the control is unavailable. |
+| Compact equipment display for an active playfield | Use a quiet translucent backing, a clearly cut action edge and a single object silhouette. Reserve a stronger accent for an available action, resource or hazard. | Reuse the resource pictogram at the counter and cost. Indicate a locked action with a padlock, silhouette or visible requirement. |
+
+Select or invent a different treatment when the creator's world calls for it. Borrow what makes a small object and its action recognizable. Decide which edges, highlights and marks survive at the actual size before repeating them across the HUD.
+
+### Carry the choice into controls
+
+Start ordinary gameplay HUD art on a clear surface. Try object and amount, skill icon and binding, or bag and caption directly over the scene. Add a local translucent backing only where several lines need grouping or the scene defeats readability. Check it against light and dark scenery; use the lightest backing that still works. Reserve panel strokes for a meaningful edge, focus or selection. When removing a plate, give text and quantities enough size, weight, space and contrast over both bright and dark scenery. Use a close text outline where needed. For a multi-slot hotbar, default to equal translucent cells in a row or grid, with each binding, icon and count inside its own hit area. An individual shortcut can float freely. Retain a radial or unboxed arrangement when the creator or input model calls for it. Keep artwork, live values and important gauge fill strong independently.
+
+When a supplied RPG HUD is the minimum finish, compare like roles in the whole play frame. The bag reads from its handle, fastening and bright front plane; the shop from its canopy. The gem and coin sit beside outlined numbers without enclosing the playfield. For a treasure shortcut, make the chest lid and latch recognizable at play size, with a short separate caption if needed. A matching gold palette and two successfully loaded images alone leave scale, modeling, lighting and text contrast untested. Preserve the actual game scope.
+
+For example, a lighthouse repair HUD might use a toy fuse with a dark outline and a chunky switch with a depressed lower lip, or an inspection sheet with a drawn fuse and an ink-stamp repair button. Give each option a recognizable silhouette, a surface/light treatment, type and a state cue beyond hue. Match the actual game and use existing art, approved images or native geometry that renders the chosen shape. A color value or an asset name alone does not draw it.
+
+At normal HUD size, compare the built action and its icon with what the creator picked. Can you see the promised object, edge or material in both? Try the relevant control state. If only the palette matches, change the actual button face and icon artwork. For a promised ink seal, inspect the stamped impression at HUD size: an open paper center, an ink contour and a legible maker’s mark can convey it even with the label covered. A solid red bar with white text can still read as a generic action. Apply those decisions when another screen uses the same action or object.
 
 ## Start from the way the game plays
 
@@ -67,9 +120,25 @@ These are published reference captures. Use the layout relationships to reason a
 
 ## Apply the player's current context
 
+Follow an actual change in objective through the HUD. Decide what reads first, what stays for continuity and what recedes. For example, a journey can foreground the route. A boss encounter can promote the boss name and health near the normal sightline while retaining a compact stage cue. Clearing it can give that space to the open exit or a usable reward. In a race, lap position and then the finish result may take those roles. Check the play camera, touch controls and any incoming hazards before choosing their positions.
+
+Keep persistent HUD backing close to the text or gauge it supports so the world shows through unused space. Let utility controls recede and give the current action a distinct silhouette or edge that fits the art direction. In an equipment offer, an enabled button says the action is available. An increase in effective power needs its own comparison. Use a verb for the action, a persistent mark for the equipped state, and values or a symbol alongside color for gain or loss. Use the [reward rules](../../weppy-roblox-game-design-guide/references/rewards-and-economy.md) to decide which offer makes sense.
+
 Roblox's [UI/UX guidance](https://create.roblox.com/docs/production/game-design/ui-ux-design) asks what players are doing and what they need for the next decision. In a dense RPG-style inventory, readable object tiles and selected-item details can work together; show selection, equipment and directional focus as independent meanings, including when the selected and equipped items differ. A label, symbol or outline can reinforce the distinction without relying on color alone ([accessibility guidance](https://create.roblox.com/docs/production/publishing/accessibility#color-non-reliance)).
 
 In an FPS-style view, consider the aim, target and normal movement sightline before placing UI. Present ammunition, reload and condition cues only when those states exist, using compact readable elements and brief meaningful feedback without obscuring the target. These examples do not prescribe positions or add mechanics. Adapt hints, focus and grouping to supported inputs and viewports, and label simulated or untested device coverage ([adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design)).
+
+## Guide the current action
+
+When a tutorial sends the player somewhere, recommend a clear directional guide from the avatar's current position all the way to the interaction point. Even for a shop directly across a visible square, show the way across it. Footprints ahead of the player, a guide character leading the way, or a light ribbon following the walkable path can each do this. Choose the form, color and motion to fit the game. If the creator explicitly wants unguided discovery in a particular area, honor that choice there.
+
+Keep the guidance useful from the character's current position as they move, turn away, respawn or take a detour. At arrival, hand off to the actual interaction. On Skip, retire tutorial cues and keep ordinary entrances and danger signals available.
+
+For example, *if ground chevrons fit the scene*, reuse a short row ahead of the avatar and aim it along walkable ground. A soft highlight can travel toward the next turn independently of position updates. Keep the underlying direction readable when the player prefers reduced motion.
+
+For a menu step, anchor a highlight or pointer to the real control, following its position when the layout changes. Reveal each target in order as its parent menu opens. A short verb or current input hint can clarify the cue on touch, keyboard or controller.
+
+Keep the real control clickable and focusable through any decorative overlay. Keep Skip reachable even while a menu step is active. On success, early completion or dismissal, remove obsolete pointers and release tutorial-owned focus or input locks. Preserve the normal menu controls.
 
 ## Connect visual direction and roles
 

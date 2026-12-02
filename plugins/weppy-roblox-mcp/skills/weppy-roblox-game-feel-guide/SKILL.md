@@ -1,6 +1,6 @@
 ---
 name: weppy-roblox-game-feel-guide
-description: Suggest context-sensitive Roblox game feel improvements for combat impact, reward collection, movement, and interaction feedback when users ask for polish, responsiveness, or help with a specific feel problem. Preserve the user's intent and game concept; ordinary game creation alone does not call for a polish pass.
+description: Use when building an attack, ability or interaction whose motion and feedback communicate timing or outcome, when creating or tuning gameplay visual effects (VFX), or when tuning Roblox combat impact, reward collection, movement and responsiveness. Match the game's intended pace and controls.
 ---
 
 # WEPPY Roblox Game Feel Guide
@@ -14,6 +14,12 @@ Use the request and available project context to understand the desired feeling,
 Ask a focused question only when missing intent would materially change the recommendation. Reuse what the user already told you; conditional suggestions can be enough when the context is incomplete.
 
 Quiet, abrupt, awkward, delayed, restrained, and highly precise responses can all be intentional. More animation, shake, sound, or input forgiveness is not automatically better. Keeping the current behavior or adding nothing is a valid recommendation. Do not introduce combat into a non-combat game or redesign its mechanics to create a use for an effect.
+
+For a new action, build the cue that lets a player read the action at its intended speed. For physical combat, choose the moving weapon, limb or chassis and its contact or muzzle point while building the model. Leave space for the jaw to open or the striking arm to rise during anticipation. Watch one attack at gameplay distance: the pose, direction and effect should read together on firing, missing and hitting. For a dodgeable enemy, see whether the body announces the strike and recovers after impact. Record what was visible separately from the damage and clear result. Use the relevant pattern below for the first playable version. A larger polish pass is a separate choice.
+
+For Studio VFX, use [Build and tune visual effects](references/studio-vfx.md) to choose the effect object, preview the cue and diagnose what players see.
+
+When implementing the first enemy, make anticipation readable in the body itself. Translate the root to travel, and animate a feature relative to that root to act: give a soft body a wider, lower outline before takeoff and extend on release, or let a hinged jaw open and snap. Keep feet or contact points grounded during preparation. During a shot, connect a visible cast, throw or strike pose to the hand/tool origin. Inspect the preparation and contact at the same camera angle so a colored warning or a change in health does not conceal a rigid actor.
 
 ## Offer fitting options
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "WEPPY Roblox Environment Guide"
-  short_description: "Natural terrain, mood, and prop scatter guide"
-  default_prompt: "Use $weppy-roblox-environment-guide to generate natural terrain with biome presets, apply environment mood presets, scatter props, and verify with screenshots."
+  short_description: "Build living scenery and check map surfaces and collisions"
+  default_prompt: "Use $weppy-roblox-environment-guide to generate natural terrain with biome presets, apply environment mood presets, scatter props, choose movement for scenery, and check layered floors and prop collisions along player routes when relevant."
