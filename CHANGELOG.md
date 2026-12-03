@@ -11,6 +11,13 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.5] - 2026-12-03
+
+### Improvements
+
+- **Clearer WEPPY toolbar icons** — The Roblox Studio toolbar and Dashboard browser tab use a white WEPPY mark on a dark tile. The Dashboard sidebar mark follows the light or dark theme.
+
 ## [2.20.4] - 2026-12-03
 
 ### Improvements
