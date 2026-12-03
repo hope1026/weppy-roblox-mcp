@@ -10,6 +10,13 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.4] - 2026-12-03
+
+### Improvements
+
+- **New WEPPY logo** — You’ll see the new mark in the Dashboard tab and sidebar, the Roblox Studio toolbar, and the WEPPY AI Agent Plugin in Codex.
+
 ## [2.20.3] - 2026-12-03
 
 ### Improvements
