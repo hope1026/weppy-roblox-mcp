@@ -1,6 +1,6 @@
 {
   "name": "weppy-roblox-ai-toolkit",
-  "version": "2.20.3",
+  "version": "2.20.4",
   "description": "WEPPY AI Agent Plugin for Codex.",
   "author": {
     "name": "hope1026"
@@ -34,7 +34,9 @@
     "defaultPrompt": [
       "Control Roblox Studio with WEPPY and use the included workflow skills"
     ],
-    "brandColor": "#14B8A6",
+    "brandColor": "#513DB7",
+    "composerIcon": "./assets/weppy-mark.svg",
+    "logo": "./assets/weppy-mark.svg",
     "screenshots": []
   }
 }
