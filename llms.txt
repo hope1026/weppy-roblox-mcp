@@ -88,9 +88,8 @@ settings does not run in the public game. If a local WEPPY record shows that
 Studio-only protection was explicitly removed, the Dashboard adds a note only
 for that Place. Rojo remains optional for omitting test source from a production
 project. Currency or progress saved by game code can remain after a test, and
-Places in the same Experience can share that data. WEPPY does not scan or
-certify deployment files, remove test code, build deployment copies, or publish
-through this guide.
+Places in the same Experience can share that data.
+With a Studio Place selected in Edit mode, use **Check assets** to find temporary or local references and scripts to review before publishing. You can also call `system_info.publish_asset_check`. Confirm permissions and asset loading in the published experience.
 
 Run mode is for an explicitly requested server-only check. Raw Luau is an
 advanced explicit opt-in when a diagnostic does not fit the structured steps.
@@ -139,7 +138,7 @@ Codex:
 codex plugin marketplace add hope1026/weppy-roblox-mcp
 ```
 
-After adding the Codex marketplace, restart Codex, open Plugin Directory, and install WEPPY AI Agent Plugin. The Roblox project guide helps the agent locate the editable source in existing games and organise shared code and Place-specific configuration in new games.
+After adding the Codex marketplace, restart Codex, open Plugin Directory, and install WEPPY AI Agent Plugin. The Roblox project guide helps the agent locate the editable source in existing games and recommends matching `game/` and `dev/` folders for scripts, upload sources, gameplay data, and Place presets in new games.
 
 Antigravity:
 

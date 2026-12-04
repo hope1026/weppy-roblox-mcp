@@ -20,6 +20,11 @@
         "manage_assets.generate_thumbnail"
       ]
     },
+    "publish-asset-check": {
+      "skill": "weppy-roblox-assets-guide",
+      "reference": "references/generated-assets.md",
+      "actions": ["system_info.publish_asset_check"]
+    },
     "generated-assets": {
       "skill": "weppy-roblox-assets-guide",
       "reference": "references/generated-assets.md",

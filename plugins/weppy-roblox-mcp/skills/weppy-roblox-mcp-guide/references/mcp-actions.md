@@ -86,12 +86,14 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
 ### `query_instances.class_info`
 
 - Tier: `basic`
-- Route: `plugin`
+- Route: `internal`
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params:
   - `className` - string - Roblox class name. Used by: find_child/find_descendant (optional filter), class_info (required), search_class (required).
 - Optional params:
+  - `propertyNames` - array<string> - Optional property names to inspect for type and documented access. Used by: class_info.
+  - `usageContext` - "player_avatar_joints" - Optional Roblox usage context for compatibility guidance. Used by: class_info.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
@@ -885,6 +887,7 @@ validate raw Luau source or an existing Script path without starting a playtest.
 - Required params: none
 - Optional params:
   - `source` - string - Script source code. Used by: set_source (required), create (optional initial source), validate (one of source or path is required).
+  - `usageContext` - "player_avatar_joints" - Optional Roblox usage context for guidance alongside syntax diagnostics. Used by: validate.
   - `path` - string - Path to the script instance. Used by: get_source, set_source, delete, edit_replace, edit_insert, edit_delete, search, get_dependencies, replace, validate.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -3509,6 +3512,20 @@ diagnose Studio connection, identity, state, publish status, and security capabi
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
+### `system_info.publish_asset_check`
+
+Scan the selected Edit Place before Roblox publishing. Reports local or temporary references, registered IDs needing experience permission and moderation checks, and script hints for runtime content. Read-only and bounded. Does not verify published clients. Upload only with authorization, then replace references and verify the published experience in Roblox.
+
+- Tier: `basic`
+- Route: `plugin`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
 ## Tool: `manage_studio`
 
 Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, automated test runs, runtime values, and editor view/rendering QA workflows on Pro.
@@ -3884,6 +3901,20 @@ Capture the current Play viewport as MCP image content during an await_input ste
 - Required params:
   - `sessionId` - string - Structured test session identifier returned by test_session_start. Used by: test_session_status, test_session_stop.
   - `stepId` - string - ID of the active client await_input step.
+- Optional params: none
+
+### `manage_studio.test_session_query`
+
+Read instances or properties from the pinned Play client during an active await_input step. The result does not change step or session verdicts.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Structured test session identifier returned by test_session_start. Used by: test_session_status, test_session_stop.
+  - `stepId` - string - ID of the active client await_input step.
+  - `query` - TestSessionInteractiveQuery - Read-only Play query for the client pinned to the active await_input step. query_instance reads properties and attributes. query_descendants finds exact name and className matches with bounded maxDepth and maxResults.
 - Optional params: none
 
 ### `manage_studio.test_session_input`

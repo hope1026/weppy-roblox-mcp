@@ -2,6 +2,12 @@
 
 Start in the gameplay camera. Decide what players should recognize from the effect's shape, direction and timing. Let the strongest contrast draw attention to the most urgent cue. Preview one change at a time in the same scene, then trigger the action through normal play. [GDC artistic principles of VFX](https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles) · [Riot Games on clarity and visual style](https://www.riotgames.com/en/artedu/visual-effects)
 
+## Give the effect its image
+
+In the first playable action, use a project sprite or a texture made for the chosen style where the player needs to see the action start or resolve. For an inked steam cannon, draw a tapered flash aligned with the barrel and a broken ring of vapor at the impact point. Trigger the flash on firing and the ring on contact. A quiet gardening game might use a small watercolor bloom where a drop reaches the soil. Choose the image for the event the game actually has.
+
+Apply the art to the effect in Studio and trigger the action against the game background. At normal speed, can the player see where it came from and what it touched? If the texture is missing or a fallback renders, identify what actually appeared before adjusting timing or adding particles.
+
 ## Choose the object by what moves
 
 - A slash following a blade can use a `Trail` between two attachments on the moving blade. Enable it for the swing and tune its lifetime to leave the next swing readable.
