@@ -21,7 +21,7 @@ If the build introduces an unfamiliar action, implement its [first-use and skip 
 
 For a new game or a first-play review, [walk through the first visit](references/playable-loops.md#first-visit) from spawn to the first meaningful result. In the first playable plan, name the cue for the player's first step and the gameplay result that retires it. For tutorial travel, recommend a clear directional guide from the character to the destination, including when the entrance is already in view. Honor a creator's request to omit route guidance and the player's Skip choice. Distinguish your design judgment from an observed newcomer attempt.
 
-Once the game direction is settled, carry that first visit through [one playable scene](references/playable-loops.md#build-and-review-one-scene). Let the creator see the visual direction and its reason early. Try the key action in the real camera and revise what fails to read before multiplying similar content.
+When the creator is ready to build a new game, follow the [project guide for the first Place](../weppy-roblox-project-guide/references/project-layout.md#start-a-game). Once the game direction is settled, carry that first visit through [one playable scene](references/playable-loops.md#build-and-review-one-scene). Let the creator see the visual direction and its reason early. Try the key action in the real camera and revise what fails to read before multiplying similar content.
 
 Describe one moment in player terms. What can the player see or learn, what can they choose to do, and how will they recognize the result? Carry that result into the next meaningful choice or the ending. If growth matters, show where the player can use what they earned.
 

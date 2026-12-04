@@ -14,6 +14,14 @@ For a visual study without a remote upload, preserve the original PNG and test o
 
 For a local scene with multiple images, an isolated client-side preview can rebuild the same EditableImages from embedded RGBA data in a sample LocalScript during Studio Play. Set the sample camera to the authored view, render the UI into PlayerGui and capture that client with the WEPPY playtest frame tools. Entering the client for a rendered frame does not require implementing or exercising game mechanics. Keep packed image data separate from the UI layout and write it in bounded chunks when the tool limits payload size. Check real pixels from one small icon, then load the remaining images. Keep the original PNG files. An Edit screenshot alone will not execute this preview script.
 
+## Check assets before publishing
+
+On a publishing request, confirm the intended Experience and Place, then run `system_info.publish_asset_check` on the intended Edit Studio connection. The report covers assets and script hints in that DataModel. Run it on the actual assembled Place if a build tool supplies game files. Dashboard → Playtest → Before publishing offers the same check.
+
+Use a local or temporary finding's instance path and property to identify the source artwork. Reuse a Roblox asset if it belongs to the correct creator or is shared with the Experience. If a new upload is needed, identify the original file and creator, reuse the user's authorization or ask for the missing scope, then follow the existing upload workflow. Replace the reference with the returned backing asset ID where the property expects the backing image, including in asset catalogs used by scripts. Recheck before publishing. Local preview scripts and in-game procedural images have different requirements. For authored art, a registered image can replace the preview path without enabling extra game settings. For a deliberately dynamic effect, verify the required image/mesh APIs and the runtime fallback.
+
+Registered IDs and script hints need separate evidence. Confirm moderation and permission for the target Experience with Roblox. After publishing, open that version in Roblox and reproduce the relevant HUD, animation, sound or effect. Pay particular attention to authored images used by particles and effects that only appear in combat. Report skipped scripts and other scan limits.
+
 ## Source and authorization
 
 Local image generation and Roblox upload have separate approval scopes. Reuse authorization already granted for the relevant operation. Before remote mutation, run the relevant preflight and obtain only missing authorization covering the actual files, count and Creator. Generation authorization alone does not grant upload authority. Use the [Studio upload](studio-upload.md) or [Open Cloud reference](open-cloud-upload.md) for the selected path; never ask for a raw credential in chat.

@@ -36,6 +36,8 @@ Use foreground, activity space, and background to control visual emphasis. Clutt
 
 From the player's approach, identify the large outline first, then the forms that give it a role. A distant warehouse may read from its roofline and loading bay alone. For an enemy pair, compare unlabeled silhouettes at encounter distance. A hunting machine could have a low body and a projecting split jaw, while a furnace guardian carries its firebox high between heavy striking arms. Preserve the specific features that make a supplied reference recognizable. If the two read as the same chassis at different scales, change their proportions and stance before adding small details.
 
+Take the character and a prop on the player's route beyond their blockout in the first scene. On a voxel mount seen from behind, overlap the back plates and leave a gap around the moving shoulder. On a roadside boiler, step the tank into its narrower collar and turn an outlet pipe toward the machinery it feeds. Let geometry carry the outline and openings. Painted seams, rivet rows or changes in face tone can carry surface detail across broad panels. Match the material to the setting: a wooden stall might show layered boards and end grain. Walk past the prop and look at the actor from the usual play angle. Keep the features that still describe their shape, material or use at that distance.
+
 Choose [model parts and articulation](../../weppy-roblox-assets-guide/references/generated-assets.md#shape-and-articulate-a-model) when building the representative model. Use the [model playtest](../../weppy-roblox-mcp-guide/references/playtest.md#representative-models) to judge it in the game before making similar variants.
 
 ## Relate characters to the world

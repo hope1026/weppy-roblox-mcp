@@ -63,7 +63,7 @@ Project Test Adapters are Luau ModuleScripts that expose internal game state for
 
 ## Before Publishing
 
-Open **Before publishing** from the Playtest page header for a read-only explanation of deployment responsibilities. It is available on Basic and Pro without a Studio connection. WEPPY does not scan deployment files, certify safety, remove test code from deployment copies, build production files, or publish to Roblox through this reference.
+Open **Before publishing** from the Playtest page header for guidance. Basic and Pro can use **Check assets** with a selected Studio Place in Edit mode, or call `system_info.publish_asset_check`. It reports references in that Place. Follow the [asset publishing workflow](../../weppy-roblox-assets-guide/references/generated-assets.md#check-assets-before-publishing) for local art and runtime checks.
 
 - Include normal game assets, scripts, and intended game defaults. Registering an existing Attribute or property does not make its owning object test-only.
 - Guarded WEPPY-managed adapters may remain under `ServerStorage.WeppyTestAdapters` for direct Studio publishing. Review adapters created with `adapterStudioOnly=false`, user-written adapters whose guard WEPPY cannot verify, test-only objects, debug UI, test Remotes, and hooks added inside normal game modules. Removing a value from a profile does not remove its adapter source.
@@ -79,6 +79,12 @@ For ordinary runtime verification, use `test_session_start`. It defaults to Play
 Poll `test_session_status` with the returned `sessionId`. The default page contains at most 20 step entries; `stepLimit` cannot exceed 50. Use the opaque `stepCursor` for the next page. Call `test_session_stop` to cancel a non-terminal session.
 
 For UI interaction checks, wait for the target UI, capture semantic UI structure and geometry, then use VirtualInput. `snapshot_gui` may target `{root:"PlayerGui",segments:[]}` for a bounded UI Studio runtime review and records stable node identity, viewport, text fit, ScreenGui layer/inset, and truncation. Keep input delivery and `GuiButton.Activated` observation as separate evidence, and verify server effects in a separate server step. Semantic UI, interaction, and screenshot evidence are recorded separately.
+
+Use a client `query_descendants` step under `{root:"Character",segments:[]}` with a class or name filter to discover engine-generated objects, then `query_instance` to read specific properties. A lookup that returns `truncated` has only partial coverage. A property error identifies the affected property and preserves the other values. A required query with a property error fails its step.
+
+For a button that triggers a server action, use `input_click` to check input, `wait_for_instance` on an object the server creates as a result, and a required assertion for the expected state. A query records the value that was present. When the feature has visible motion, observe the relevant movement on the Play client and compare it with the expected motion. An interaction, a state assertion, and a captured image each provide different evidence.
+
+For a session paused at `await_input`, use `manage_studio.test_session_query` with the current `sessionId` and `stepId` to inspect the same Play client. Pass `query: {action:"query_descendants",args:{path:{root:"Character",segments:[]},className:"AnimationConstraint"}}` for a joint inventory. Read an individual joint with `query_instance` before continuing. These ad hoc reads are separate from the required steps that determine the test result.
 
 ## Representative models
 

@@ -12,6 +12,16 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.6] - 2026-12-04
+
+### Improvements
+
+- **Report an issue from the Dashboard** — Open the web form right away with any MCP, Node.js, AI app, and Roblox Studio details WEPPY can confirm. You can start writing while the site checks your account and pick up your draft after signing in.
+- **Check asset references before publishing** — The Dashboard’s Playtest page can check the selected Place for local asset references, registered asset IDs, and scripts that may load assets at runtime.
+- **Inspect characters and objects during playtests** — Check Roblox avatar joints before starting Play, then find objects in the running client and read transforms and other supported properties.
+- **Organize a new Roblox project** — The AI skills explain where to keep shared scripts, assets, content, and Place-specific files across `game/` and `dev/`. They also guide the AI through the first playable scene and when to start WEPPY Sync.
+
 ## [2.20.5] - 2026-12-03
 
 ### Improvements
