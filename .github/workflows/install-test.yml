@@ -34,7 +34,7 @@ jobs:
             },
             {
               name: 'weppy-roblox-assets-guide',
-              references: ['asset-library.md', 'creator-store.md', 'generated-assets.md', 'studio-upload.md', 'open-cloud-upload.md'],
+              references: ['asset-library.md', 'creator-store.md', 'generated-assets.md', 'local-image-preview.py', 'studio-upload.md', 'open-cloud-upload.md'],
             },
             {
               name: 'weppy-roblox-environment-guide',
