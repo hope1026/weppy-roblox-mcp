@@ -82,6 +82,7 @@
         "manage_studio.play_status",
         "manage_studio.test_session_start",
         "manage_studio.test_session_status",
+        "manage_studio.test_session_query",
         "manage_studio.test_session_frame",
         "manage_studio.test_session_input",
         "manage_studio.test_session_continue",

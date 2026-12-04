@@ -16,6 +16,8 @@ description: Use when creating, importing, reviewing, uploading, updating, or re
 7. Confirm explicit approval covers billable or temporary Roblox assets; reuse approval already granted for the same operation.
 8. Verify the returned local asset ID, Roblox asset ID or URI, operation status, and intended Creator before using the result.
 
+When an image, model, or sound affects the first playable moment, use [UI authoring and loading](../weppy-roblox-project-guide/references/ui-authoring-and-loading.md#load-what-the-player-needs-first) to decide when the game needs it and whether preloading helps.
+
 When handing off a game for Roblox publishing, use the [asset check before publishing](references/generated-assets.md#check-assets-before-publishing), including for an existing local Place.
 
 Read `../weppy-roblox-mcp-guide/references/mcp-actions.md` for exact action schemas and parameters.

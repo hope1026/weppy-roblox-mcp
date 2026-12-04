@@ -46,7 +46,7 @@ jobs:
             },
             {
               name: 'weppy-roblox-project-guide',
-              references: ['project-layout.md', 'runtime-and-naming.md', 'content-design.md'],
+              references: ['project-layout.md', 'runtime-and-naming.md', 'content-design.md', 'ui-authoring-and-loading.md'],
             },
             {
               name: 'weppy-roblox-game-feel-guide',
