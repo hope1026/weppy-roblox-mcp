@@ -14,6 +14,15 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.8] - 2026-12-04
+
+### Improvements
+
+- **Browse project documents by folder** — Expand folders to see Markdown files and document counts, or search by filename and path. Search results show the parent folder so you can distinguish files with the same name.
+- **Read linked documents in the same tab** — Follow a Markdown link and use Back to return to your previous document or search results. The document list restores your expanded folders.
+- **Tool usage** — The sidebar and page title now describe the tool call history and usage statistics available on this page.
+
 ## [2.20.7] - 2026-12-04
 
 ### Features
