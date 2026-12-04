@@ -1,0 +1,21 @@
+# UI Authoring and Loading
+
+Use this guide for a new HUD or menu, a change to how a screen is built, assets that affect the first playable moment, or a loading problem. For an existing screen, find its editable source and the code that fills or displays it. Follow the creator's request and the project's established workflow, including Studio, Rojo, or code-authored UI. A small edit belongs in its existing source. When the approach is open or a change would address a concrete problem, briefly recommend where to edit the screen and when to load its content. Explain the benefit in this project and keep the decision within the requested scope.
+
+## Choose where to edit the UI
+
+- **An editable screen in Studio.** Put the stable layout of a HUD or menu in `StarterGui` when Studio is the intended authoring source. Roblox clones its `ScreenGui` into each player's `PlayerGui` at first spawn. Edit the source and use the project's client code to update the player's copy. Panels, buttons, and layout constraints can live in the source while text, counts, enabled states, and selections follow live data. See [Roblox on-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers).
+- **Content that varies at play time.** Create or clone inventory rows, rewards, and other repeated elements when their data and screen are needed. An editable row or card template can supply the appearance. For a screen an existing project builds from code, edit its source and verify the resulting `PlayerGui` in Play.
+- **A screen needed before first spawn.** Keep Roblox's default loading screen when it suits the experience. For a custom one, put a lightweight screen and the code that shows it in `ReplicatedFirst`. Keep later UI and its assets out of that early setup. See [Roblox loading screens](https://create.roblox.com/docs/players/loading-screens).
+
+## Load what the player needs first
+
+Identify the first action that should work and the world, UI, and data it depends on. Decide which assets the player needs for that action and which can be prepared when their screen or area is first used. For example, prepare the first gameplay controls on arrival, then build and populate the inventory grid when it opens. A hidden screen in `StarterGui` still gets cloned at spawn, so defer building large collections of instances when that work can wait.
+
+- **World content.** If the initial map is slow to appear, check the Place's `Workspace.StreamingEnabled` setting and what reaches the player near spawn. Instance Streaming sends nearby 3D content as needed. Client code that depends on streamed objects must handle them arriving later or streaming out. Check the destination separately for movement between distant areas in the same Place. See [Roblox Instance Streaming](https://create.roblox.com/docs/workspace/streaming).
+- **Asset loading.** Use `ContentProvider:PreloadAsync()` selectively when a specific image, sound, or mesh must be ready for the first action or an upcoming transition. Let other assets load as they are used. Keep early replication and initialization small, including the contents of `ReplicatedFirst` and `ReplicatedStorage`. See [Roblox load-time guidance](https://create.roblox.com/docs/performance-optimization/improve#load-times).
+- **Data and initialization.** When a control depends on data that arrives after the screen, give that control a clear loading or unavailable state. Let independent actions become usable as soon as they are ready. Use the actual readiness of the first action to decide when to reveal it.
+
+## Verify in the relevant environment
+
+Inspect the editable layout in Edit when the project uses a Studio UI source. Use WEPPY Playtest to check that the relevant layout, data, and input work in Play. For a claimed load-time improvement, compare time to the first usable action before and after under comparable client, device, network, and cache conditions. Measure an initial join and an in-game transition separately when both matter. Use the published experience in Roblox Player for actual join timing and describe Studio-only checks as such. See [Roblox join stages and measurement](https://create.roblox.com/docs/performance-optimization/identify#load-times).

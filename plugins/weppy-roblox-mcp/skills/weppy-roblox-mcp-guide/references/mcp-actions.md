@@ -3436,6 +3436,90 @@ Publish the identical reviewed reward on explicit user request, with the same co
   - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
   - `locale` - string - locale
 
+## Tool: `manage_documents`
+
+Read and save project-local Markdown documents, save optional HTML views, and link them in the WEPPY Dashboard. Works without Roblox Studio.
+
+### `manage_documents.list_documents`
+
+list project Markdown and HTML paths and return the current Dashboard link revision. HTML contents are never returned.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `projectRoot` - string - Exact current project root returned by list_documents. Required as a project guard for writes and optional for reads.
+  - `htmlPath` - string - Project-relative HTML path. With list_documents, also returns the SHA-256 of this view. Omit for a Markdown-only link.
+
+### `manage_documents.read_document`
+
+read Markdown in full, list its headings, or read one section. Uses the currently linked Markdown if no path is supplied. Returns the source SHA-256 without changing the Dashboard link.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Conditional required params:
+  - When `mode` is `"section"`:
+    - `heading` - string - Outline heading ID or exact unique heading title. Required when mode is section.
+- Optional params:
+  - `projectRoot` - string - Exact current project root returned by list_documents. Required as a project guard for writes and optional for reads.
+  - `path` - string - Project-relative Markdown path. Required by save_document. Omit in read_document to use the currently linked Markdown.
+  - `mode` - "full" | "outline" | "section" - Which part of the Markdown to read. Defaults to full.
+  - `heading` - string - Outline heading ID or exact unique heading title. Required when mode is section.
+
+### `manage_documents.save_document`
+
+save Markdown against the expected file version and record the change in project document history.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectRoot` - string - Exact current project root returned by list_documents. Required as a project guard for writes and optional for reads.
+  - `path` - string - Project-relative Markdown path. Required by save_document. Omit in read_document to use the currently linked Markdown.
+  - `markdown` - string - Complete Markdown source to save.
+  - `expectedSha256` - string - Current file SHA-256, or "new" when creating a file. The save fails if the file has changed.
+- Optional params:
+  - `requestId` - string - Optional save_document retry identifier. Reuse only for a retry of the same save with identical inputs.
+  - `relatedGameChange` - object - Link an explicitly identified related game session only. Do not infer a session from time or the active Place.
+
+### `manage_documents.save_view`
+
+save an HTML view against its expected file version and verify that its Markdown basis is current before writing.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectRoot` - string - Exact current project root returned by list_documents. Required as a project guard for writes and optional for reads.
+  - `sourcePath` - string - Project-relative path to the Markdown source for the view.
+  - `sourceSha256` - string - SHA-256 of the Markdown bytes used to author the HTML view, returned by read_document.
+  - `htmlPath` - string - Project-relative HTML path. With list_documents, also returns the SHA-256 of this view. Omit for a Markdown-only link.
+  - `html` - string - Complete HTML view to save. The server records the source SHA-256 in the view.
+  - `expectedSha256` - string - Current file SHA-256, or "new" when creating a file. The save fails if the file has changed.
+- Optional params: none
+
+### `manage_documents.link_view`
+
+change the Dashboard document link against its expected revision. Supply an HTML view path to link it with the Markdown source.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectRoot` - string - Exact current project root returned by list_documents. Required as a project guard for writes and optional for reads.
+  - `sourcePath` - string - Project-relative path to the Markdown source for the view.
+  - `revision` - string - Current Dashboard document link revision returned by list_documents.
+- Optional params:
+  - `htmlPath` - string - Project-relative HTML path. With list_documents, also returns the SHA-256 of this view. Omit for a Markdown-only link.
+
 ## Tool: `system_info`
 
 System info: ping, connection status, usage tier, and read-only Studio preflight diagnostics. [PRO] place info and services list.

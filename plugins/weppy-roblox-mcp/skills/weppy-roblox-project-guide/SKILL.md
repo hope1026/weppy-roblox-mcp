@@ -1,6 +1,6 @@
 ---
 name: weppy-roblox-project-guide
-description: Use when starting or extending a Roblox game, placing a new feature or ModuleScript, editing a gameplay table, or sharing game code across Places. Identify the game's authoring source and follow its Luau and content conventions.
+description: Use when starting or extending a Roblox game, placing a feature or ModuleScript, editing gameplay data, sharing code across Places, choosing how to author UI, or improving join and loading behavior. Follow the game's authoring source and conventions.
 ---
 
 # WEPPY Roblox Project Guide
@@ -20,6 +20,7 @@ Before writing code that depends on engine-generated objects, check the Roblox A
 Identify where the team authors the affected data. With Studio as the source, edit the intended Place. With separate Git sources, use the project's existing assembly or deployment procedure. WEPPY Sync is opt-in. Consult the [Sync guide](../weppy-roblox-sync-guide/SKILL.md) when the creator asks for synchronization or the affected resource is already synced. In that case, check the effective direction for both script text and structure and use one writer per resource.
 
 - For a first Place or a new feature, read [Project layout](references/project-layout.md). To extend a Studio game across Places, follow [Add a second Place in Studio](references/project-layout.md#add-a-second-place-in-studio).
+- For a new UI, a change to how a screen is built, assets needed at startup, or a loading problem, read [UI authoring and loading](references/ui-authoring-and-loading.md).
 - For a new module, type or event handler, read [Runtime roles and naming](references/runtime-and-naming.md).
 - For reward values, item definitions, or gameplay tuning, read [Content design](references/content-design.md).
 

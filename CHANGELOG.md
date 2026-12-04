@@ -13,6 +13,16 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.7] - 2026-12-04
+
+### Features
+
+- **Project documents in the dashboard** — Link Markdown notes, balance tables, and playtest reports. Add a custom HTML view and open the current Markdown automatically when the view is out of date.
+- **Document history and AI editing** — Compare added and removed lines in Changelog. Ask your AI to find documents, read selected sections, and save revisions with Studio disconnected.
+- **Reorder the sidebar** — Drag menu items or use the move buttons. The dashboard remembers your order and lets you restore the default.
+- **Playtest screens in UI Studio** — Inspect the recorded hierarchy and observation time of screens that appeared during a saved playtest for the same Place.
+
 ## [2.20.6] - 2026-12-04
 
 ### Improvements
