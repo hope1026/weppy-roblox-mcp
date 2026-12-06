@@ -15,6 +15,13 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.9] - 2026-12-06
+
+### Improvements
+
+- **MCP error diagnostics** — Failed commands such as playtest screen captures now include their specific error code in diagnostic reporting when one is available. This helps the WEPPY team tell different causes apart when investigating a failure.
+
 ## [2.20.8] - 2026-12-04
 
 ### Improvements
