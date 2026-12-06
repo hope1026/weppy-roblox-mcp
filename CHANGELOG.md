@@ -16,6 +16,13 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.10] - 2026-12-06
+
+### Improvements
+
+- **Project document storage** — The dashboard stores document links and change history in `weppy-project-sync/documents/`. The first time you use Documents after updating, WEPPY moves existing document settings and history from `.weppy/` automatically. Markdown and HTML continue to open from their original locations.
+
 ## [2.20.9] - 2026-12-06
 
 ### Improvements
