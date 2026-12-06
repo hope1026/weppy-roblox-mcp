@@ -17,6 +17,13 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.20.11] - 2026-12-06
+
+- **Sync and Place editing** — Follow Git changes into an open Studio Place and distinguish editing, saving and publishing. The guide explains which protocol mismatches block Sync.
+- **Gameplay and projectile guidance** — Find examples for squads, teams and reusable abilities, including how to show a projectile immediately and reconcile its impact with the server.
+- **Performance troubleshooting** — Profile loading, frame time and replication on a target device before tuning gameplay or visual effects.
+
 ## [2.20.10] - 2026-12-06
 
 ### Improvements
