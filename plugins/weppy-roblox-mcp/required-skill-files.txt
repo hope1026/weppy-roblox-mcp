@@ -40,6 +40,9 @@ skills/weppy-roblox-project-guide/agents/openai.yaml
 skills/weppy-roblox-project-guide/references/content-design.md
 skills/weppy-roblox-project-guide/references/project-layout.md
 skills/weppy-roblox-project-guide/references/runtime-and-naming.md
+skills/weppy-roblox-project-guide/references/combat-skills.md
+skills/weppy-roblox-project-guide/references/groups-and-affiliations.md
+skills/weppy-roblox-project-guide/references/performance.md
 skills/weppy-roblox-project-guide/references/ui-authoring-and-loading.md
 skills/weppy-roblox-sync-guide/SKILL.md
 skills/weppy-roblox-sync-guide/agents/openai.yaml

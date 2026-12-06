@@ -6,6 +6,10 @@ Read only the sections relevant to the requested experience. The examples are de
 
 **First implementation.** Read the action's timing, hit rule and weapon or character setup. For rapid fire, a short recoil and muzzle cue can acknowledge each shot while the aim stays steady. Show a target reaction at the confirmed contact point on a hit. An unobstructed miss has only the firing cues. For a dodgeable slam, a raised pose and a readable danger area can anticipate the strike, followed by a localized impact when the existing hit window opens and a recovery pose as control returns. Choose movement that reads with the actual rig and gameplay camera. Match the game's visual style and reduce layered effects if repeated use hides the next attack. Try the action at normal speed, including a miss and a repeat or interruption, before copying its timing to other abilities.
 
+**A traveling energy orb.** On local input, show the cast and launch flash immediately if the skill should feel responsive. While the flash is visible, read the firing Attachment after the character pose updates each frame. Start the orb at the launch position and let it follow its own path as the character moves or turns.
+
+If the game predicts contact, show a brief cue only when the orb reaches a target under the local hit rule. When the server confirms a hit, show any missing impact at the confirmed position, even if the firing Attachment has moved. Match the cast and target to cues already shown so the shooter hears the launch and sees each intended impact once. On rejection, let provisional cues end. See [Skills and gameplay effects](../../weppy-roblox-project-guide/references/combat-skills.md) for result handling.
+
 For an unclear attack footprint or a burst that obscures the next attack, see the [boss ground slam](studio-vfx.md#boss-ground-slam).
 
 **When it may help:** The player should recognize a successful hit or feel a particular attack's weight, but the current hit is hard to read or feels disconnected.

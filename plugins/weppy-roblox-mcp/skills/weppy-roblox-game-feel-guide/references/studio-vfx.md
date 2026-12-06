@@ -26,6 +26,12 @@ Watch the outlet as the hull turns, then watch particles that have already left 
 
 If the exhaust looks like identical white beads, try a soft-edged texture and vary size and transparency over each particle's lifetime. Start small at the outlet, expand, then fade. View a pass from the ground to check the plume against the ship's silhouette. A distant moored ship may already read clearly from hull motion alone.
 
+## Scale effects by distance and importance
+
+Choose the local presentation when an impact arrives. At close range, keep the flash and direction readable. If the blast fills the screen, thin overlapping smoke first. At medium range, reduce the particle count passed to `ParticleEmitter:Emit()` for a burst or lower `Rate` for continuous exhaust. Skip creating a distant or offscreen one-shot decoration when it conveys no useful information. A persistent plume can resume when the camera approaches. [Roblox particle emitters](https://create.roblox.com/docs/effects/particle-emitters)
+
+Give a distant attack that can still reach the player a clear direction or danger boundary even when decorative debris is omitted. Keep the timing and footprint of the actual hit unchanged. Choose the cutoffs using the game's camera, screen coverage, simultaneous effects and target hardware. Replay the busiest exchange at multiple distances and compare frame times and warning readability. For server or network costs, use [Game performance](../../weppy-roblox-project-guide/references/performance.md).
+
 ## Check a busy view and a reduced-quality view
 
 Compare a single event with the busiest relevant view at normal speed. Large, overlapping translucent sprites make the renderer draw the same pixels repeatedly. If smoke fills the camera, try smaller sprites, a shorter lifetime or a lower emission rate. Compare frame time on a target device before claiming a performance improvement. [Roblox performance guidance](https://create.roblox.com/docs/performance-optimization/improve)

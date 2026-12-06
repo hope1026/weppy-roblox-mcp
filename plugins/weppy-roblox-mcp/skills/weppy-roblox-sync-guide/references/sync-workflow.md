@@ -12,6 +12,12 @@ WEPPY sync mirrors Roblox Studio content into local files under `weppy-project-s
 6. Use Sync history, progress, and read/write actions for inspection and targeted edits.
 7. Stop Sync in the Studio plugin before changing project root or when Studio disconnects.
 
+## Apply a Git change to an open Place
+
+Reuse the Edit window for the intended Place. If the project copies Git sources into the WEPPY mirror, use its existing procedure and check the effective direction for each affected scope. An edit to an existing script uses `scriptSource`; a new ModuleScript also needs `structure`. When Studio owns structure, create the Instance under the intended parent in Edit, then align its source through the allowed direction. When local structure changes are allowed, apply the creation through the mirror.
+
+For manual application, open **Review Changes** in the Studio plugin and apply the intended paths. Use **Review Conflicts** if both sides changed the same resource. Inspect the path, class and source in the same Edit window before reporting that the change reached Studio.
+
 ## Play And Edit Changes
 
 Ordinary edit tools change the Edit DataModel. The Test Agent works in the temporary Play runtime. Runtime-only changes are not promoted to Edit files or sync history.
@@ -58,7 +64,7 @@ Policy editing belongs to the Studio plugin. Use `manage_sync.policy` to explain
 
 ## Version Boundary
 
-The WEPPY MCP Server and WEPPY Roblox Studio Plugin must come from the same release and use command protocol version 4. If the connection reports a mismatch, do not start Sync. Tell the user to update both together and restart Roblox Studio before reconnecting.
+We recommend using the same product release for the WEPPY MCP Server and Studio Plugin. Different product versions can sync when both use the same command protocol (currently v4) and the effective policy permits the change. If their protocol versions differ, the bridge rejects the connection with `PROTOCOL_VERSION_MISMATCH` and Sync cannot start. Update both to the same release, then restart Roblox Studio and reconnect.
 
 ## Multi-Place
 
