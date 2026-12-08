@@ -4,7 +4,7 @@ For the production workflow and image-source priority, see “Build game UI” i
 
 When a finished set's visual direction is unresolved or a user reports that native blockout surfaces still look unlike their intended game UI, inspect candidate panel/button/slot parts as well as icons. Consider reviewed project skins, [free Creator Store assets](creator-store.md), and external free packs with confirmed usage terms. Inspect the actual visual fit for the role. Show real inspected examples with a recommendation if the user wants to choose. When the user delegates direction, choose a suitable candidate within existing authorization. Distinguish a functioning blockout from the requested visual result and report an unresolved gap honestly. Explicit native/text-only requests remain valid.
 
-Choose generation only for the part that benefits from it. Existing project assets, reviewed shared parts and native UI are valid alternatives. For local AI images, confirm a callable image tool and a local output channel; do not infer capability from a model or client name. Missing capability uses a supported alternative rather than an invented asset ID.
+For new UI art, check generation before constructing controls. Keep existing project art where it already serves the role. For local AI images, confirm a callable image tool and a local output channel; do not infer capability from a model or client name. If generation is unavailable, follow the per-equipment preview and original-image workflow in “Build game UI”. Reuse the same accepted original for repeated views of an item. A native fallback for one missing image still leaves the other items eligible for store art.
 
 ## Preview generated HUD art locally in Studio
 
@@ -37,7 +37,7 @@ A control may combine one input target with a native or stretchable image face, 
 | Part | Composition and delivery |
 | --- | --- |
 | Fixed icon or portrait | Design for the smallest real use. Favor a clear silhouette, meaningful large features and sufficient line weight; added detail or upscale does not repair poor small-size recognition. |
-| Stretchable frame | Keep distinctive ornament in fixed corners; use plain or even edge bands and center. Keep a non-stretching emblem separate and leave dynamic labels to the engine. |
+| Stretchable border or panel image | Keep distinctive ornament in fixed corners; use plain or even edge bands and center. Keep a non-stretching emblem separate and leave dynamic labels to the engine. |
 | Existing approved set | Extend with the actual approved image as an editing reference when supported. Match perspective, lighting, material, edge treatment and visual weight; a style name alone does not establish that match. |
 
 Use the image tool's real alpha support when available. A contrasting flat background plus removal is an alternative only when that removal path exists and its output can be inspected; it is not a universal provider rule. Do not ship a painted checkerboard as transparency.
