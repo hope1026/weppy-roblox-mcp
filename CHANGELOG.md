@@ -18,6 +18,14 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.21.0] - 2026-12-08
+
+### Improvements
+
+- **UI creation** — Create game interfaces with better support for choosing and reusing UI elements in Studio.
+- **Sync change review** — Studio shows where to enable automatic application while you review local changes.
+
 ## [2.20.11] - 2026-12-06
 
 - **Sync and Place editing** — Follow Git changes into an open Studio Place and distinguish editing, saving and publishing. The guide explains which protocol mismatches block Sync.
