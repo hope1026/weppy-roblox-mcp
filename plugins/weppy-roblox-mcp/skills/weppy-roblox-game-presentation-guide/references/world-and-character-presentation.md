@@ -40,6 +40,10 @@ Take the character and a prop on the player's route beyond their blockout in the
 
 Choose [model parts and articulation](../../weppy-roblox-assets-guide/references/generated-assets.md#shape-and-articulate-a-model) when building the representative model. Use the [model playtest](../../weppy-roblox-mcp-guide/references/playtest.md#representative-models) to judge it in the game before making similar variants.
 
+## World markers
+
+A world marker helps players find a place or target. A quest icon that follows an NPC and faces the camera is a billboard marker. A ring painted at a destination or a fixed 3D arrow also guides players to a world location. Use the gameplay camera to check the distance, direction and occlusion that affect the marker. See the presentation table in `weppy://ui-studio/guide` for Roblox authoring scope.
+
 ## Relate characters to the world
 
 At the intended camera distance, silhouettes, proportions, pose, movement, clothing, and a small number of identity features can distinguish roles. Color is one possible channel, not the only one. A character can feel integrated through compatible scale, lighting, materials, and motion without sharing every color or shape with the environment.

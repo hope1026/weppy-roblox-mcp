@@ -19,6 +19,21 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.21.1] - 2026-12-10
+
+### Features
+
+- **Asset uploads through Roblox Studio** — Upload assets to Roblox Open Cloud without creating or registering an API key. Select Roblox Studio in the dashboard upload window or ask your AI to upload a file for the game open in Studio.
+
+### Bug Fixes
+
+- **Clearer playtest capture errors** — When WEPPY cannot capture a frame, the error now distinguishes a missing or inactive session from a playtest that is waiting at a different step or is not waiting for input.
+
+### Documentation
+
+- **World markers and modal backgrounds in UI Studio** — Updated the design guidance for prompts, labels, and markers that follow objects or positions in the game world, as well as for backgrounds behind modal dialogs.
+
 ## [2.21.0] - 2026-12-08
 
 ### Improvements

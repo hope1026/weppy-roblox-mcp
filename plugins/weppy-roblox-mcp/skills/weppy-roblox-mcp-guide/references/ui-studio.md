@@ -38,6 +38,8 @@ An empty StarterGui does not establish runtime UI absence. When an existing-UI r
 
 For a semantic `slot_action`, a single-row layout is an option when it fits real slot semantics, not a requirement. Use a transparent group root for ordinary HUD shortcuts. Keep the playfield visible between slots. Add a small backing to a label or slot when outlines alone lose contrast over the scene. Preserve the full input target. Keep the painted visual surface distinct from the input target. Placement, responsive sizing and disclosure choices come from the runtime guide rather than a second hardcoded catalog here.
 
+For a world marker, confirm the Studio authoring route. `manage_ui.create_tree` uses a `ScreenGui` root. For a full-screen dim behind a dialog, follow the runtime guide’s separation of the visual backdrop and safe-area controls.
+
 ## Observe and report
 
 Use `manage_ui.preview` in Edit mode for a representative primary view when useful. Its sidecar preserves the target, profile and geometry evidence. A still image supports composition review; actual input and state transitions need their own observations. Do not call Edit capture during a Play session.
