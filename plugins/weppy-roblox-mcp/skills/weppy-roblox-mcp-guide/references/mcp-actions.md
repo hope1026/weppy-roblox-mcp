@@ -957,7 +957,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params:
-  - `tree` - object - Declarative UI tree JSON. The root must be ScreenGui. Schema: {className: string, name?: string, parent?: string, properties?: {...}, layoutMetadata?: {...}, viewportPreview?: {sourcePath: string, minAspectRatio?: number}, children?: Tree[]} Omit parent to use StarterGui. className is limited to supported Roblox GUI classes: ScreenGui/Frame/TextLabel/TextButton/ImageLabel/ImageButton/ScrollingFrame/TextBox/UIListLayout/UIGridLayout/UIPadding/UICorner/UIStroke/UIAspectRatioConstraint/UIGradient/UITextSizeConstraint/UISizeConstraint/UIScale/UIFlexItem/UIShadow/UIPageLayout/UITableLayout/CanvasGroup/UIDragDetector/ViewportFrame. In Edit mode, use ViewportFrame below a ScreenGui in StarterGui. Its viewportPreview clones one existing static Model or supported BasePart from Workspace, ReplicatedStorage, or ServerStorage. Omit viewportPreview for an empty frame. minAspectRatio is the narrowest planned width/height (default 1, range 0.25–4). UI Studio owns the camera and world; declare only UI decorations or constraints as ViewportFrame children. Default in-game structure for HUD, button, toast, card, and most menu surfaces: ScreenGui > Frame(BackgroundTransparency=1) > visible UI elements. Reserve a direct full-screen opaque Frame under ScreenGui for modal presentation. layoutMetadata is optional semantic evidence. When surfaceRole / placementBand / surfaceMode / decisionSource are provided, the plugin preserves them as WeppySurfaceRole / WeppyPlacementBand / WeppySurfaceMode / WeppyDecisionSource attributes. Existing allowed values: surfaceRole uses the neutral roles listed in weppy://ui-studio/guide; placementBand is top_left | top_right | top_center | side_left | side_right | bottom_center | lower_center | edge_contextual | center | target_relative | custom; surfaceMode is transparent_group | individual_chrome | bounded_group | shared_surface | backdrop; decisionSource is explicit_user | project_evidence | existing_ui | weppy_fallback. Omit optional metadata when its value is unknown instead of inventing enum names. placementBand=custom describes a project-specific placement; metadata does not set Position or force a layout. Property value encoding: Use {xScale, xOffset, yScale, yOffset} for UDim2, {scale, offset} for UDim, {r, g, b} for Color3, {x,y}/{x,y,z} for Vector2/Vector3, and the item name string for Enum values.
+  - `tree` - object - Declarative UI tree JSON. The root must be ScreenGui. Schema: {className: string, name?: string, parent?: string, properties?: {...}, layoutMetadata?: {...}, viewportPreview?: {sourcePath: string, minAspectRatio?: number}, children?: Tree[]} Omit parent to use StarterGui. className is limited to supported Roblox GUI classes: ScreenGui/Frame/TextLabel/TextButton/ImageLabel/ImageButton/ScrollingFrame/TextBox/UIListLayout/UIGridLayout/UIPadding/UICorner/UIStroke/UIAspectRatioConstraint/UIGradient/UITextSizeConstraint/UISizeConstraint/UIScale/UIFlexItem/UIShadow/UIPageLayout/UITableLayout/CanvasGroup/UIDragDetector/ViewportFrame. In Edit mode, use ViewportFrame below a ScreenGui in StarterGui. Its viewportPreview clones one existing static Model or supported BasePart from Workspace, ReplicatedStorage, or ServerStorage. Omit viewportPreview for an empty frame. minAspectRatio is the narrowest planned width/height (default 1, range 0.25–4). UI Studio owns the camera and world; declare only UI decorations or constraints as ViewportFrame children. Default in-game structure for HUD, button, toast, card, and most menu surfaces: ScreenGui > Frame(BackgroundTransparency=1) > visible UI elements. For a modal that dims the entire game view, use separate create_tree calls. Put a full-size non-interactive Frame under a ScreenGui with ScreenInsets=Enum.ScreenInsets.None and a DisplayOrder below the dialog. Use ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets for the dialog and its controls. Tie both roots to the same open state in the project. layoutMetadata is optional semantic evidence. When surfaceRole / placementBand / surfaceMode / decisionSource are provided, the plugin preserves them as WeppySurfaceRole / WeppyPlacementBand / WeppySurfaceMode / WeppyDecisionSource attributes. Existing allowed values: surfaceRole uses the neutral roles listed in weppy://ui-studio/guide; placementBand is top_left | top_right | top_center | side_left | side_right | bottom_center | lower_center | edge_contextual | center | target_relative | custom; surfaceMode is transparent_group | individual_chrome | bounded_group | shared_surface | backdrop; decisionSource is explicit_user | project_evidence | existing_ui | weppy_fallback. Omit optional metadata when its value is unknown instead of inventing enum names. placementBand=custom describes a project-specific placement; metadata does not set Position or force a layout. Property value encoding: Use {xScale, xOffset, yScale, yOffset} for UDim2, {scale, offset} for UDim, {r, g, b} for Color3, {x,y}/{x,y,z} for Vector2/Vector3, and the item name string for Enum values.
 - Optional params:
   - `briefId` - string - Optional saved brief identifier returned by design_brief. Used by: create_tree/update/preview/check. Omit when unnecessary. For create_tree/update, an explicitly supplied invalid or expired reference fails before mutation; resolve it or explicitly omit it.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
@@ -2510,11 +2510,11 @@ generate or replace the thumbnail of an Asset Library .rbxm asset and save a mov
 
 ## Tool: `manage_open_cloud_assets`
 
-[PRO] Roblox Open Cloud asset upload: preflight diagnostics, credential status, category capabilities, Asset Library-backed upload, existing asset linking, updates, metadata reads, and operation polling. Does not expose delete/archive/restore actions.
+[PRO] Roblox Open Cloud asset upload: preflight diagnostics, credential status, category capabilities, Asset Library-backed API key and official Studio MCP uploads, existing asset linking, updates, metadata reads, and operation polling. Does not expose delete/archive/restore actions.
 
 ### `manage_open_cloud_assets.preflight`
 
-diagnose credential, Assets Read/Write permissions, Creator target, category, and local file readiness without uploading. Credential guidance: In Roblox Creator Hub, create an API key, add Assets under Access Permissions, enable both Read and Write, then save and test the key in WEPPY Assets settings. File guidance: Check that the selected asset category, file extension, and file size satisfy the Roblox Assets API requirements.
+check API key credentials, Assets Read/Write permissions, Creator, category, and the local file without uploading. Credential guidance: In Roblox Creator Hub, create an API key, add Assets under Access Permissions, enable both Read and Write, then save and test the key in WEPPY Assets settings. File guidance: Check that the selected asset category, file extension, and file size satisfy the Roblox Assets API requirements.
 
 - Tier: `pro`
 - Route: `internal`
@@ -2551,7 +2551,7 @@ list supported upload categories, extensions, and update capabilities.
 
 ### `manage_open_cloud_assets.upload`
 
-upload a local file as a new Roblox asset through Open Cloud.
+upload a local file using an API key, or use official Studio MCP to upload assets owned by the selected game owner. For Studio setup, guide the user through the MCP menu at the bottom-right of Roblox Studio, including MCP Servers, MCP Permissions, and the source folder. For Video, explain the fee and confirm approval before submitting.
 
 - Tier: `pro`
 - Route: `internal`
@@ -2565,12 +2565,14 @@ upload a local file as a new Roblox asset through Open Cloud.
   - `contextId` - string - Optional execution context identifier. Used to continue an existing context for mutating actions.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
+  - `provider` - "apiKey" | "studio" - Upload method. studio uses the game open in Roblox Studio. If setup is missing, direct the user to the MCP menu at the bottom-right of the editor to enable the connection and approve asset access and the source folder. Mesh uses apiKey.
+  - `continueDecal` - boolean - Confirm continuing an existing Studio Decal upload with the same original file after its Decal ID is available. Does not create another Decal.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
-  - `placeId` - number - Asset Library Place ID. Used by: upload, link when scope is place. Defaults to the current runtime Place ID.
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
   - `description` - string - Roblox asset description. Used by: upload, link, update.
   - `creatorType` - "user" | "group" - Asset creator owner type. Used by: upload, update. Defaults to saved credential metadata when available.
   - `creatorId` - string - User ID or group ID for the asset creator. Used by: upload, update. Defaults to saved credential metadata when available.
-  - `expectedPrice` - number - Expected upload fee in Robux. Used by: upload, update when Roblox requires an expected price.
+  - `expectedPrice` - number - Expected upload fee in Robux. For video, show the file, Creator, and 2,000 Robux fee to the user and pass 2000 only after they approve the charge.
   - `waitForOperation` - boolean - When true, poll the returned Open Cloud operation until done or timeout. Used by: upload, update.
   - `operationPollTimeoutMs` - number - Maximum operation polling time in milliseconds. Used by: upload, update when waitForOperation is true.
   - `operationPollIntervalMs` - number - Operation polling interval in milliseconds. Used by: upload, update when waitForOperation is true.
@@ -2592,7 +2594,7 @@ link an existing non-Decal Roblox asset ID and local source file to the Asset Li
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
-  - `placeId` - number - Asset Library Place ID. Used by: upload, link when scope is place. Defaults to the current runtime Place ID.
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
   - `displayName` - string - Roblox asset display name. Used by: upload, link, update.
   - `description` - string - Roblox asset description. Used by: upload, link, update.
 
@@ -2616,7 +2618,7 @@ update an existing Roblox asset through Open Cloud.
   - `description` - string - Roblox asset description. Used by: upload, link, update.
   - `creatorType` - "user" | "group" - Asset creator owner type. Used by: upload, update. Defaults to saved credential metadata when available.
   - `creatorId` - string - User ID or group ID for the asset creator. Used by: upload, update. Defaults to saved credential metadata when available.
-  - `expectedPrice` - number - Expected upload fee in Robux. Used by: upload, update when Roblox requires an expected price.
+  - `expectedPrice` - number - Expected upload fee in Robux. For video, show the file, Creator, and 2,000 Robux fee to the user and pass 2000 only after they approve the charge.
   - `updateMask` - array<string> - Metadata fields to update. Used by: update.
   - `waitForOperation` - boolean - When true, poll the returned Open Cloud operation until done or timeout. Used by: upload, update.
   - `operationPollTimeoutMs` - number - Maximum operation polling time in milliseconds. Used by: upload, update when waitForOperation is true.
@@ -2637,15 +2639,19 @@ read Roblox asset metadata through Open Cloud.
 
 ### `manage_open_cloud_assets.operation_status`
 
-read Open Cloud operation status for upload/update processing.
+read a managed upload by libraryAssetId and category or an API key operation by operationId.
 
 - Tier: `pro`
 - Route: `internal`
 - Execution mode: `readonly`
 - Param aliases: none
-- Required params:
+- Required params: none
+- Optional params:
   - `operationId` - string - Roblox Open Cloud operation ID or operations/{id} path. Used by: operation_status.
-- Optional params: none
+  - `libraryAssetId` - string - Asset Library item ID returned by upload. Use with category and scope to resume the same managed upload in operation_status.
+  - `category` - "image" | "decal" | "audio" | "mesh" | "model" | "video" | "animation" - WEPPY asset category. Used by: upload, link, update. The link action does not support decal because it requires the backing Image asset ID.
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ## Tool: `manage_sync`
 
