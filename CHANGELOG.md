@@ -20,6 +20,14 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.21.2] - 2026-12-11
+
+### Bug Fixes
+
+- **Script edit failures** — Support diagnostics now distinguish an out-of-range edit from a failure to read or write the script.
+- **Studio connection and upload diagnostics** — Failed requests retain more information about queued commands and reconnects. Asset upload diagnostics identify the upload method and distinguish a rejected request from an unconfirmed result.
+
 ## [2.21.1] - 2026-12-10
 
 ### Features
