@@ -21,6 +21,15 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.22.0] - 2026-12-12
+
+### Features
+
+- **Sign in to use Pro** — Link your current key under Settings → License. When you reinstall MCP or switch computers, sign in with the same WEPPY account to activate Pro. You can still use your key without signing in.
+- **My licenses** — Check your registered licenses and their status on the WEPPY website. View or copy an active key when you need it.
+- **FPS UI kits** — Choose Ridgeline, Solar Arcade, or Rush Circuit in the Asset Store to start building your game's interface.
+
 ## [2.21.2] - 2026-12-11
 
 ### Bug Fixes
