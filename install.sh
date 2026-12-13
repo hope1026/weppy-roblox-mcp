@@ -166,7 +166,8 @@ function object(value) {
 
 function readJson(file) {
   const source = read(file);
-  const config = source === null ? {} : JSON.parse(source.replace(/^\uFEFF/, ''));
+  const blankAntigravity = action === 'antigravity' && !source?.trim();
+  const config = source === null || blankAntigravity ? {} : JSON.parse(source.replace(/^\uFEFF/, ''));
   if (!object(config) || (config.mcpServers !== undefined && !object(config.mcpServers))) {
     throw new Error('Invalid MCP configuration');
   }
@@ -1128,6 +1129,7 @@ step "2/3" "Register MCP with AI apps"
 printf "  Automatic registration: Claude Code, Claude Desktop, Cursor, Codex CLI/App, Gemini CLI, Antigravity / Antigravity IDE, Antigravity CLI\n"
 
 MCP_COMMAND='npx -y @weppy/roblox-mcp@latest'
+ANTIGRAVITY_REGISTRATION_FAILED=false
 ANTIGRAVITY_SHARED_CONFIG="$HOME/.gemini/config/mcp_config.json"
 ANTIGRAVITY_LEGACY_CLI_CONFIG="$HOME/.gemini/antigravity-cli/mcp_config.json"
 ANTIGRAVITY_CLI_COMMAND="$(resolve_optional_cli_command agy 2>/dev/null || true)"
@@ -1367,7 +1369,8 @@ else
           REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
-          fail "Failed: $app_name"
+          report_antigravity_status failed "Cannot register $app_name in the shared MCP config"
+          ANTIGRAVITY_REGISTRATION_FAILED=true
         fi
         ;;
       antigravity-cli)
@@ -1375,7 +1378,8 @@ else
           REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
-          fail "Failed: $app_name"
+          report_antigravity_status failed "Cannot register $app_name in the shared MCP config"
+          ANTIGRAVITY_REGISTRATION_FAILED=true
         fi
         ;;
     esac
@@ -1385,6 +1389,7 @@ fi
 # ═══════════════════════════════════
 # [3/3] Setup WEPPY AI Agent Plugin
 # ═══════════════════════════════════
+if [ "$ANTIGRAVITY_REGISTRATION_FAILED" = true ]; then exit 1; fi
 step "3/3" "Setup WEPPY AI Agent Plugin"
 
 registered_app() {
