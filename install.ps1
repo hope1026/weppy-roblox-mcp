@@ -162,101 +162,558 @@ function Write-AiAgentPluginStderr($stderrPath) {
     }
 }
 
-function Test-McpJsonConfigured($configPath) {
-    if (-not (Test-Path $configPath)) {
-        return $false
-    }
-
-    try {
-        $config = Get-Content -Path $configPath -Raw | ConvertFrom-Json
-        return $null -ne $config.mcpServers.'weppy-roblox-mcp'
-    }
-    catch {
-        return $false
-    }
-}
-
-# Require an explicit `@<tag>` so the installer can upgrade legacy bare
-# entries (`@weppy/roblox-mcp`) — those reuse npx cache and trap users on
-# outdated versions. Tagged entries (`@latest`, `@2.6.4`, …) are preserved.
-function Test-WeppyPackageSpec($value) {
-    if ([string]::IsNullOrWhiteSpace($value)) {
-        return $false
-    }
-    return $value -match '^@weppy/roblox-mcp@.+$'
-}
-
-# Add the MCP server under the canonical `mcpServers` wrapper in the Antigravity
-# config and strip any legacy flat key left over from earlier versions.
-function Add-AntigravityMcpConfig($configPath) {
-    $parentDir = Split-Path $configPath -Parent
-    if (-not (Test-Path $parentDir)) { New-Item -ItemType Directory -Path $parentDir -Force | Out-Null }
-    $env:MCP_CONFIG_PATH = $configPath
-    try {
-        node --input-type=commonjs -e @"
+# Keep this standalone Node helper identical in install.ps1 and install.sh.
+function Invoke-WeppyConfig($action, $configPath, $legacyPath) {
+    @'
 const fs = require('fs');
 const path = require('path');
-const configPath = process.env.MCP_CONFIG_PATH;
-let config = {};
-const exists = fs.existsSync(configPath);
-if (exists) {
-  const raw = fs.readFileSync(configPath, 'utf8');
-  if (raw.trim().length > 0) {
-    config = JSON.parse(raw);
+const [, , action, configPath, legacyPath] = process.argv;
+const name = 'weppy-roblox-mcp';
+const latest = { command: 'npx', args: ['-y', '@weppy/roblox-mcp@latest'] };
+
+process.on('uncaughtException', error => {
+  const message = error instanceof SyntaxError ? 'Invalid configuration syntax' : error.message;
+  console.error('WEPPY setup: ' + message);
+  process.exit(1);
+});
+
+function isManagedCommand(command, args) {
+  if (command === 'weppy-roblox-mcp' && args === undefined) return true;
+  if (!Array.isArray(args) || !args.every(arg => typeof arg === 'string')) return false;
+  if (command === 'weppy-roblox-mcp') return args.length === 0;
+  if (command === 'node' && args.length === 1) {
+    const script = args[0].replace(/\\+/g, '/');
+    return ['server.js', 'legacy.js'].includes(script) || /(?:^|\/)plugins\/weppy-roblox-mcp\/dist\/index\.js$/.test(script);
+  }
+  if ((command === 'cmd' || command === 'cmd.exe') && args[0]?.toLowerCase() === '/c') {
+    return args[1] === 'npx' && isManagedCommand('npx', args.slice(2));
+  }
+  if (command !== 'npx' && command !== 'npx.cmd') return false;
+  const spec = args.length === 2 && ['-y', '--yes'].includes(args[0]) ? args[1] : args.length === 1 ? args[0] : '';
+  return /^@weppy\/roblox-mcp(?:@(?:latest|\d+\.\d+\.\d+))?$/.test(spec);
+}
+
+function configured(entry) {
+  return entry?.command === latest.command && Array.isArray(entry.args) &&
+    entry.args.length === 2 && entry.args.every((arg, i) => arg === latest.args[i]);
+}
+
+function read(file) {
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
+function save(file, source, next) {
+  if (next === source) return;
+  const target = source === null ? file : fs.realpathSync(file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const temp = target + '.weppy-tmp-' + process.pid;
+  fs.writeFileSync(temp, next, { mode: 0o600, flag: 'wx' });
+  try {
+    if (read(file) !== source) throw new Error('Config changed during installation');
+    if (source !== null) {
+      fs.copyFileSync(target, target + '.weppy-backup-' + Date.now(), fs.constants.COPYFILE_EXCL);
+      fs.chmodSync(temp, fs.statSync(target).mode & 0o777);
+    }
+    fs.renameSync(temp, target);
+  } finally {
+    fs.rmSync(temp, { force: true });
   }
 }
-if (!config || typeof config !== 'object' || Array.isArray(config)) {
-  throw new Error('Antigravity config must be an object');
+
+function object(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
-const mcpServers = config.mcpServers;
-if (mcpServers !== undefined && (typeof mcpServers !== 'object' || mcpServers === null || Array.isArray(mcpServers))) {
-  throw new Error('Antigravity mcpServers must be an object');
+
+function readJson(file) {
+  const source = read(file);
+  const config = source === null ? {} : JSON.parse(source.replace(/^\uFEFF/, ''));
+  if (!object(config) || (config.mcpServers !== undefined && !object(config.mcpServers))) {
+    throw new Error('Invalid MCP configuration');
+  }
+  return { source, config };
 }
-const next = { ...config };
-delete next['weppy-roblox-mcp'];
-next.mcpServers = {
-  ...(mcpServers || {}),
-  'weppy-roblox-mcp': { command: 'npx', args: ['-y', '@weppy/roblox-mcp@latest'] }
-};
-const tempPath = configPath + '.weppy-tmp-' + process.pid;
-if (exists) {
-  fs.copyFileSync(configPath, configPath + '.weppy-backup-' + Date.now());
-}
-fs.mkdirSync(path.dirname(configPath), { recursive: true });
-fs.writeFileSync(tempPath, JSON.stringify(next, null, 2) + '\n');
-fs.renameSync(tempPath, configPath);
-"@
-        if ($LASTEXITCODE -ne 0) {
-            throw 'Antigravity MCP config update failed'
-        }
-    } finally {
-        Remove-Item Env:\MCP_CONFIG_PATH -ErrorAction SilentlyContinue
+
+function repairJson() {
+  const { source, config } = readJson(configPath);
+  const current = config.mcpServers?.[name];
+  const project = config.projects?.[process.cwd()] ?? config.projects?.[process.cwd().replace(/\\/g, '/')];
+  const local = project?.mcpServers?.[name];
+  if (action === 'check-claude') process.exit(configured(local ?? current) ? 0 : 1);
+  if (action === 'exists-claude') process.exit(local !== undefined || current !== undefined ? 0 : 1);
+  if (action === 'exists') process.exit(current !== undefined ? 0 : 1);
+  if (action === 'check-json' || action === 'check-antigravity') {
+    process.exit(configured(current) && (action === 'check-json' || !(name in config)) ? 0 : 1);
+  }
+  const legacy = legacyPath ? readJson(legacyPath) : null;
+  const antigravity = action === 'antigravity' || action === 'remove';
+  const original = JSON.stringify(config);
+  const entries = action === 'claude' ? [current, local] : [current];
+  if (antigravity) entries.push(config[name], legacy?.config[name], legacy?.config.mcpServers?.[name]);
+  for (const entry of entries) {
+    if (entry === undefined) continue;
+    if (!object(entry) || 'url' in entry || 'serverUrl' in entry || !isManagedCommand(entry.command, entry.args)) {
+      throw new Error('Custom WEPPY command preserved');
     }
+  }
+  const present = entries.filter(entry => entry !== undefined);
+  if (action === 'claude') {
+    if (!present.length) process.exit(3);
+    for (const entry of present) Object.assign(entry, latest);
+  } else if (action === 'remove') {
+    if (!present.length) return;
+    if (present.some(entry => Object.keys(entry).some(key => !['command', 'args'].includes(key)))) {
+      throw new Error('Cannot move custom options to the native plugin');
+    }
+    delete config[name];
+    delete config.mcpServers?.[name];
+  } else {
+    if (antigravity) delete config[name];
+    config.mcpServers ??= {};
+    const options = present.reduceRight((merged, entry) => ({ ...merged, ...entry }), {});
+    config.mcpServers[name] = { ...options, ...latest };
+  }
+  if (source === null || original !== JSON.stringify(config)) {
+    save(configPath, source, JSON.stringify(config, null, 2) + '\n');
+  }
+  if (legacy && (name in legacy.config || legacy.config.mcpServers?.[name] !== undefined)) {
+    delete legacy.config[name];
+    delete legacy.config.mcpServers?.[name];
+    save(legacyPath, legacy.source, JSON.stringify(legacy.config, null, 2) + '\n');
+  }
+}
+
+if (!action.endsWith('codex')) {
+  repairJson();
+  process.exit(0);
+}
+
+const headerPattern = /^\s*\[\s*mcp_servers\s*\.\s*(["']?)weppy-roblox-mcp\1\s*\]\s*(?:#.*)?$/;
+function stripCommentOutsideStrings(line) {
+  let inSingle = false;
+  let inDouble = false;
+  let escaped = false;
+
+  for (let index = 0; index < line.length; index += 1) {
+    const char = line[index];
+
+    if (char === '"' && !inSingle && !escaped) {
+      inDouble = !inDouble;
+    } else if (char === "'" && !inDouble && !escaped) {
+      inSingle = !inSingle;
+    } else if (char === "#" && !inSingle && !inDouble) {
+      return line.slice(0, index).trimEnd();
+    }
+
+    escaped = char === "\\" && !escaped;
+    if (char !== "\\") {
+      escaped = false;
+    }
+  }
+
+  return line.trimEnd();
+}
+
+function countTripleQuoteToggles(line, quote) {
+  let count = 0;
+  let inSingle = false;
+  let inDouble = false;
+  let escaped = false;
+
+  for (let index = 0; index < line.length; index += 1) {
+    const char = line[index] ?? "";
+    const nextThree = line.slice(index, index + 3);
+    const isOutsideStrings = !inSingle && !inDouble;
+
+    if (isOutsideStrings && nextThree === quote.repeat(3)) {
+      count += 1;
+      index += 2;
+      escaped = false;
+      continue;
+    }
+
+    if (char === '"' && !inSingle && !escaped) {
+      inDouble = !inDouble;
+    } else if (char === "'" && !inDouble && !escaped) {
+      inSingle = !inSingle;
+    } else if (char === "#" && !inSingle && !inDouble) {
+      break;
+    }
+
+    escaped = char === "\\" && !escaped;
+    if (char !== "\\") {
+      escaped = false;
+    }
+  }
+
+  return count;
+}
+
+function advanceTripleQuoteState(line, state) {
+  const next = { ...state };
+  const tripleDoubleCount = countTripleQuoteToggles(line, '"');
+  const tripleSingleCount = countTripleQuoteToggles(line, "'");
+
+  if (!next.inTripleSingle && tripleDoubleCount % 2 === 1) {
+    next.inTripleDouble = !next.inTripleDouble;
+  }
+
+  if (!next.inTripleDouble && tripleSingleCount % 2 === 1) {
+    next.inTripleSingle = !next.inTripleSingle;
+  }
+
+  return next;
+}
+
+function isTomlTableHeaderLine(line) {
+  const normalized = stripCommentOutsideStrings(line).trim();
+
+  if (normalized.length === 0) {
+    return false;
+  }
+
+  return /^\[\[.*\]\]$/.test(normalized) || /^\[.*\]$/.test(normalized);
+}
+
+function findAllCodexBlocks(source) {
+  const lines = source.split("\n");
+  const blocks = [];
+  let activeLines = null;
+  let start;
+  let state = {
+    inTripleDouble: false,
+    inTripleSingle: false,
+  };
+
+  for (const [index, line] of lines.entries()) {
+    const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
+    const isCodexHeader = isHeaderCandidate && headerPattern.test(line);
+
+    if (isCodexHeader) {
+      if (activeLines !== null) {
+        blocks.push({ start, lines: activeLines });
+      }
+      activeLines = [line];
+      start = index;
+    } else if (activeLines !== null && isHeaderCandidate) {
+      blocks.push({ start, lines: activeLines });
+      activeLines = null;
+    } else if (activeLines !== null) {
+      activeLines.push(line);
+    }
+
+    state = advanceTripleQuoteState(line, state);
+  }
+
+  if (activeLines !== null) {
+    blocks.push({ start, lines: activeLines });
+  }
+
+  return blocks;
+}
+
+function parseStringAssignment(value, key) {
+  const match = new RegExp("^\\s*" + key + "\\s*=\\s*([\"'])([^\"']+)\\1\\s*$").exec(value);
+  return match ? match[2] : null;
+}
+
+function parseTomlStringArray(value) {
+  const match = /^\s*args\s*=\s*\[(.*)\]\s*$/ms.exec(value.trim());
+
+  if (match === null) {
+    return null;
+  }
+
+  const body = match[1] ?? "";
+  const values = [];
+  let cursor = 0;
+  let expectValue = true;
+
+  while (cursor < body.length) {
+    while (cursor < body.length && /\s/.test(body[cursor] ?? "")) {
+      cursor += 1;
+    }
+
+    if (cursor >= body.length) {
+      break;
+    }
+
+    if (!expectValue) {
+      if (body[cursor] !== ",") {
+        return null;
+      }
+      cursor += 1;
+      expectValue = true;
+      continue;
+    }
+
+    const quote = body[cursor];
+    if (quote !== '"' && quote !== "'") {
+      return null;
+    }
+
+    cursor += 1;
+    let token = "";
+    let escaped = false;
+
+    while (cursor < body.length) {
+      const char = body[cursor] ?? "";
+
+      if (char === quote && !escaped) {
+        cursor += 1;
+        values.push(token);
+        break;
+      }
+
+      token += char;
+      escaped = char === "\\" && !escaped;
+      if (char !== "\\") {
+        escaped = false;
+      }
+      cursor += 1;
+    }
+
+    if (cursor > body.length) {
+      return null;
+    }
+
+    expectValue = false;
+  }
+
+  const leftover = body.slice(cursor).trim();
+  if (leftover === ",") {
+    return values;
+  }
+
+  return leftover.length === 0 ? values : null;
+}
+
+function collectArrayLines(lines, startIndex) {
+  const collected = [stripCommentOutsideStrings(lines[startIndex] ?? "")];
+  let bracketDepth = 0;
+  let inSingle = false;
+  let inDouble = false;
+  let escaped = false;
+
+  for (let lineIndex = startIndex; lineIndex < lines.length; lineIndex += 1) {
+    const sanitized = stripCommentOutsideStrings(lines[lineIndex] ?? "");
+    if (lineIndex !== startIndex) {
+      collected.push(sanitized);
+    }
+
+    for (let index = 0; index < sanitized.length; index += 1) {
+      const char = sanitized[index] ?? "";
+
+      if (char === '"' && !inSingle && !escaped) {
+        inDouble = !inDouble;
+      } else if (char === "'" && !inDouble && !escaped) {
+        inSingle = !inSingle;
+      } else if (!inSingle && !inDouble) {
+        if (char === "[") {
+          bracketDepth += 1;
+        } else if (char === "]") {
+          bracketDepth -= 1;
+        }
+      }
+
+      escaped = char === "\\" && !escaped;
+      if (char !== "\\") {
+        escaped = false;
+      }
+    }
+
+    if (bracketDepth <= 0) {
+      return {
+        nextIndex: lineIndex,
+        text: collected.join("\n"),
+      };
+    }
+  }
+
+  return null;
+}
+
+function parseCodexBlock(lines) {
+  const replaced = new Set();
+  let command = null;
+  let args = null;
+  let hasConflict = false;
+  let inTripleDouble = false;
+  let inTripleSingle = false;
+
+  for (let index = 1; index < lines.length; index += 1) {
+    const line = lines[index] ?? "";
+    const sanitized = stripCommentOutsideStrings(line);
+    const trimmed = sanitized.trim();
+
+    if (inTripleDouble) {
+      if (countTripleQuoteToggles(sanitized, '"') % 2 === 1) {
+        inTripleDouble = false;
+      }
+      continue;
+    }
+
+    if (inTripleSingle) {
+      if (countTripleQuoteToggles(sanitized, "'") % 2 === 1) {
+        inTripleSingle = false;
+      }
+      continue;
+    }
+
+    if (countTripleQuoteToggles(sanitized, '"') % 2 === 1) {
+      inTripleDouble = true;
+      continue;
+    }
+
+    if (countTripleQuoteToggles(sanitized, "'") % 2 === 1) {
+      inTripleSingle = true;
+      continue;
+    }
+
+    if (trimmed.length === 0) {
+      continue;
+    }
+
+    if (/^url\s*=/.test(trimmed)) hasConflict = true;
+    if (/^command\s*=/.test(trimmed)) {
+      const parsedCommand = parseStringAssignment(trimmed, "command");
+      if (command !== null || parsedCommand === null) {
+        hasConflict = true;
+      } else {
+        command = parsedCommand;
+        replaced.add(index);
+      }
+      continue;
+    }
+
+    if (/^args\s*=/.test(trimmed)) {
+      const collected = collectArrayLines(lines, index);
+      const parsedArgs = collected === null ? null : parseTomlStringArray(collected.text);
+
+      if (args !== null || parsedArgs === null || collected === null) {
+        hasConflict = true;
+      } else {
+        args = parsedArgs;
+        for (let i = index; i <= collected.nextIndex; i++) replaced.add(i);
+        index = collected.nextIndex;
+      }
+    }
+  }
+
+  return {
+    args,
+    command,
+    hasConflict,
+    replaced,
+  };
+}
+
+function isStructurallySafe(source) {
+  let bracketDepth = 0;
+  let braceDepth = 0;
+  let inSingle = false;
+  let inDouble = false;
+  let escaped = false;
+  let tripleState = {
+    inTripleDouble: false,
+    inTripleSingle: false,
+  };
+
+  for (const line of source.split("\n")) {
+    tripleState = advanceTripleQuoteState(line, tripleState);
+
+    for (let index = 0; index < line.length; index += 1) {
+      const char = line[index] ?? "";
+
+      if (!inSingle && !inDouble && char === "#") {
+        break;
+      }
+
+      if (char === '"' && !inSingle && !escaped) {
+        inDouble = !inDouble;
+      } else if (char === "'" && !inDouble && !escaped) {
+        inSingle = !inSingle;
+      } else if (!inSingle && !inDouble) {
+        if (char === "[") {
+          bracketDepth += 1;
+        } else if (char === "]") {
+          bracketDepth -= 1;
+          if (bracketDepth < 0) {
+            return false;
+          }
+        } else if (char === "{") {
+          braceDepth += 1;
+        } else if (char === "}") {
+          braceDepth -= 1;
+          if (braceDepth < 0) {
+            return false;
+          }
+        }
+      }
+
+      escaped = char === "\\" && !escaped;
+      if (char !== "\\") {
+        escaped = false;
+      }
+    }
+  }
+
+  return (
+    !tripleState.inTripleDouble &&
+    !tripleState.inTripleSingle &&
+    bracketDepth === 0 &&
+    braceDepth === 0 &&
+    !inSingle &&
+    !inDouble
+  );
+}
+
+const source = read(configPath);
+const text = source ?? '';
+if (!isStructurallySafe(text)) throw new Error('Unsafe TOML');
+const blocks = findAllCodexBlocks(text);
+if (blocks.length > 1) throw new Error('Duplicate WEPPY server');
+const [block] = blocks;
+const parsed = block && parseCodexBlock(block.lines);
+if (parsed?.hasConflict) throw new Error('Unsafe WEPPY server');
+if (configured(parsed)) process.exit(0);
+if (action === 'check-codex') process.exit(1);
+
+const fields = ['command = "npx"', 'args = ["-y", "@weppy/roblox-mcp@latest"]'];
+const newline = text.includes('\r\n') ? '\r\n' : '\n';
+if (!block) {
+  const separator = text.length ? newline + newline : '';
+  save(configPath, source, text + separator + ['[mcp_servers.weppy-roblox-mcp]', ...fields, ''].join(newline));
+} else {
+  if (!isManagedCommand(parsed.command, parsed.args ?? undefined)) throw new Error('Custom Codex command preserved');
+  const lines = text.split(/\r?\n/);
+  for (const index of [...parsed.replaced].reverse()) lines.splice(block.start + index, 1);
+  lines.splice(block.start + 1, 0, ...fields);
+  save(configPath, source, lines.join(newline));
+}
+'@ | node --input-type=commonjs - $action $configPath $legacyPath
+}
+
+function Test-McpJsonConfigured($configPath) {
+    if (-not (Test-Path -LiteralPath $configPath)) { return $false }
+    Invoke-WeppyConfig check-json $configPath 2>$null
+    return $LASTEXITCODE -eq 0
+}
+
+function Test-McpJsonEntry($configPath) {
+    if (-not (Test-Path -LiteralPath $configPath)) { return $false }
+    Invoke-WeppyConfig exists $configPath 2>$null
+    return $LASTEXITCODE -eq 0
+}
+
+function Add-AntigravityMcpConfig($configPath) {
+    Invoke-WeppyConfig antigravity $configPath
+    if ($LASTEXITCODE -ne 0) { throw 'Antigravity MCP config update failed' }
 }
 
 function Test-AntigravityMcpConfigured($configPath) {
-    if (-not (Test-Path $configPath)) {
-        return $false
-    }
-
-    try {
-        $content = Get-Content -Path $configPath -Raw
-        if ([string]::IsNullOrWhiteSpace($content)) {
-            return $false
-        }
-        $config = $content | ConvertFrom-Json
-        if ($null -eq $config) {
-            return $false
-        }
-        $hasLegacyFlatKey = $config.PSObject.Properties.Name -contains 'weppy-roblox-mcp'
-        $server = $config.mcpServers.'weppy-roblox-mcp'
-        # Accept args[1] as the weppy package regardless of whether a version tag is appended.
-        $hasCanonicalArgs = ($server.args -is [System.Array]) -and ($server.args.Count -eq 2) -and ($server.args[0] -eq '-y') -and (Test-WeppyPackageSpec $server.args[1])
-        return ($server.command -eq 'npx') -and $hasCanonicalArgs -and (-not $hasLegacyFlatKey)
-    }
-    catch {
-        return $false
-    }
+    if (-not (Test-Path -LiteralPath $configPath)) { return $false }
+    Invoke-WeppyConfig check-antigravity $configPath 2>$null
+    return $LASTEXITCODE -eq 0
 }
 
 function Test-AntigravityMcpRegistrationComplete($configPaths) {
@@ -323,677 +780,24 @@ function Test-AntigravityIdeSurface($cliCommand) {
 }
 
 function Migrate-LegacyAntigravityEntry($sharedConfigPath, $legacyConfigPath) {
-    $env:ANTIGRAVITY_SHARED_CONFIG_PATH = $sharedConfigPath
-    $env:ANTIGRAVITY_LEGACY_CONFIG_PATH = $legacyConfigPath
-    try {
-        @'
-const fs = require('fs');
-const path = require('path');
-
-const sharedPath = process.env.ANTIGRAVITY_SHARED_CONFIG_PATH;
-const legacyPath = process.env.ANTIGRAVITY_LEGACY_CONFIG_PATH;
-const canonicalEntry = { command: 'npx', args: ['-y', '@weppy/roblox-mcp@latest'] };
-
-function readConfig(configPath) {
-  if (!fs.existsSync(configPath)) return { config: {}, exists: false };
-  const raw = fs.readFileSync(configPath, 'utf8');
-  if (raw.trim().length === 0) return { config: {}, exists: true };
-  const config = JSON.parse(raw);
-  if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    throw new Error('Antigravity config must be an object');
-  }
-  if (config.mcpServers !== undefined && (typeof config.mcpServers !== 'object' || config.mcpServers === null || Array.isArray(config.mcpServers))) {
-    throw new Error('Antigravity mcpServers must be an object');
-  }
-  return { config, exists: true };
-}
-
-function timestamp() {
-  const date = new Date();
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, '0'),
-    String(date.getDate()).padStart(2, '0'),
-    String(date.getHours()).padStart(2, '0'),
-    String(date.getMinutes()).padStart(2, '0'),
-    String(date.getSeconds()).padStart(2, '0'),
-  ].join('');
-}
-
-function writeConfig(configPath, next, exists) {
-  const tempPath = configPath + '.weppy-tmp-' + process.pid;
-  if (exists) fs.copyFileSync(configPath, configPath + '.weppy-backup-' + timestamp());
-  fs.mkdirSync(path.dirname(configPath), { recursive: true });
-  fs.writeFileSync(tempPath, JSON.stringify(next, null, 2) + '\n');
-  fs.renameSync(tempPath, configPath);
-}
-
-const shared = readConfig(sharedPath);
-const legacy = readConfig(legacyPath);
-const nextShared = { ...shared.config };
-delete nextShared['weppy-roblox-mcp'];
-nextShared.mcpServers = {
-  ...(shared.config.mcpServers || {}),
-  'weppy-roblox-mcp': canonicalEntry,
-};
-writeConfig(sharedPath, nextShared, shared.exists);
-
-const legacyHasWeppy =
-  Object.prototype.hasOwnProperty.call(legacy.config, 'weppy-roblox-mcp') ||
-  Boolean(legacy.config.mcpServers?.['weppy-roblox-mcp']);
-if (legacy.exists && legacyHasWeppy) {
-  const nextLegacy = { ...legacy.config, mcpServers: { ...(legacy.config.mcpServers || {}) } };
-  delete nextLegacy['weppy-roblox-mcp'];
-  delete nextLegacy.mcpServers['weppy-roblox-mcp'];
-  writeConfig(legacyPath, nextLegacy, true);
-}
-'@ | node --input-type=commonjs
-        if ($LASTEXITCODE -ne 0) {
-            throw 'Antigravity config migration failed'
-        }
-    }
-    finally {
-        Remove-Item Env:\ANTIGRAVITY_SHARED_CONFIG_PATH -ErrorAction SilentlyContinue
-        Remove-Item Env:\ANTIGRAVITY_LEGACY_CONFIG_PATH -ErrorAction SilentlyContinue
-    }
+    Invoke-WeppyConfig antigravity $sharedConfigPath $legacyConfigPath
+    if ($LASTEXITCODE -ne 0) { throw 'Antigravity MCP config update failed' }
 }
 
 function Test-CodexConfigConfigured($configPath) {
-    if (-not (Test-Path $configPath)) {
-        return $false
-    }
-
-    $env:MCP_CODEX_CONFIG_PATH = $configPath
-    try {
-        @'
-const fs = require('fs');
-
-const configPath = process.env.MCP_CODEX_CONFIG_PATH;
-const serverName = 'weppy-roblox-mcp';
-const expectedCommand = 'npx';
-// Require an explicit `@<tag>` so the installer can upgrade legacy bare entries.
-const packageSpecPattern = /^@weppy\/roblox-mcp@.+$/;
-const headerPattern = new RegExp(
-  '^\\s*\\[\\s*mcp_servers\\.' + serverName.replace(/[.*+?^${}()|[\]\\\\]/g, '\\$&') + '\\s*\\]\\s*(?:#.*)?$'
-);
-
-function stripCommentOutsideStrings(line) {
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index];
-
-    if (char === '"' && !inSingle && !escaped) {
-      inDouble = !inDouble;
-    } else if (char === "'" && !inDouble && !escaped) {
-      inSingle = !inSingle;
-    } else if (char === '#' && !inSingle && !inDouble) {
-      return line.slice(0, index).trimEnd();
-    }
-
-    escaped = char === '\\' && !escaped;
-    if (char !== '\\') {
-      escaped = false;
-    }
-  }
-
-  return line.trimEnd();
-}
-
-function countTripleQuoteToggles(line, quote) {
-  let count = 0;
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index] ?? '';
-    const nextThree = line.slice(index, index + 3);
-    const isOutsideStrings = !inSingle && !inDouble;
-
-    if (isOutsideStrings && nextThree === quote.repeat(3)) {
-      count += 1;
-      index += 2;
-      escaped = false;
-      continue;
-    }
-
-    if (char === '"' && !inSingle && !escaped) {
-      inDouble = !inDouble;
-    } else if (char === "'" && !inDouble && !escaped) {
-      inSingle = !inSingle;
-    } else if (char === '#' && !inSingle && !inDouble) {
-      break;
-    }
-
-    escaped = char === '\\' && !escaped;
-    if (char !== '\\') {
-      escaped = false;
-    }
-  }
-
-  return count;
-}
-
-function advanceTripleQuoteState(line, state) {
-  const next = { ...state };
-  const tripleDoubleCount = countTripleQuoteToggles(line, '"');
-  const tripleSingleCount = countTripleQuoteToggles(line, "'");
-
-  if (!next.inTripleSingle && tripleDoubleCount % 2 === 1) {
-    next.inTripleDouble = !next.inTripleDouble;
-  }
-
-  if (!next.inTripleDouble && tripleSingleCount % 2 === 1) {
-    next.inTripleSingle = !next.inTripleSingle;
-  }
-
-  return next;
-}
-
-function isTomlTableHeaderLine(line) {
-  const normalized = stripCommentOutsideStrings(line).trim();
-
-  if (normalized.length === 0) {
-    return false;
-  }
-
-  return /^\[\[.*\]\]$/.test(normalized) || /^\[.*\]$/.test(normalized);
-}
-
-function findAllCodexBlocks(source) {
-  const lines = source.split('\n');
-  const blocks = [];
-  let activeLines = null;
-  let state = {
-    inTripleDouble: false,
-    inTripleSingle: false,
-  };
-
-  for (const line of lines) {
-    const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
-    const isCodexHeader = isHeaderCandidate && headerPattern.test(line);
-
-    if (isCodexHeader) {
-      if (activeLines !== null) {
-        blocks.push(activeLines.join('\n').trim());
-      }
-      activeLines = [line];
-    } else if (activeLines !== null && isHeaderCandidate) {
-      blocks.push(activeLines.join('\n').trim());
-      activeLines = null;
-    } else if (activeLines !== null) {
-      activeLines.push(line);
-    }
-
-    state = advanceTripleQuoteState(line, state);
-  }
-
-  if (activeLines !== null) {
-    blocks.push(activeLines.join('\n').trim());
-  }
-
-  return blocks;
-}
-
-function parseStringAssignment(value, key) {
-  const match = new RegExp('^\\s*' + key + '\\s*=\\s*(["\'])([^"\']+)\\1\\s*$').exec(value);
-  return match ? match[2] : null;
-}
-
-function parseTomlStringArray(value) {
-  const match = /^\s*args\s*=\s*\[(.*)\]\s*$/ms.exec(value.trim());
-
-  if (match === null) {
-    return null;
-  }
-
-  const body = match[1] ?? '';
-  const values = [];
-  let cursor = 0;
-  let expectValue = true;
-
-  while (cursor < body.length) {
-    while (cursor < body.length && /\s/.test(body[cursor] ?? '')) {
-      cursor += 1;
-    }
-
-    if (cursor >= body.length) {
-      break;
-    }
-
-    if (!expectValue) {
-      if (body[cursor] !== ',') {
-        return null;
-      }
-      cursor += 1;
-      expectValue = true;
-      continue;
-    }
-
-    const quote = body[cursor];
-    if (quote !== '"' && quote !== "'") {
-      return null;
-    }
-
-    cursor += 1;
-    let token = '';
-    let escaped = false;
-
-    while (cursor < body.length) {
-      const char = body[cursor] ?? '';
-
-      if (char === quote && !escaped) {
-        cursor += 1;
-        values.push(token);
-        break;
-      }
-
-      token += char;
-      escaped = char === '\\' && !escaped;
-      if (char !== '\\') {
-        escaped = false;
-      }
-      cursor += 1;
-    }
-
-    if (cursor > body.length) {
-      return null;
-    }
-
-    expectValue = false;
-  }
-
-  const leftover = body.slice(cursor).trim();
-  if (leftover === ',') {
-    return values;
-  }
-
-  return leftover.length === 0 ? values : null;
-}
-
-function collectArrayLines(lines, startIndex) {
-  const collected = [stripCommentOutsideStrings(lines[startIndex] ?? '')];
-  let bracketDepth = 0;
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let lineIndex = startIndex; lineIndex < lines.length; lineIndex += 1) {
-    const sanitized = stripCommentOutsideStrings(lines[lineIndex] ?? '');
-    if (lineIndex !== startIndex) {
-      collected.push(sanitized);
-    }
-
-    for (let index = 0; index < sanitized.length; index += 1) {
-      const char = sanitized[index] ?? '';
-
-      if (char === '"' && !inSingle && !escaped) {
-        inDouble = !inDouble;
-      } else if (char === "'" && !inDouble && !escaped) {
-        inSingle = !inSingle;
-      } else if (!inSingle && !inDouble) {
-        if (char === '[') {
-          bracketDepth += 1;
-        } else if (char === ']') {
-          bracketDepth -= 1;
-        }
-      }
-
-      escaped = char === '\\' && !escaped;
-      if (char !== '\\') {
-        escaped = false;
-      }
-    }
-
-    if (bracketDepth <= 0) {
-      return {
-        nextIndex: lineIndex,
-        text: collected.join('\n'),
-      };
-    }
-  }
-
-  return null;
-}
-
-function parseCodexBlock(blockContent) {
-  const lines = blockContent.split('\n');
-  let command = null;
-  let args = null;
-  let hasConflict = false;
-  let inTripleDouble = false;
-  let inTripleSingle = false;
-
-  for (let index = 1; index < lines.length; index += 1) {
-    const line = lines[index] ?? '';
-    const sanitized = stripCommentOutsideStrings(line);
-    const trimmed = sanitized.trim();
-
-    if (inTripleDouble) {
-      if (countTripleQuoteToggles(sanitized, '"') % 2 === 1) {
-        inTripleDouble = false;
-      }
-      continue;
-    }
-
-    if (inTripleSingle) {
-      if (countTripleQuoteToggles(sanitized, "'") % 2 === 1) {
-        inTripleSingle = false;
-      }
-      continue;
-    }
-
-    if (countTripleQuoteToggles(sanitized, '"') % 2 === 1) {
-      inTripleDouble = true;
-      continue;
-    }
-
-    if (countTripleQuoteToggles(sanitized, "'") % 2 === 1) {
-      inTripleSingle = true;
-      continue;
-    }
-
-    if (trimmed.length === 0) {
-      continue;
-    }
-
-    if (/^command\s*=/.test(trimmed)) {
-      const parsedCommand = parseStringAssignment(trimmed, 'command');
-      if (command !== null || parsedCommand === null) {
-        hasConflict = true;
-      } else {
-        command = parsedCommand;
-      }
-      continue;
-    }
-
-    if (/^args\s*=/.test(trimmed)) {
-      const collected = collectArrayLines(lines, index);
-      const parsedArgs = collected === null ? null : parseTomlStringArray(collected.text);
-
-      if (args !== null || parsedArgs === null || collected === null) {
-        hasConflict = true;
-      } else {
-        args = parsedArgs;
-        index = collected.nextIndex;
-      }
-    }
-  }
-
-  return {
-    args,
-    command,
-    hasConflict,
-  };
-}
-
-function isStructurallySafe(source) {
-  let bracketDepth = 0;
-  let braceDepth = 0;
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-  let tripleState = {
-    inTripleDouble: false,
-    inTripleSingle: false,
-  };
-
-  for (const line of source.split('\n')) {
-    tripleState = advanceTripleQuoteState(line, tripleState);
-
-    for (let index = 0; index < line.length; index += 1) {
-      const char = line[index] ?? '';
-
-      if (!inSingle && !inDouble && char === '#') {
-        break;
-      }
-
-      if (char === '"' && !inSingle && !escaped) {
-        inDouble = !inDouble;
-      } else if (char === "'" && !inDouble && !escaped) {
-        inSingle = !inSingle;
-      } else if (!inSingle && !inDouble) {
-        if (char === '[') {
-          bracketDepth += 1;
-        } else if (char === ']') {
-          bracketDepth -= 1;
-          if (bracketDepth < 0) {
-            return false;
-          }
-        } else if (char === '{') {
-          braceDepth += 1;
-        } else if (char === '}') {
-          braceDepth -= 1;
-          if (braceDepth < 0) {
-            return false;
-          }
-        }
-      }
-
-      escaped = char === '\\' && !escaped;
-      if (char !== '\\') {
-        escaped = false;
-      }
-    }
-  }
-
-  return (
-    !tripleState.inTripleDouble &&
-    !tripleState.inTripleSingle &&
-    bracketDepth === 0 &&
-    braceDepth === 0 &&
-    !inSingle &&
-    !inDouble
-  );
-}
-
-try {
-  const source = fs.readFileSync(configPath, 'utf8');
-  if (!isStructurallySafe(source)) {
-    process.exit(1);
-  }
-
-  const blocks = findAllCodexBlocks(source);
-  if (blocks.length !== 1) {
-    process.exit(1);
-  }
-
-  const parsed = parseCodexBlock(blocks[0]);
-  const isConfigured =
-    !parsed.hasConflict &&
-    parsed.command === expectedCommand &&
-    Array.isArray(parsed.args) &&
-    parsed.args.length === 2 &&
-    parsed.args[0] === '-y' &&
-    typeof parsed.args[1] === 'string' &&
-    packageSpecPattern.test(parsed.args[1]);
-
-  process.exit(isConfigured ? 0 : 1);
-} catch {
-  process.exit(1);
-}
-'@ | node --input-type=commonjs
-        return $LASTEXITCODE -eq 0
-    }
-    finally {
-        Remove-Item Env:\MCP_CODEX_CONFIG_PATH -ErrorAction SilentlyContinue
-    }
+    if (-not (Test-Path -LiteralPath $configPath)) { return $false }
+    Invoke-WeppyConfig check-codex $configPath 2>$null
+    return $LASTEXITCODE -eq 0
 }
 
 function Set-CodexMcpConfig($configPath) {
-    $parentDir = Split-Path $configPath -Parent
-    if (-not (Test-Path $parentDir)) { New-Item -ItemType Directory -Path $parentDir -Force | Out-Null }
-    $env:MCP_CODEX_CONFIG_PATH = $configPath
-    try {
-        @'
-const fs = require('fs');
-const path = require('path');
-
-const configPath = process.env.MCP_CODEX_CONFIG_PATH;
-const headerPattern = /^\s*\[\s*mcp_servers\.weppy-roblox-mcp\s*\]\s*(?:#.*)?$/;
-
-function stripCommentOutsideStrings(line) {
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index];
-
-    if (char === '"' && !inSingle && !escaped) {
-      inDouble = !inDouble;
-    } else if (char === "'" && !inDouble && !escaped) {
-      inSingle = !inSingle;
-    } else if (char === '#' && !inSingle && !inDouble) {
-      return line.slice(0, index).trimEnd();
-    }
-
-    escaped = char === '\\' && !escaped;
-    if (char !== '\\') {
-      escaped = false;
-    }
-  }
-
-  return line.trimEnd();
+    Invoke-WeppyConfig codex $configPath
+    if ($LASTEXITCODE -ne 0) { throw 'Codex config update failed' }
 }
 
-function countTripleQuoteToggles(line, quote) {
-  let count = 0;
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index] ?? '';
-    const nextThree = line.slice(index, index + 3);
-    const isOutsideStrings = !inSingle && !inDouble;
-
-    if (isOutsideStrings && nextThree === quote.repeat(3)) {
-      count += 1;
-      index += 2;
-      escaped = false;
-      continue;
-    }
-
-    if (char === '"' && !inSingle && !escaped) {
-      inDouble = !inDouble;
-    } else if (char === "'" && !inDouble && !escaped) {
-      inSingle = !inSingle;
-    } else if (char === '#' && !inSingle && !inDouble) {
-      break;
-    }
-
-    escaped = char === '\\' && !escaped;
-    if (char !== '\\') {
-      escaped = false;
-    }
-  }
-
-  return count;
-}
-
-function advanceTripleQuoteState(line, state) {
-  const next = { ...state };
-  const tripleDoubleCount = countTripleQuoteToggles(line, '"');
-  const tripleSingleCount = countTripleQuoteToggles(line, "'");
-
-  if (!next.inTripleSingle && tripleDoubleCount % 2 === 1) {
-    next.inTripleDouble = !next.inTripleDouble;
-  }
-
-  if (!next.inTripleDouble && tripleSingleCount % 2 === 1) {
-    next.inTripleSingle = !next.inTripleSingle;
-  }
-
-  return next;
-}
-
-function isTomlTableHeaderLine(line) {
-  const normalized = stripCommentOutsideStrings(line).trim();
-
-  if (normalized.length === 0) {
-    return false;
-  }
-
-  return /^\[\[.*\]\]$/.test(normalized) || /^\[.*\]$/.test(normalized);
-}
-
-function removeCodexBlocks(source) {
-  const kept = [];
-  let skipping = false;
-  let state = {
-    inTripleDouble: false,
-    inTripleSingle: false,
-  };
-
-  for (const line of source.split('\n')) {
-    const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
-    const isCodexHeader = isHeaderCandidate && headerPattern.test(line);
-
-    if (isCodexHeader) {
-      skipping = true;
-      state = advanceTripleQuoteState(line, state);
-      continue;
-    }
-
-    if (skipping && isHeaderCandidate) {
-      skipping = false;
-    }
-
-    if (!skipping) {
-      kept.push(line);
-    }
-
-    state = advanceTripleQuoteState(line, state);
-  }
-
-  return kept.join('\n').trimEnd();
-}
-
-let source = '';
-try { source = fs.readFileSync(configPath, 'utf8'); } catch {}
-
-const withoutCodex = removeCodexBlocks(source);
-const canonicalBlock = [
-  '[mcp_servers.weppy-roblox-mcp]',
-  'command = "npx"',
-  'args = ["-y", "@weppy/roblox-mcp@latest"]',
-].join('\n');
-const separator = withoutCodex.trim().length > 0 ? '\n\n' : '';
-
-fs.mkdirSync(path.dirname(configPath), { recursive: true });
-fs.writeFileSync(configPath, `${withoutCodex}${separator}${canonicalBlock}\n`);
-'@ | node --input-type=commonjs
-        if ($LASTEXITCODE -ne 0) {
-            throw 'Codex config update failed'
-        }
-    }
-    finally {
-        Remove-Item Env:\MCP_CODEX_CONFIG_PATH -ErrorAction SilentlyContinue
-    }
-}
-
-# Add MCP server to JSON config file (PowerShell 5.1 compatible — edits JSON via node)
 function Add-McpToConfig($configPath) {
-    $parentDir = Split-Path $configPath -Parent
-    if (-not (Test-Path $parentDir)) { New-Item -ItemType Directory -Path $parentDir -Force | Out-Null }
-    $env:MCP_CONFIG_PATH = $configPath
-    try {
-        node --input-type=commonjs -e @"
-const fs = require('fs');
-const configPath = process.env.MCP_CONFIG_PATH;
-let config = {};
-try { config = JSON.parse(fs.readFileSync(configPath, 'utf8')); } catch {}
-if (!config.mcpServers) config.mcpServers = {};
-config.mcpServers['weppy-roblox-mcp'] = { command: 'npx', args: ['-y', '@weppy/roblox-mcp@latest'] };
-fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
-"@
-    } finally {
-        Remove-Item Env:\MCP_CONFIG_PATH -ErrorAction SilentlyContinue
-    }
+    Invoke-WeppyConfig json $configPath
+    if ($LASTEXITCODE -ne 0) { throw 'MCP config update failed' }
 }
 
 $script:AntigravityPluginSourceTemp = $null
@@ -1142,47 +946,8 @@ function New-AntigravitySkillOnlyView($source) {
 }
 
 function Remove-WeppyAntigravityMcpEntry($configPath) {
-    if (-not (Test-Path $configPath)) {
-        return $true
-    }
-
-    $env:MCP_CONFIG_PATH = $configPath
-    try {
-        node --input-type=commonjs -e @"
-const fs = require('fs');
-const path = require('path');
-const configPath = process.env.MCP_CONFIG_PATH;
-const source = fs.readFileSync(configPath, 'utf8');
-if (source.trim().length === 0) process.exit(0);
-const config = JSON.parse(source);
-if (!config || typeof config !== 'object' || Array.isArray(config)) {
-  throw new Error('Antigravity config must be an object');
-}
-const mcpServers = config.mcpServers;
-if (mcpServers !== undefined && (typeof mcpServers !== 'object' || mcpServers === null || Array.isArray(mcpServers))) {
-  throw new Error('Antigravity mcpServers must be an object');
-}
-const hasCanonical = Boolean(mcpServers?.['weppy-roblox-mcp']);
-const hasLegacy = Object.prototype.hasOwnProperty.call(config, 'weppy-roblox-mcp');
-if (!hasCanonical && !hasLegacy) process.exit(0);
-const backupPath = configPath + '.weppy-backup-' + Date.now();
-const tempPath = configPath + '.weppy-tmp-' + process.pid;
-fs.copyFileSync(configPath, backupPath);
-const next = { ...config, mcpServers: { ...(mcpServers || {}) } };
-delete next['weppy-roblox-mcp'];
-delete next.mcpServers['weppy-roblox-mcp'];
-fs.mkdirSync(path.dirname(configPath), { recursive: true });
-fs.writeFileSync(tempPath, JSON.stringify(next, null, 2) + '\n');
-fs.renameSync(tempPath, configPath);
-"@
-        return $LASTEXITCODE -eq 0
-    }
-    catch {
-        return $false
-    }
-    finally {
-        Remove-Item Env:\MCP_CONFIG_PATH -ErrorAction SilentlyContinue
-    }
+    Invoke-WeppyConfig remove $configPath
+    return $LASTEXITCODE -eq 0
 }
 
 function Install-AntigravityCliPlugin($source, $agyCommand, $sharedConfigPath, $mode) {
@@ -1385,6 +1150,7 @@ Write-Host "  Automatic registration: Claude Code, Claude Desktop, Cursor, Codex
 
 $detectedNames = @()
 $detectedTypes = @()
+$registeredTypes = @()
 $notDetected = @()
 $antigravitySharedConfig = Join-Path $env:USERPROFILE '.gemini\config\mcp_config.json'
 $antigravityLegacyCliConfig = Join-Path $env:USERPROFILE '.gemini\antigravity-cli\mcp_config.json'
@@ -1404,33 +1170,20 @@ $claudeProjectConfig = Join-Path (Get-Location).Path '.mcp.json'
 $claudeGlobalConfig = Join-Path $env:USERPROFILE '.claude\mcp.json'
 $claudeCodeCliCommand = Resolve-OptionalCliCommand 'claude'
 
-# `claude mcp add` stores entries under ~/.claude.json or in local/user scope,
-# so prefer `claude mcp list` as the source of truth when the CLI is available
-# (the JSON path checks remain as a fallback). The entry counts as configured
-# only when its args carry an explicit `@<tag>` — legacy bare entries fall
-# through and get re-registered with the canonical `@latest` form.
-function Test-ClaudeCliConfigured($cliCommand) {
-    if (-not $cliCommand) { return $false }
-    try {
-        $listOutput = & $cliCommand mcp list 2>$null
-        if ($LASTEXITCODE -ne 0) { return $false }
-        $line = $listOutput | Select-String -Pattern '^weppy-roblox-mcp:' | Select-Object -First 1
-        if (-not $line) { return $false }
-        return ($line.Line -match '@weppy/roblox-mcp@')
-    } catch {
-        return $false
-    }
-}
-
-$claudeCodeConfigured = (Test-ClaudeCliConfigured $claudeCodeCliCommand) `
+# Read Claude scopes directly so detection does not start unrelated MCPs.
+$claudeUserConfig = Join-Path $env:USERPROFILE '.claude.json'
+Invoke-WeppyConfig check-claude $claudeUserConfig 2>$null
+$claudeCodeConfigured = ($LASTEXITCODE -eq 0) `
     -or (Test-McpJsonConfigured $claudeProjectConfig) `
     -or (Test-McpJsonConfigured $claudeGlobalConfig)
 
+Invoke-WeppyConfig exists-claude $claudeUserConfig 2>$null
+$claudeEntryExists = $LASTEXITCODE -eq 0
 if ($claudeCodeConfigured) {
     $detectedNames += 'Claude Code (configured)'
     $detectedTypes += 'claude-code'
 }
-elseif ($claudeCodeCliCommand) {
+elseif ($claudeCodeCliCommand -or $claudeEntryExists -or (Test-McpJsonEntry $claudeProjectConfig) -or (Test-McpJsonEntry $claudeGlobalConfig)) {
     $detectedNames += 'Claude Code (CLI)'
     $detectedTypes += 'claude-code'
 }
@@ -1487,7 +1240,7 @@ if ($geminiConfigured) {
     $detectedNames += 'Gemini CLI (configured)'
     $detectedTypes += "gemini-cli"
 }
-elseif ($geminiCliCommand) {
+elseif ($geminiCliCommand -or (Test-McpJsonEntry $geminiConfig)) {
     $detectedNames += "Gemini CLI"
     $detectedTypes += "gemini-cli"
 }
@@ -1576,89 +1329,57 @@ else {
         try {
             switch ($appType) {
                 "claude-code" {
-                    $claudeUpdated = $false
-                    if ($claudeCodeCliCommand) {
-                        $claudeStderrFile = Join-Path ([System.IO.Path]::GetTempPath()) ("weppy-claude-{0}.err" -f ([System.Guid]::NewGuid().ToString("N")))
-                        try {
-                            # Best-effort remove any legacy bare entry so the subsequent add can
-                            # install the canonical `@latest` form.
-                            try { & $claudeCodeCliCommand mcp remove weppy-roblox-mcp *> $null } catch {}
-                            & $claudeCodeCliCommand mcp add weppy-roblox-mcp -- npx -y "@weppy/roblox-mcp@latest" 2> $claudeStderrFile
-                            $claudeExit = $LASTEXITCODE
-                            if ($claudeExit -eq 0) {
-                                $claudeUpdated = $true
-                            }
-                            else {
-                                $stderrContent = if (Test-Path $claudeStderrFile) { Get-Content $claudeStderrFile -Raw } else { '' }
-                                if ($stderrContent -match '(?i)already exists') {
-                                    Add-McpToConfig $claudeGlobalConfig
-                                    $claudeUpdated = $true
-                                }
-                                else {
-                                    Write-Fail "Failed: $appName (exit=$claudeExit)"
-                                    Write-Host "    CLI: $claudeCodeCliCommand" -ForegroundColor DarkGray
-                                    if ($stderrContent) {
-                                        Write-Host "    stderr:" -ForegroundColor DarkGray
-                                        $stderrContent.TrimEnd("`r","`n").Split("`n") | ForEach-Object {
-                                            Write-Host "      $($_.TrimEnd())" -ForegroundColor DarkGray
-                                        }
-                                    }
-                                    # Fall back to writing the JSON config directly when the CLI fails for other reasons
-                                    Add-McpToConfig $claudeGlobalConfig
-                                    $claudeUpdated = $true
-                                }
-                            }
-                        }
-                        finally {
-                            Remove-Item $claudeStderrFile -ErrorAction SilentlyContinue
-                        }
-                    }
-
-                    if (Test-McpJsonConfigured $claudeProjectConfig) {
+                    Invoke-WeppyConfig claude $claudeUserConfig
+                    $claudeUpdated = $LASTEXITCODE -eq 0
+                    if (-not $claudeUpdated -and $LASTEXITCODE -ne 3) { throw 'Claude config update failed' }
+                    if (Test-McpJsonEntry $claudeProjectConfig) {
                         Add-McpToConfig $claudeProjectConfig
                         $claudeUpdated = $true
                     }
-
-                    if (Test-McpJsonConfigured $claudeGlobalConfig) {
+                    if (Test-McpJsonEntry $claudeGlobalConfig) {
                         Add-McpToConfig $claudeGlobalConfig
                         $claudeUpdated = $true
                     }
-
                     if (-not $claudeUpdated) {
-                        Add-McpToConfig $claudeGlobalConfig
+                        if ($claudeCodeCliCommand) {
+                            & $claudeCodeCliCommand mcp add weppy-roblox-mcp -- npx -y "@weppy/roblox-mcp@latest"
+                            if ($LASTEXITCODE -ne 0) { throw 'Claude CLI registration failed' }
+                        } else {
+                            Add-McpToConfig $claudeGlobalConfig
+                        }
                     }
-
+                    $registeredTypes += $appType
                     Write-Ok "Updated: $appName"
                 }
                 "claude-desktop" {
                     Add-McpToConfig $claudeDesktopConfig
+                    $registeredTypes += $appType
                     Write-Ok "Updated: $appName"
                 }
                 "cursor" {
                     $cursorConfig = Join-Path $env:USERPROFILE ".cursor\mcp.json"
                     Add-McpToConfig $cursorConfig
+                    $registeredTypes += $appType
                     Write-Ok "Updated: $appName"
                 }
                 "codex-cli" {
-                    if ($codexCliCommand) {
-                        try { & $codexCliCommand mcp remove weppy-roblox-mcp *> $null } catch {}
-                        try {
-                            & $codexCliCommand mcp add weppy-roblox-mcp -- npx -y "@weppy/roblox-mcp@latest"
-                        } catch {}
-                    }
                     Set-CodexMcpConfig $codexConfig
+                    $registeredTypes += $appType
                     Write-Ok "Updated: $appName"
                 }
                 "gemini-cli" {
                     Add-McpToConfig $geminiConfig
+                    $registeredTypes += $appType
                     Write-Ok "Updated: $appName"
                 }
                 "antigravity" {
                     Migrate-LegacyAntigravityEntry $antigravitySharedConfig $antigravityLegacyCliConfig
+                    $registeredTypes += $appType
                     Write-Ok "Updated: $appName"
                 }
                 "antigravity-cli" {
                     Migrate-LegacyAntigravityEntry $antigravitySharedConfig $antigravityLegacyCliConfig
+                    $registeredTypes += $appType
                     Write-Ok "Updated: $appName"
                 }
             }
@@ -1680,7 +1401,7 @@ if ($env:WEPPY_SKIP_AI_AGENT_PLUGIN -eq '1') {
 else {
     $aiAgentPluginAny = $false
 
-    if ($claudeCodeCliCommand) {
+    if ($claudeCodeCliCommand -and $registeredTypes -contains 'claude-code') {
         $aiAgentPluginAny = $true
         $claudeMarketplaceStderr = Join-Path ([System.IO.Path]::GetTempPath()) ("weppy-claude-plugin-marketplace-{0}.err" -f ([System.Guid]::NewGuid().ToString("N")))
         $claudeMarketplaceExit = Invoke-AiAgentPluginCommand $claudeCodeCliCommand @('plugin', 'marketplace', 'add', 'hope1026/weppy-roblox-mcp', '--scope', 'user') $claudeMarketplaceStderr
@@ -1707,10 +1428,10 @@ else {
         Remove-Item $claudeMarketplaceStderr -ErrorAction SilentlyContinue
     }
     else {
-        Write-Warn "WEPPY AI Agent Plugin for Claude Code skipped (claude CLI not found)"
+        Write-Warn "WEPPY AI Agent Plugin for Claude Code skipped (app not registered or claude CLI not found)"
     }
 
-    if ($codexCliCommand) {
+    if ($codexCliCommand -and $registeredTypes -contains 'codex-cli') {
         $aiAgentPluginAny = $true
         $codexMarketplaceStderr = Join-Path ([System.IO.Path]::GetTempPath()) ("weppy-codex-plugin-marketplace-{0}.err" -f ([System.Guid]::NewGuid().ToString("N")))
         $codexMarketplaceExit = Invoke-AiAgentPluginCommand $codexCliCommand @('plugin', 'marketplace', 'add', 'hope1026/weppy-roblox-mcp') $codexMarketplaceStderr
@@ -1726,12 +1447,12 @@ else {
         Remove-Item $codexMarketplaceStderr -ErrorAction SilentlyContinue
     }
     else {
-        Write-Warn "WEPPY AI Agent Plugin for Codex skipped (codex CLI not found)"
+        Write-Warn "WEPPY AI Agent Plugin for Codex skipped (app not registered or codex CLI not found)"
     }
 
-    $antigravitySelected = $detectedTypes -contains 'antigravity'
-    $antigravityCliSelected = $detectedTypes -contains 'antigravity-cli'
-    $antigravityMode = if ($antigravityCliSelected -and -not $antigravitySelected) { 'native-only' } else { 'hybrid' }
+    $antigravitySelected = $registeredTypes -contains 'antigravity'
+    $antigravityCliSelected = $registeredTypes -contains 'antigravity-cli'
+    $antigravityMode = if ($antigravityCliSelected -and $detectedTypes -notcontains 'antigravity') { 'native-only' } else { 'hybrid' }
     if ($antigravitySelected -or $antigravityCliSelected) {
         $aiAgentPluginAny = $true
         try {
