@@ -46,6 +46,8 @@ For example, a confirmed pickup may change the real balance from 100 to 110 whil
 
 **Judge it by:** Is collection acknowledged promptly? Does the animation clarify where the reward went? Verify repeated pickups, spending during flight, and interrupted or skipped animation. The reward must remain correct and the visible value must converge to the current balance.
 
+If collection starts from a notification, [trace the same signal through the UI and world](../../weppy-roblox-game-presentation-guide/references/visual-meaning-and-hierarchy.md#follow-a-signal-to-its-end). Try opening the notice without claiming, then a delayed or rejected claim. Verify which cues persist and that only confirmed grants change the displayed amount.
+
 ## Movement
 
 **When it may help:** The user wants forgiving traversal or reports that intended inputs are being missed. First distinguish a bug or latency issue from intentionally strict control rules.

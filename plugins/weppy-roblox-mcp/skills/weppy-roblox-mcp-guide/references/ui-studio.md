@@ -4,6 +4,8 @@ Use `manage_ui` for Roblox UI authoring. This reference owns tool execution and 
 
 ## Load the relevant context
 
+For a visual decision, [offer art direction](../../weppy-roblox-game-presentation-guide/references/art-direction.md) with the existing UI and asset advice. State the priority, a recognizable feature to keep and why the treatment fits. For review only, rank the observed issues and suggest a check without editing.
+
 For new screens, follow “Build game UI” in `weppy://ui-studio/guide`. Connect the selected artwork to the actual UI tree, game values and input handlers.
 
 Read `weppy://ui-studio/guide` before creating or redesigning UI. Use the registered MCP server name from resource discovery. If the host reports an unknown server, list resources and reuse the returned server and URI exactly; a normalized tool prefix may differ from the server name. Use `weppy://ui-studio/tokens` for optional vocabulary and `weppy://ui-studio/functional-rules` to interpret deterministic findings and platform evidence. These are design aids, not prerequisites for a narrow valid mutation or delivery.
@@ -19,6 +21,8 @@ Infer unclear scope from project evidence first. For a new screen or set with no
 For new UI and visual improvements, always present a short asset recommendation before settling the layout. Give the role, the reason and the source or production route. The user chooses whether to apply it. If the source is open, propose the generated parts and explain the fallback. Honor an existing choice or delegation. An empty candidate list or skipped brief still calls for a recommendation from the available evidence. See the runtime guide for authorization boundaries.
 
 For public Roblox assets, use the [Creator Store reference](../../weppy-roblox-assets-guide/references/creator-store.md) to confirm the free listing, asset ID and Studio fit. External free files follow their own usage terms.
+
+Only when asked to remember or revise a direction, use `manage_ui.design_save` with its source and accepted appearance. Keep the visual idea in `visual_thesis`, a recognizable feature in `signature_motif` and independent cues in flat `design_tokens` keys such as `success_fill`, `success_ink` and `success_cue`. Resolve the current Place and revision for `designRef`. In the brief response, `saved_design` preserves the original. Use `effective_visual_tokens` for this task's merged role values, respecting explicit choices and checking contrast again after an override. See the runtime guide for roles and fallback behavior. Never save a local exception implicitly.
 
 Pass game and project evidence through `projectContext`: screen job, content hierarchy, presentation, relevant layout preferences, design tokens, approved assets, and actual target profiles. Explicit user choices take priority. Do not ask the user to fill a new manifest or questionnaire.
 
@@ -69,6 +73,12 @@ Read these results separately:
 Zero findings and image loading do not prove visual quality. `priority_high` applies to observed functional visual failures such as blocked information, unreadable content, invalid geometry or primary-view occlusion. Style-only findings remain medium or low; valid creation or delivery does not depend on a visual approval loop.
 
 Keep observed `platform_ui`, official `platform_guidance`, and AI interpretation distinct. Enabled state or intersecting rectangles alone do not prove blocked input. Unavailable geometry stays unavailable. Do not disable default controls, change a requested placement, add device requirements or prescribe a fixed remedy to clear an advisory finding.
+
+### Compare adopted colors
+
+Only when the role, target and intended color are known for the state in view, use `manage_ui.check` with optional `visualTokenReview`. Take the exact path from the saved Edit preview and the expected hex value from the adopted project choice, including local overrides. Read the example and limits in section 7 of `weppy://ui-studio/guide`. Keep the same Studio, Place, target and snapshot. Omit bindings for decorative colors, inferred roles or unresolved choices.
+
+Report `visual_token_review` in `meta` separately from visual coverage. A medium `visual_token_mismatch` describes a saved property. Recheck the live object and any exception before recommending a change. An unavailable comparison cannot clear a concern. For judgment about meaning or timing, [review the decision in play](../../weppy-roblox-game-presentation-guide/references/art-direction.md#review-the-decision-in-play).
 
 ## Encoding and action lookup
 

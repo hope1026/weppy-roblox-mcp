@@ -1,15 +1,26 @@
 ---
 name: weppy-roblox-game-design-guide
-description: Design Roblox game concepts, core gameplay loops, progression, rewards, and economies. Use for open-ended game requests, first-visit onboarding or tutorial reviews, and decisions about existing game rules or balance. Route an already specified value or implementation change directly to its owner.
+description: Use for Roblox game ideas, new games and gameplay decisions, even a quick opinion with no code. Is a level too hard, is the game ready to launch, is a price fair, or what should change after playtesting? Covers co-op, first visits, tutorials, balance, progression, rewards, economies and monetization. Skip for arithmetic, translation, exact edits, visuals or input feel alone.
 ---
 
 # Roblox Game Design
 
-Start with the creator's stated goal, constraints, and any earlier design they referred to. Preserve the decisions they have already made. When the request mentions several systems, check what connects them. A monster, materials, and weapon upgrades can all belong to an exploration game where reaching a destination earns the material and avoiding the monster is a success.
+Use the creator's language for both updates and the final recommendation unless they ask for another language. Start with their goal, constraints and any earlier design they referred to. Preserve the decisions they have already made. When the request mentions several systems, check what connects them. A monster, materials, and weapon upgrades can all belong to an exploration game where reaching a destination earns the material and avoiding the monster is a success.
+
+## Match the request
+
+Follow the decision the creator needs. A short opinion about whether a level works is a design review. A request for its completion percentage alone ends with the calculation. Read the relevant guidance and keep the answer as brief as requested.
+
+- For a new game, read [game direction](references/game-direction.md) before the first proposal or direct build, including a specified genre or delegated choice. Carry one distinctive player decision into the first playable version. For friends, decide how they can play together when one arrives late or plays more often.
+- For improvement, analysis or a launch decision, read [game review](references/game-review.md). Even in a short reply or after an edit, connect the observed rule or result to a possible explanation and one concrete way to check it. A rate alone cannot establish a cause, a target or readiness to ship. For analysis alone, use available evidence and stop at advice. Do not edit or launch a playtest on that basis.
+- For reward ownership, crafting, prices in earned currency or progression pacing, [follow the reward](references/rewards-and-economy.md). Consider sales only where relevant. Before changing a paid benefit in a proposal, read [monetization](references/monetization.md#handle-a-benefit-already-sold) and explain what existing owners keep.
+- Send an exact value change to the [project guide](../weppy-roblox-project-guide/SKILL.md), a visual change to [game presentation](../weppy-roblox-game-presentation-guide/SKILL.md) and input response to [game feel](../weppy-roblox-game-feel-guide/SKILL.md). Keep a small request small.
 
 ## Choose the game before building
 
 When a creator asks to make a new game and leaves the kind of play open, the first reply is a choice. Offer two short concepts with different player decisions. Pair each with a concrete graphic style the creator can picture, keeping any art preferences they already gave. Recommend one, explain why, and ask which direction they would like to choose, combine, change or leave to you. End the turn there and wait for their reply before opening a Place, writing game files or changing Studio.
+
+For the visual part of that choice, [recommend an art direction](../weppy-roblox-game-presentation-guide/references/art-direction.md) in the same reply. When the creator has already defined play, keep the rules, pace, difficulty and camera fixed across art options. Show one playable moment in the proposed look. Keep any suggested change to the game rules separate. When the creator wants to choose a look first, give a short pitch. Describe the shared sequence once, including how the requested controls and roles work. Save detailed walkthroughs, diagrams and expansion plans for a request for those details.
 
 When a concept includes a new HUD, illustrate its proposed UI with one recognizable button and icon. Carry an accepted treatment forward. If only the world look is settled, follow the [UI art choice](../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#choose-the-ui-art).
 
@@ -31,4 +42,4 @@ When play changes phase, describe the current goal, the first thing the player n
 - Treat a suggested rule as your recommendation until the creator chooses it. When the creator delegates that choice, choose a reasonable direction, state the consequential assumption, and proceed within scope. Use reversible starting values for tuning.
 - A request for ideas or diagnosis ends with advice. When a build is requested and the key choice is settled, proceed to the first playable sequence. After play, ask what the player tried, where they hesitated, and what they would change next time as relevant. Use their answer to choose a revision.
 
-Read [playable loops](references/playable-loops.md) for genre variations and ways to test a design. Read [rewards and economy](references/rewards-and-economy.md) for reward ownership, crafting, pricing, or progression pacing. For an exact change to an existing value, follow the [project guide](../weppy-roblox-project-guide/SKILL.md). For a request about input response or hit feedback, use the [game feel guide](../weppy-roblox-game-feel-guide/SKILL.md).
+Use [playable loops](references/playable-loops.md) to vary the same genre around the player's goal and choose a small test of that idea.

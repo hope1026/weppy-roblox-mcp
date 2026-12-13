@@ -32,6 +32,14 @@ Consider how a new player recognizes where they are, where they can go, and what
 
 Use foreground, activity space, and background to control visual emphasis. Clutter can support a setting while leaving the relevant path and interaction distinguishable. Repeating the same prop uniformly across an area rarely establishes its purpose on its own. Indoor rooms, cities, obstacle courses, and abstract spaces need not begin with terrain generation. For natural landscapes, the environment guide's terrain, mood, and scatter tools may be useful.
 
+### Distinguish facilities on approach
+
+In a hub, a departure gate might lead the eye, usable stations show their distinctive working parts, a sign offer directions and background machinery complete the scene. During a repair task the bench may deserve the strongest emphasis. Use as many distinctions as the place needs. [Compare related silhouettes](visual-meaning-and-hierarchy.md#recognize-related-objects) and materials at a distance. Reserve detailed status and input cues for a useful range. Keep a distant destination marker where guidance calls for one.
+
+For example, a finished hatch can open the shell and light a green lamp. Show the owner's collection prompt only when usable. A neighbor may still have a visit or help action. A shutter and “Under maintenance” can identify an unfinished station without promising an unlock. A real lock can point to a known prerequisite. Preserve actual permissions and intentionally hidden routes.
+
+Check the background directly behind the actor and interaction point. Move competing detail outside that sightline or adjust local light and surface contrast while keeping the setting rich. [VALORANT's environment team](https://playvalorant.com/en-gb/news/dev/the-art-of-valorant-map-environments/) uses player height for its particular view. In a top-down game, inspect the ground behind the actor.
+
 ## Shape for the gameplay camera
 
 From the player's approach, identify the large outline first, then the forms that give it a role. A distant warehouse may read from its roofline and loading bay alone. For an enemy pair, compare unlabeled silhouettes at encounter distance. A hunting machine could have a low body and a projecting split jaw, while a furnace guardian carries its firebox high between heavy striking arms. Preserve the specific features that make a supplied reference recognizable. If the two read as the same chassis at different scales, change their proportions and stance before adding small details.
@@ -49,6 +57,8 @@ A world marker helps players find a place or target. A quest icon that follows a
 At the intended camera distance, silhouettes, proportions, pose, movement, clothing, and a small number of identity features can distinguish roles. Color is one possible channel, not the only one. A character can feel integrated through compatible scale, lighting, materials, and motion without sharing every color or shape with the environment.
 
 An existing Roblox avatar may be the right identity; a game-specific character is another option. Do not replace user avatars or add monsters simply to make a scene look more authored. A static preview of a character is not evidence of rigging, animation, or playability.
+
+Compare allies, opponents and neutral characters at encounter distance. Keep a recognizable stance or emblem across outfit changes and make facing readable when direction matters. An affiliation mark, a grade motif, a temporary status symbol and a ground ring for selection can coexist without recoloring the entire character. Keep intentional disguises intact.
 
 ## Connect presentation without flattening it
 

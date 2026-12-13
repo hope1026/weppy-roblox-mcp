@@ -16,7 +16,7 @@ Screen job and presentation are separate: gameplay HUD supports the world view; 
 
 ## Choose the UI art
 
-Use the requested style, creator-supplied reference or established project UI directly. A reference offered as inspiration can inform several options. If only the game or world is defined, offer two or three suitable treatments for the **same** game button and icon before building. Describe the surface, silhouette, artwork and meaningful state in player language. Recommend one with a reason; ask which to use, adapt or delegate, then wait. A text comparison is sufficient. Carry a selected or explicitly delegated choice through subsequent screens. A small fix to an existing control keeps its established style.
+Use the requested style, creator-supplied reference or established project UI directly. A reference offered as inspiration can inform several options. If only the game or world is defined, offer two or three suitable treatments for the **same** game button and icon before building. Describe the surface, silhouette, artwork and meaningful state in player language. Keep rules, timing and camera fixed across these looks. Show how a press differs from the confirmed result. Recommend one with a reason, ask which to use, adapt or delegate, then wait. A text comparison is sufficient. Carry a selected or explicitly delegated choice through subsequent screens. A small fix to an existing control keeps its established style.
 
 In the first playable UI, use artwork that shows what the player is choosing. Two upgrades for the same mount can share its small portrait. Give the main illustration to the difference: horns cutting a wider arc for a charge upgrade, or a pressure gauge filling for a quicker recharge. Use the game's line weight, shading and palette. Check the two choices side by side at their actual card size. Keep names, values and input on the controls so the art can support them as the state changes.
 
@@ -91,6 +91,19 @@ Choose the component type first. For a button, compare where the icon and label 
 
 For a reusable quickbar, a frame can own the alignment and spacing of its slot components. A screen can place the quickbar and a standalone menu button together, or arrange the slots directly for a one-off HUD. Use the observed safe area, touch controls and central sightline to choose the positions for each target display. A gauge remains a component that takes a value, including when its border is an elaborate painted image.
 
+### Connect UI Kit examples to the game
+
+These catalog examples illustrate reusable layouts. When the store is available, choose IDs from `manage_ui.store_list` and pass its `releaseId` and the chosen `itemIds` to `manage_ui.store_resolve`. Check the returned tree, slots and ports for that release. If an example is missing, look for the same layout or reuse the project's controls.
+
+| Example | Image slot | Input port | Label ports | What the game supplies |
+| --- | --- | --- | --- | --- |
+| `action-label` | `face` | `root` | `caption` | Reuse the layout for “Claim” and “Buy”. Show the free reward or the price and currency beside the action. Bind each to its own handler. |
+| `control-confirm`, `control-delete`, `control-cancel` | `symbol` | `activate` | `caption` | Use the check for ordinary confirmation. For permanent loss, name the item and consequence above “Delete” and “Keep”. Pair the bin with deletion and the cross with cancellation. |
+| `inventory-cell-caption` | `icon` | `activate` | `caption`, `quantity` | Drive the initially hidden `selection` frame from the inspected item. Keep “Equipped” on the worn item and explain a locked upgrade beside its button, even when the selected item is equipped. |
+| `status-alert` | `face` | None | `message` | Show “Claiming…” while waiting, then “Claimed” only on confirmed success. On rejection, show the reason and update availability. |
+
+Keep the input area and label spacing when changing artwork. A pressed image acknowledges input. The game owns selection, eligibility and the actual result. Check the localized labels at play size.
+
 ## Give each role a readable anatomy
 
 Use these relationships as examples, not required widgets, positions, proportions or imagery:
@@ -137,6 +150,14 @@ Keep persistent HUD backing close to the text or gauge it supports so the world 
 Roblox's [UI/UX guidance](https://create.roblox.com/docs/production/game-design/ui-ux-design) asks what players are doing and what they need for the next decision. In a dense RPG-style inventory, readable object tiles and selected-item details can work together; show selection, equipment and directional focus as independent meanings, including when the selected and equipped items differ. A label, symbol or outline can reinforce the distinction without relying on color alone ([accessibility guidance](https://create.roblox.com/docs/production/publishing/accessibility#color-non-reliance)).
 
 In an FPS-style view, consider the aim, target and normal movement sightline before placing UI. Present ammunition, reload and condition cues only when those states exist, using compact readable elements and brief meaningful feedback without obscuring the target. These examples do not prescribe positions or add mechanics. Adapt hints, focus and grouping to supported inputs and viewports, and label simulated or untested device coverage ([adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design)).
+
+### Make consequences clear
+
+[Separate outcome, risk, emphasis and state](visual-meaning-and-hierarchy.md#separate-the-action-from-its-appearance). Group controls where the player starts the task. Two equally important activities can both be prominent. In an upgrade view show the currency being spent, the balance and the change together. If the player is short, show the gap and a real way forward. Preserve any other values needed for comparison.
+
+Compare Close and Delete at touch size. A return arrow and “Keep” can sit beside “Delete copper gear” with a bin mark. For irreversible loss, make the target and consequences readable before commitment. Suggest review, cancel or undo as appropriate to the actual flow. Never promise unsupported recovery. If holding is used, consider an accessible alternative. See [Xbox guidance on destructive actions](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/115).
+
+For a menu badge, [follow the signal to its end](visual-meaning-and-hierarchy.md#follow-a-signal-to-its-end). Check a read notice and an unclaimed reward separately.
 
 ## Guide the current action
 

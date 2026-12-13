@@ -1,6 +1,6 @@
 # Playtest Reference
 
-Use playtest actions when verifying runtime behavior, collecting logs, or creating dashboard-linked test reports.
+Use [QA direction](qa-direction.md) to choose the question and the evidence needed. Use playtest actions when verifying runtime behavior, collecting logs, or creating dashboard-linked test reports.
 
 ## Control Flow
 
@@ -91,6 +91,28 @@ For a session paused at `await_input`, use `manage_studio.test_session_query` wi
 Use the ordinary camera and encounter distance. Compare the rest silhouettes without relying on labels, then watch one movement cycle and one meaningful action when applicable. Can you tell which machine bites and which one slams before the hit cue? For a prop, approach its working side and try the intended interaction or physical contact. Record what the pose and geometry actually communicated separately from whether damage, rewards or triggers worked.
 
 If the role disappears at a distance, change the silhouette or proportions first. If the close view feels empty, consider an intermediate form such as a cheek, shoulder or entrance canopy. If the motion looks rigid or clips, revisit the pivot, gap and independently moving pieces. A static distant landmark needs only the checks relevant to its role.
+
+## Check what the player understood
+
+For a [signal that leads to an action](../../weppy-roblox-game-presentation-guide/references/visual-meaning-and-hierarchy.md#follow-a-signal-to-its-end), separate three observations:
+
+- At normal play size, compare similar icons side by side and facilities from the approach with labels hidden. Try grayscale, relevant color-vision simulations and reduced motion where available. Compare a quiet moment with a busy one.
+- Exercise the real route and record input, permission, pending state, rejection and confirmed result where applicable. Check which notices clear and which persist. A recording can show timing. A snapshot can document UI state.
+- With a first-time player, give the goal without pointing out the route. Observe the first choice, wrong approaches and time to find it. Before commitment, ask what will change. Afterward, ask what happened. Compare equivalent tasks and conditions. Report missing observations explicitly. Simulation and scripted success cannot establish player comprehension.
+
+## Test a design decision
+
+For a [technical decision](../../weppy-roblox-project-guide/references/technical-direction.md#verify-the-tradeoff), reproduce the failure at the relevant boundary. Check who sees which result, what persists on retry and whether the next round starts cleanly. Use a controlled test profile for persistence checks.
+
+Start from the [design question](../../weppy-roblox-game-design-guide/references/game-review.md#compare-the-same-moment). In an authorized test, record the starting state, expected change, action and observed result. Repeat the affected path under comparable conditions after a revision. Include the adjacent failure or retry that could break existing behavior. For a review alone, describe the check using available evidence.
+
+For a shared crossing, test whether each role can start and finish the combination. Compare a new and a progressed account, then swap roles on the same route. Check the temporary effects and saved unlock after a loss and rejoin against the [project's state rules](../../weppy-roblox-project-guide/SKILL.md#check-the-design-against-the-project). Separate server results from what each player could see. Watch whether both people had time to contribute and ask what they thought their partner did. If only scripted clients were available, leave understanding, enjoyment and perceived fairness open.
+
+## Check party entry and restarts
+
+For a [co-op decision](../../weppy-roblox-game-design-guide/references/game-direction.md#make-room-for-both-players), compare friends arriving together with one arriving after play starts. Check when the second player gets control, what they can contribute, and what happens if one leaves and returns. A connected character can still be missing from the active roster.
+
+Follow victory and loss through the next playable action. Include the results screen, waiting for players and any countdown when describing the restart. Distinguish configured delays from elapsed time observed in play. If the start depends on readiness, explain that condition. When only code is available, describe the expected path and leave live behavior unverified.
 
 ## First-visit guidance
 

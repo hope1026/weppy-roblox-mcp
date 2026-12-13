@@ -1,11 +1,15 @@
 ---
 name: weppy-roblox-game-presentation-guide
-description: Use when creating or improving Roblox UI, including standalone HUD, inventory, shop and menu requests, or composing a game world and characters. Use for game creation and visual decisions, not ordinary code fixes or MCP setup.
+description: Use for art direction, visual reviews, creating or improving Roblox UI, including standalone HUD, inventory, shop and menu requests, or composing a game world and characters. Use for game creation and visual decisions, not ordinary code fixes or MCP setup.
 ---
 
 # WEPPY Roblox Game Presentation Guide
 
 Help the player understand the game through its world, characters, and interface. These are optional design techniques, not a required look, production checklist, or approval process.
+
+For a new game with defined play or a broad visual redesign, [give the creator an art direction](references/art-direction.md) in the first reply. Open with one sentence about the visual idea and what the player should experience. Show it in one short scene across the world, character, controls and feedback. When choosing colors, give a small working palette with role names, example hex values and non-color cues. Show what draws the eye and what recedes as the action unfolds. Compare looks at the same camera, rules and pace. When the creator wants a first proposal before choosing, aim for a short pitch they can scan in about a minute. Give the shared scene once, compare only what changes and end with one choice. Skip unrequested diagrams, repeated summaries and feature lists. Keep the requested play modes clear. Check overlapping scenery and action marks for contrast in that view.
+
+For a specific problem, keep the established art and lead with the smallest useful change and why. Skip the full pitch, new palette and style vote. Distinguish observed evidence from a proposal. Before replying, [check for competing signals](references/visual-meaning-and-hierarchy.md). Make it possible to distinguish pressing a control from confirmed success even when the action fails.
 
 For decisions about the core loop, progression, or economy, use the [game design guide](../weppy-roblox-game-design-guide/SKILL.md).
 
@@ -44,6 +48,8 @@ For image parts, consider the available `weppy-roblox-assets-guide` and its [gen
 For Studio operations, use the available `weppy-roblox-mcp-guide`; for natural terrain, the `weppy-roblox-environment-guide`; for the first motion and feedback of a new action or later tuning, the [game feel guide](../weppy-roblox-game-feel-guide/SKILL.md). Loading this guide does not require those workflows or adding effects.
 
 ## Observe and adapt
+
+When reviewing a game, [review the decision in play](references/art-direction.md#review-the-decision-in-play). Rank observed functional impact first, potential confusion next and optional finish last. Tie the priority to a specific view or event. Preserve what works. Offer a way to verify the change without treating an untested concern as a failure.
 
 When practical, look at the representative game view and relevant state transitions. Explain what you observed and improve what serves the request. A still image supports composition review, not proof of working interactions. If the user keeps a design, preserve it and report concrete unresolved issues without imposing a restyling loop. No fixed layout, transparency, image count, slice technique, visual score, screenshot quota, or review verdict is a condition for creation or delivery.
 

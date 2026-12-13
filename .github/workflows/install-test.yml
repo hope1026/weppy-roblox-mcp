@@ -26,7 +26,7 @@ jobs:
           const expectedSkills = [
             {
               name: 'weppy-roblox-mcp-guide',
-              references: ['mcp-actions.md', 'multi-studio-routing.md', 'ui-studio.md', 'playtest.md', 'chat-and-player-text.md'],
+              references: ['mcp-actions.md', 'multi-studio-routing.md', 'ui-studio.md', 'playtest.md', 'qa-direction.md', 'chat-and-player-text.md'],
             },
             {
               name: 'weppy-roblox-sync-guide',
@@ -42,11 +42,11 @@ jobs:
             },
             {
               name: 'weppy-roblox-game-design-guide',
-              references: ['first-use-implementation.md', 'playable-loops.md', 'rewards-and-economy.md'],
+              references: ['first-use-implementation.md', 'game-direction.md', 'game-review.md', 'monetization.md', 'playable-loops.md', 'rewards-and-economy.md'],
             },
             {
               name: 'weppy-roblox-project-guide',
-              references: ['project-layout.md', 'runtime-and-naming.md', 'combat-skills.md', 'groups-and-affiliations.md', 'performance.md', 'content-design.md', 'ui-authoring-and-loading.md'],
+              references: ['project-layout.md', 'technical-direction.md', 'runtime-and-naming.md', 'combat-skills.md', 'groups-and-affiliations.md', 'performance.md', 'content-design.md', 'ui-authoring-and-loading.md'],
             },
             {
               name: 'weppy-roblox-game-feel-guide',
@@ -54,7 +54,7 @@ jobs:
             },
             {
               name: 'weppy-roblox-game-presentation-guide',
-              references: ['game-ui-patterns.md', 'world-and-character-presentation.md', 'visual-reference-workflow.md', 'comparison-study.svg', 'comparison-study.png', 'visual-polish-study.svg', 'visual-polish-study.png'],
+              references: ['art-direction.md', 'visual-meaning-and-hierarchy.md', 'game-ui-patterns.md', 'world-and-character-presentation.md', 'visual-reference-workflow.md', 'comparison-study.svg', 'comparison-study.png', 'visual-polish-study.svg', 'visual-polish-study.png'],
             },
           ];
           const required = [
@@ -461,6 +461,24 @@ jobs:
                 sed '/weppy-roblox-game-design-guide/d' "$target/required-skill-files.txt" > "$target/seven-skill-files.txt"
                 mv "$target/seven-skill-files.txt" "$target/required-skill-files.txt"
                 ;;
+              previous-eight-skills|damaged-direction|before-technical|damaged-technical|before-qa|damaged-qa)
+                seed_native_plugin "$target"
+                direction_files=()
+                if [ "$fixture_mode" = "previous-eight-skills" ] || [ "$fixture_mode" = "damaged-direction" ]; then
+                  direction_files+=(skills/weppy-roblox-game-design-guide/references/{game-direction,game-review,monetization}.md)
+                fi
+                if [[ "$fixture_mode" == previous-eight-skills || "$fixture_mode" == *-technical ]]; then
+                  direction_files+=(skills/weppy-roblox-project-guide/references/technical-direction.md)
+                fi
+                if [[ "$fixture_mode" != damaged-* || "$fixture_mode" == damaged-qa ]]; then
+                  direction_files+=(skills/weppy-roblox-mcp-guide/references/qa-direction.md)
+                fi
+                for file in "${direction_files[@]}"; do rm "$target/$file"; done
+                if [[ "$fixture_mode" != damaged-* ]]; then
+                  grep -Fvx -f <(printf '%s\n' "${direction_files[@]}") "$target/required-skill-files.txt" > "$target/previous-files.txt"
+                  mv "$target/previous-files.txt" "$target/required-skill-files.txt"
+                fi
+                ;;
               damaged)
                 seed_native_plugin "$target"
                 rm -f "$target/skills/weppy-roblox-project-guide/SKILL.md"
@@ -529,7 +547,9 @@ jobs:
           if (mode.startsWith('cli-missing')) {
             if (fs.existsSync(cli)) throw new Error('CLI-missing fixture unexpectedly installed a plugin');
           } else {
-            const requiredFiles = fs.readFileSync(path.join(process.env.WEPPY_ANTIGRAVITY_PLUGIN_SOURCE, 'required-skill-files.txt'), 'utf8').trim().split(/\r?\n/);
+            const inventory = fs.readFileSync(path.join(process.env.WEPPY_ANTIGRAVITY_PLUGIN_SOURCE, 'required-skill-files.txt'), 'utf8');
+            if (fs.readFileSync(path.join(cli, 'required-skill-files.txt'), 'utf8') !== inventory) throw new Error('CLI skill inventory is outdated');
+            const requiredFiles = inventory.trim().split(/\r?\n/);
             for (const file of requiredFiles) {
               if (!fs.existsSync(path.join(cli, file))) throw new Error(`CLI skill file missing: ${file}`);
             }
@@ -545,6 +565,12 @@ jobs:
           run_antigravity_fixture 'Antigravity current reinstall' 'reinstalled:' current
           run_antigravity_fixture 'Antigravity outdated update' 'updated:' outdated
           run_antigravity_fixture 'Antigravity seven-skill update' 'updated:' seven-skills
+          run_antigravity_fixture 'Antigravity previous eight-skill update' 'updated:' previous-eight-skills
+          run_antigravity_fixture 'Antigravity missing game direction references repair' 'repaired:' damaged-direction
+          run_antigravity_fixture 'Antigravity technical direction update' 'updated:' before-technical
+          run_antigravity_fixture 'Antigravity missing technical direction repair' 'repaired:' damaged-technical
+          run_antigravity_fixture 'Antigravity QA direction update' 'updated:' before-qa
+          run_antigravity_fixture 'Antigravity missing QA direction repair' 'repaired:' damaged-qa
           run_antigravity_fixture 'Antigravity damaged repair' 'repaired:' damaged
           run_antigravity_fixture 'Antigravity missing reference repair' 'repaired:' damaged-reference
           run_antigravity_fixture 'Antigravity CLI missing fallback' 'fallback:' cli-missing
@@ -936,6 +962,27 @@ jobs:
                 $previousFiles = Get-Content $inventory | Where-Object { $_ -notlike 'skills/weppy-roblox-game-design-guide/*' }
                 Set-Content $inventory $previousFiles -Encoding utf8NoBOM
               }
+              { $_ -in 'previous-eight-skills', 'damaged-direction', 'before-technical', 'damaged-technical', 'before-qa', 'damaged-qa' } {
+                Copy-NativePlugin $target
+                $directionFiles = @()
+                if ($Mode -in 'previous-eight-skills', 'damaged-direction') {
+                  $directionFiles += 'game-direction.md', 'game-review.md', 'monetization.md' | ForEach-Object {
+                    "skills/weppy-roblox-game-design-guide/references/$_"
+                  }
+                }
+                if ($Mode -eq 'previous-eight-skills' -or $Mode -like '*-technical') {
+                  $directionFiles += 'skills/weppy-roblox-project-guide/references/technical-direction.md'
+                }
+                if ($Mode -notlike 'damaged-*' -or $Mode -eq 'damaged-qa') {
+                  $directionFiles += 'skills/weppy-roblox-mcp-guide/references/qa-direction.md'
+                }
+                foreach ($file in $directionFiles) { Remove-Item (Join-Path $target $file) -Force }
+                if ($Mode -notlike 'damaged-*') {
+                  $inventory = Join-Path $target 'required-skill-files.txt'
+                  $previousFiles = Get-Content $inventory | Where-Object { $_ -notin $directionFiles }
+                  Set-Content $inventory $previousFiles -Encoding utf8NoBOM
+                }
+              }
               'damaged' {
                 Copy-NativePlugin $target
                 Remove-Item (Join-Path $target 'skills\weppy-roblox-project-guide\SKILL.md') -Force
@@ -1028,7 +1075,9 @@ jobs:
               if (Test-Path $target) { throw "$Name unexpectedly installed a plugin" }
             }
             else {
-              Get-Content (Join-Path $pluginSource 'required-skill-files.txt') | ForEach-Object {
+              $inventory = Get-Content (Join-Path $pluginSource 'required-skill-files.txt') -Raw
+              if ((Get-Content (Join-Path $target 'required-skill-files.txt') -Raw) -cne $inventory) { throw "$Name has an outdated CLI skill inventory" }
+              $inventory.Trim() -split '\r?\n' | ForEach-Object {
                 if (-not (Test-Path -LiteralPath (Join-Path $target $_) -PathType Leaf)) { throw "$Name missing CLI skill file: $_" }
               }
             }
@@ -1042,6 +1091,12 @@ jobs:
           Invoke-AntigravityFixture 'Antigravity current reinstall' 'reinstalled:' 'current'
           Invoke-AntigravityFixture 'Antigravity outdated update' 'updated:' 'outdated'
           Invoke-AntigravityFixture 'Antigravity seven-skill update' 'updated:' 'seven-skills'
+          Invoke-AntigravityFixture 'Antigravity previous eight-skill update' 'updated:' 'previous-eight-skills'
+          Invoke-AntigravityFixture 'Antigravity missing game direction references repair' 'repaired:' 'damaged-direction'
+          Invoke-AntigravityFixture 'Antigravity technical direction update' 'updated:' 'before-technical'
+          Invoke-AntigravityFixture 'Antigravity missing technical direction repair' 'repaired:' 'damaged-technical'
+          Invoke-AntigravityFixture 'Antigravity QA direction update' 'updated:' 'before-qa'
+          Invoke-AntigravityFixture 'Antigravity missing QA direction repair' 'repaired:' 'damaged-qa'
           Invoke-AntigravityFixture 'Antigravity damaged repair' 'repaired:' 'damaged'
           Invoke-AntigravityFixture 'Antigravity missing reference repair' 'repaired:' 'damaged-reference'
           Invoke-AntigravityFixture 'Antigravity CLI missing fallback' 'fallback:' 'cli-missing'

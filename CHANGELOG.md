@@ -22,6 +22,20 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.22.1] - 2026-12-13
+
+### Improvements
+
+- **Game design and playtesting** — Ask your AI assistant to review a game's difficulty, progression or paid rewards, or to plan a co-op feature. The WEPPY AI Agent Plugin now guides it through design choices, technical tradeoffs and ways to reproduce bugs and check fixes.
+- **Art direction and UI review** — Compare visual styles for the same gameplay moment. In UI Studio, you can check selected interface colors against your palette and revisit the results with the original preview.
+- **Studio plugin and license settings** — See connection status and request results at a glance. Check Pro features and pricing in Studio and open the dashboard's license page directly from the plugin.
+
+### Bug Fixes
+
+- **Account access** — Removing a local key now restores Pro access when your signed-in account has an eligible license.
+- **Quieter Sync updates** — Background refreshes no longer interrupt your work with routine status messages.
+
 ## [2.22.0] - 2026-12-12
 
 ### Features
