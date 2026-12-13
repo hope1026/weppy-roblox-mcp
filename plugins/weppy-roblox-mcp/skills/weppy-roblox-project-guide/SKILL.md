@@ -1,13 +1,19 @@
 ---
 name: weppy-roblox-project-guide
-description: Use when starting or extending a Roblox game, placing a feature or ModuleScript, modeling squads and affiliations, implementing skills, editing gameplay data, sharing code across Places, choosing how to author UI, or diagnosing performance or improving load times. Follow the game's authoring source and conventions.
+description: Use for Roblox technical direction, architecture, reliability, multiplayer state, networking, saves, performance and scaling. Also use when starting or extending a game, placing Luau modules, modeling groups or abilities, editing gameplay data, sharing code across Places or choosing how to author UI.
 ---
 
 # WEPPY Roblox Project Guide
 
+For technical decisions or failures involving shared state, networking, saves, performance or scale, read [technical direction](references/technical-direction.md) before recommending or implementing a change. Give the creator the decision, the tradeoff that matters in play and a way to verify it in their language. For a specified edit, follow its existing owner directly.
+
+For advice based on supplied code or measurements, read those sources directly and stop at advice. Skip Studio discovery and connection checks. Explain what a live measurement could establish. Use the Studio workflow when the task calls for live inspection or Studio changes.
+
+For a bug fix, read [QA direction](../weppy-roblox-mcp-guide/references/qa-direction.md#reproduce-and-protect-the-fix) before editing the behavior. Use the available runner to reproduce the defect, then verify the fix and an adjacent case. Respect a request for tests only.
+
 For an existing game, read its project instructions, one comparable feature and a caller before choosing where a change belongs. A working Studio game connecting to WEPPY for the first time is an existing game. An empty sync folder can belong to an established project.
 
-If the kind of game is still open, [choose the game before building](../weppy-roblox-game-design-guide/SKILL.md#choose-the-game-before-building) before setting up the project. Once the creator has chosen or delegated that decision, use [the first playable scene](../weppy-roblox-game-design-guide/references/playable-loops.md#build-and-review-one-scene) alongside project layout. A narrow implementation change can go straight to its existing owner.
+For a new game, first read [game direction](../weppy-roblox-game-design-guide/references/game-direction.md), including when the creator delegates the build. If the kind of game is still open, [choose the game before building](../weppy-roblox-game-design-guide/SKILL.md#choose-the-game-before-building) before setting up the project. Once chosen or delegated, carry the agreed player decision into [the first playable scene](../weppy-roblox-game-design-guide/references/playable-loops.md#build-and-review-one-scene). A narrow implementation change can go straight to its existing owner.
 
 For a new game, start with the [recommended project layout](references/project-layout.md#start-a-game). Use matching `game/` and `dev/` folders for scripts, upload sources, gameplay data and Place presets. Create or reuse the intended Studio Place. Existing games keep their established authoring sources, including Rojo projects with a build workflow.
 
@@ -32,3 +38,7 @@ For example, a project can author code, gameplay data and upload sources in Git 
 Keep the change proportional to the request. When one value controls the requested result, edit it at its definition and verify its existing consumer.
 
 When the rule itself is undecided, use the [game design guide](../weppy-roblox-game-design-guide/SKILL.md) to work out what earns a reward and how spending it affects future play.
+
+## Check the design against the project
+
+Follow the chosen interaction through [technical direction](references/technical-direction.md) and give [QA](../weppy-roblox-mcp-guide/references/playtest.md#test-a-design-decision) the expected result at the boundary that could break it. For example, check whether a party member reconnecting after a win sees the same unlock exactly once.

@@ -1,15 +1,17 @@
 ---
 name: weppy-roblox-mcp-guide
-description: Use when controlling Roblox Studio through WEPPY Roblox MCP, choosing MCP tool actions, selecting among multiple connected Studio targets, creating or checking UI Studio interfaces, running playtests, inspecting logs, verifying direct Studio workflows, or building or reviewing Roblox chat and player-written text visible to other players.
+description: Use for Roblox QA, bug reproduction and fixes, regression tests, reviewing playtest evidence and release risks, including offline checks. Also use for Studio control, MCP actions, multiple Studio targets, UI Studio, playtests, logs, Roblox chat and player-written text visible to others.
 ---
 
 # WEPPY Roblox MCP Guide
 
 ## Overview
 
-Use this skill to operate Roblox Studio through WEPPY Roblox MCP with the right tool/action sequence. Keep exact action and parameter lookup in references so the main workflow stays small.
+For a bug, regression, test plan or decision about what the evidence proves, read [QA direction](references/qa-direction.md) first. Include local fixes even when Studio is off limits. For a plan or review of supplied evidence, stay with that evidence and give advice. Use the Studio workflow below only for work that needs Studio.
 
-For a request to build an unspecified game in a new Place, [choose the game before building](../weppy-roblox-game-design-guide/SKILL.md#choose-the-game-before-building) before starting the Studio workflow.
+Use this skill to operate Roblox Studio through WEPPY Roblox MCP with the right tool/action sequence. Keep exact action and parameter lookup in references so the main workflow stays small. For a technical review based on supplied files or measurements alone, use the [project guide](../weppy-roblox-project-guide/SKILL.md) directly. Skip the Studio workflow, including connection checks, for that review.
+
+For a new game or advice about whether the gameplay works, [match the design request](../weppy-roblox-game-design-guide/SKILL.md#match-the-request) first. A short review can use the creator's evidence without opening Studio. If the game is unspecified, [choose the game before building](../weppy-roblox-game-design-guide/SKILL.md#choose-the-game-before-building). Keep a request to run an agreed test or apply a specified edit on its existing path.
 
 ## Workflow
 
@@ -28,6 +30,7 @@ For a request to build an unspecified game in a new Place, [choose the game befo
 - `references/multi-studio-routing.md`: deterministic target selection and selector precedence.
 - `references/ui-studio.md`: UI Studio design brief, create/update, preview, and Design Check loop.
 - `references/playtest.md`: playtest controls, automated test runner, logs, and screenshot limitations.
+- `references/qa-direction.md`: risk selection, reproducing defects, checking fixes and reporting the limits of the evidence.
 - `references/chat-and-player-text.md`: Roblox chat requirements, filtering and rate limits for editable text, and custom chat compatibility testing.
 
 ## Guardrails

@@ -9,8 +9,16 @@ Separate the moment of action, the sequence the player repeats, and what changes
 | RPG | Equip a skill that breaks a guard or one that lets an ally act sooner. | Let the player unlock one option and face an encounter where it changes their tactics. In an exploration RPG the unlock might open an unfamiliar route instead. |
 | Action | Dodge at the warning or wait to counter. | Make both outcomes readable. Replay the exchange to see what the player learns. Add persistent power only if it fits the intended challenge. |
 | Short rounds with account growth | Aim at a gate for an immediate result. | Reset the round state, unlock a different ability, then give the player a reason to choose another gate on the next run. |
+| Survival with a new build each run | Take a safe option now or complete a combination that needs one more level. | Offer different early abilities against the same wave. Check whether the later choice changes. Let an account unlock expand future options without deciding the run in advance. |
+| Management simulation | Spend a limited budget on capacity or reliability. | Run a busy day and a quiet day. Watch whether the preferred investment changes with demand. |
+| Tycoon | Expand a production line or automate a task. | Make the bottleneck visible in play. For a relaxed idle game, visible growth and collection may be enough without a complex market. |
+| Competitive FPS | Take a team role based on the round objective. | Switch roles on the same map. Let account mastery and equipment collections persist while preserving the agreed match conditions. |
+| Social or life simulation | Arrange a shared space for guests or finish a personal collection. | Invite a friend back to use something the player made. Self-expression can sustain play without a win condition. |
+| Horror or exploration | Follow a familiar route or investigate an uncertain sound. | Return through a familiar room with new knowledge. A final discovery can end the experience without a replay reward. |
 
 Use genre examples to propose trade-offs. If the creator wants exploration without time pressure, a choice between routes to different discoveries may fit better than a timer. If most resources arrive while one co-op partner is offline, design a moment where the returning player gets a meaningful decision.
+
+When attempts feel identical, compare choices at the moment they appear. Can a late offer still help this build? Would changing strategy cost more than the remaining round allows? If one choice always wins, compare its alternatives in another situation before adding more options. If viable choices go unused, check visibility and the [cost of experimenting](rewards-and-economy.md#compare-progress-over-time).
 
 Test the design question behind the first sequence. For a shortcut, watch whether players recognize the risk before entry and try a different line on their next attempt. A successful scripted traversal verifies access. Ask a player what made the risk worth taking to learn whether the design served its purpose.
 

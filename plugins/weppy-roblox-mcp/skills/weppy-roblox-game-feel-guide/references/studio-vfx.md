@@ -2,6 +2,8 @@
 
 Start in the gameplay camera. Decide what players should recognize from the effect's shape, direction and timing. Let the strongest contrast draw attention to the most urgent cue. Preview one change at a time in the same scene, then trigger the action through normal play. [GDC artistic principles of VFX](https://www.gdcvault.com/play/1023943/Visual-Effects-Bootcamp-Artistic-Principles) · [Riot Games on clarity and visual style](https://www.riotgames.com/en/artedu/visual-effects)
 
+[Compare competing events](../../weppy-roblox-game-presentation-guide/references/visual-meaning-and-hierarchy.md#choose-what-stands-out) at normal speed. Trigger a common cosmetic effect during a time-sensitive cue. Check whether the source, direction, affected area and last moment to respond remain clear. Keep any boundary aligned with the actual effect. Try reducing the decorative burst before making every signal brighter.
+
 ## Give the effect its image
 
 In the first playable action, use a project sprite or a texture made for the chosen style where the player needs to see the action start or resolve. For an inked steam cannon, draw a tapered flash aligned with the barrel and a broken ring of vapor at the impact point. Trigger the flash on firing and the ring on contact. A quiet gardening game might use a small watercolor bloom where a drop reaches the soil. Choose the image for the event the game actually has.
