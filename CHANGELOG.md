@@ -23,6 +23,16 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.22.2] - 2026-12-13
+
+### Features
+- **See which version is running** — The Dashboard connection page now shows the latest npm release alongside your running Bridge version. It also tells you when a connected AI tool is using a newer version.
+
+### Bug Fixes
+- **Pick up updates without interrupting work** — A newer MCP client can now take over after an older Bridge shuts down when idle. Finish your work, reconnect MCP in each AI tool with `npx -y @weppy/roblox-mcp@latest`, disconnect the Studio plugin and close the Dashboard. The default idle timeout is one hour. Active sessions and pending commands delay the switch.
+- **Repair older launch settings** — Running the official installer again updates recognized older WEPPY commands in the apps you select. It preserves your environment variables, custom commands and other MCP servers.
+
 ## [2.22.1] - 2026-12-13
 
 ### Improvements

@@ -102,195 +102,132 @@ confirm() {
   esac
 }
 
-# Add MCP server to JSON config file (path via env var — prevents shell injection)
-add_mcp_to_config() {
-  local config_path="$1"
-  local parent_dir
-  parent_dir=$(dirname "$config_path")
-  mkdir -p "$parent_dir"
-  MCP_CONFIG_PATH="$config_path" node --input-type=commonjs -e '
-const fs = require("fs");
-const configPath = process.env.MCP_CONFIG_PATH;
-let config = {};
-try { config = JSON.parse(fs.readFileSync(configPath, "utf8")); } catch {}
-if (!config.mcpServers) config.mcpServers = {};
-config.mcpServers["weppy-roblox-mcp"] = { command: "npx", args: ["-y", "@weppy/roblox-mcp@latest"] };
-fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + "\n");
-'
-}
+# Keep this standalone Node helper identical in install.ps1 and install.sh.
+weppy_config() {
+  node --input-type=commonjs - "$@" <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const [, , action, configPath, legacyPath] = process.argv;
+const name = 'weppy-roblox-mcp';
+const latest = { command: 'npx', args: ['-y', '@weppy/roblox-mcp@latest'] };
 
-is_json_mcp_configured() {
-  local config_path="$1"
-
-  [ -f "$config_path" ] || return 1
-
-  MCP_CONFIG_PATH="$config_path" node --input-type=commonjs -e '
-const fs = require("fs");
-const configPath = process.env.MCP_CONFIG_PATH;
-try {
-  const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
-  process.exit(config?.mcpServers?.["weppy-roblox-mcp"] ? 0 : 1);
-} catch {
+process.on('uncaughtException', error => {
+  const message = error instanceof SyntaxError ? 'Invalid configuration syntax' : error.message;
+  console.error('WEPPY setup: ' + message);
   process.exit(1);
-}
-' >/dev/null 2>&1
+});
+
+function isManagedCommand(command, args) {
+  if (command === 'weppy-roblox-mcp' && args === undefined) return true;
+  if (!Array.isArray(args) || !args.every(arg => typeof arg === 'string')) return false;
+  if (command === 'weppy-roblox-mcp') return args.length === 0;
+  if (command === 'node' && args.length === 1) {
+    const script = args[0].replace(/\\+/g, '/');
+    return ['server.js', 'legacy.js'].includes(script) || /(?:^|\/)plugins\/weppy-roblox-mcp\/dist\/index\.js$/.test(script);
+  }
+  if ((command === 'cmd' || command === 'cmd.exe') && args[0]?.toLowerCase() === '/c') {
+    return args[1] === 'npx' && isManagedCommand('npx', args.slice(2));
+  }
+  if (command !== 'npx' && command !== 'npx.cmd') return false;
+  const spec = args.length === 2 && ['-y', '--yes'].includes(args[0]) ? args[1] : args.length === 1 ? args[0] : '';
+  return /^@weppy\/roblox-mcp(?:@(?:latest|\d+\.\d+\.\d+))?$/.test(spec);
 }
 
-# Antigravity 설정에 canonical mcpServers 래퍼로 MCP 서버를 추가하고 legacy flat key를 정리
-add_antigravity_mcp_config() {
-  local config_path="$1"
-  local parent_dir
-  parent_dir=$(dirname "$config_path")
-  mkdir -p "$parent_dir"
-  MCP_CONFIG_PATH="$config_path" node --input-type=commonjs -e '
-const fs = require("fs");
-const path = require("path");
-const configPath = process.env.MCP_CONFIG_PATH;
-let config = {};
-const exists = fs.existsSync(configPath);
-if (exists) {
-  const raw = fs.readFileSync(configPath, "utf8");
-  if (raw.trim().length > 0) {
-    config = JSON.parse(raw);
+function configured(entry) {
+  return entry?.command === latest.command && Array.isArray(entry.args) &&
+    entry.args.length === 2 && entry.args.every((arg, i) => arg === latest.args[i]);
+}
+
+function read(file) {
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
+function save(file, source, next) {
+  if (next === source) return;
+  const target = source === null ? file : fs.realpathSync(file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const temp = target + '.weppy-tmp-' + process.pid;
+  fs.writeFileSync(temp, next, { mode: 0o600, flag: 'wx' });
+  try {
+    if (read(file) !== source) throw new Error('Config changed during installation');
+    if (source !== null) {
+      fs.copyFileSync(target, target + '.weppy-backup-' + Date.now(), fs.constants.COPYFILE_EXCL);
+      fs.chmodSync(temp, fs.statSync(target).mode & 0o777);
+    }
+    fs.renameSync(temp, target);
+  } finally {
+    fs.rmSync(temp, { force: true });
   }
 }
-if (!config || typeof config !== "object" || Array.isArray(config)) {
-  throw new Error("Antigravity config must be an object");
-}
-const mcpServers = config.mcpServers;
-if (mcpServers !== undefined && (typeof mcpServers !== "object" || mcpServers === null || Array.isArray(mcpServers))) {
-  throw new Error("Antigravity mcpServers must be an object");
-}
-const next = { ...config };
-delete next["weppy-roblox-mcp"];
-next.mcpServers = {
-  ...(mcpServers || {}),
-  "weppy-roblox-mcp": { command: "npx", args: ["-y", "@weppy/roblox-mcp@latest"] }
-};
-const tempPath = `${configPath}.weppy-tmp-${process.pid}`;
-if (exists) {
-  fs.copyFileSync(configPath, `${configPath}.weppy-backup-${Date.now()}`);
-}
-fs.mkdirSync(path.dirname(configPath), { recursive: true });
-fs.writeFileSync(tempPath, JSON.stringify(next, null, 2) + "\n");
-fs.renameSync(tempPath, configPath);
-'
+
+function object(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-is_antigravity_mcp_configured() {
-  local config_path="$1"
-
-  [ -f "$config_path" ] || return 1
-
-  MCP_CONFIG_PATH="$config_path" node --input-type=commonjs -e '
-const fs = require("fs");
-const configPath = process.env.MCP_CONFIG_PATH;
-function isJsonObject(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-function hasExpectedCommandShape(value) {
-  // Require an explicit `@<tag>` so the installer can upgrade legacy bare
-  // entries (`@weppy/roblox-mcp`) — those reuse npx cache and trap users on
-  // outdated versions. Tagged entries (`@latest`, `@2.6.4`, …) are preserved.
-  return (
-    isJsonObject(value) &&
-    value.command === "npx" &&
-    Array.isArray(value.args) &&
-    value.args.length === 2 &&
-    value.args[0] === "-y" &&
-    typeof value.args[1] === "string" &&
-    /^@weppy\/roblox-mcp@.+$/.test(value.args[1])
-  );
-}
-try {
-  const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
-  const canonical = config?.mcpServers?.["weppy-roblox-mcp"];
-  const hasLegacyFlatKey = Object.prototype.hasOwnProperty.call(config, "weppy-roblox-mcp");
-  process.exit(hasExpectedCommandShape(canonical) && !hasLegacyFlatKey ? 0 : 1);
-} catch {
-  process.exit(1);
-}
-' >/dev/null 2>&1
+function readJson(file) {
+  const source = read(file);
+  const config = source === null ? {} : JSON.parse(source.replace(/^\uFEFF/, ''));
+  if (!object(config) || (config.mcpServers !== undefined && !object(config.mcpServers))) {
+    throw new Error('Invalid MCP configuration');
+  }
+  return { source, config };
 }
 
-is_antigravity_mcp_registration_complete() {
-  local config_path
-  local found_existing=0
-
-  for config_path in "${ANTIGRAVITY_CONFIG_CANDIDATES[@]}"; do
-    if [ -f "$config_path" ]; then
-      found_existing=1
-      is_antigravity_mcp_configured "$config_path" || return 1
-    fi
-  done
-
-  [ "$found_existing" -eq 1 ]
+function repairJson() {
+  const { source, config } = readJson(configPath);
+  const current = config.mcpServers?.[name];
+  const project = config.projects?.[process.cwd()] ?? config.projects?.[process.cwd().replace(/\\/g, '/')];
+  const local = project?.mcpServers?.[name];
+  if (action === 'check-claude') process.exit(configured(local ?? current) ? 0 : 1);
+  if (action === 'exists-claude') process.exit(local !== undefined || current !== undefined ? 0 : 1);
+  if (action === 'exists') process.exit(current !== undefined ? 0 : 1);
+  if (action === 'check-json' || action === 'check-antigravity') {
+    process.exit(configured(current) && (action === 'check-json' || !(name in config)) ? 0 : 1);
+  }
+  const legacy = legacyPath ? readJson(legacyPath) : null;
+  const antigravity = action === 'antigravity' || action === 'remove';
+  const original = JSON.stringify(config);
+  const entries = action === 'claude' ? [current, local] : [current];
+  if (antigravity) entries.push(config[name], legacy?.config[name], legacy?.config.mcpServers?.[name]);
+  for (const entry of entries) {
+    if (entry === undefined) continue;
+    if (!object(entry) || 'url' in entry || 'serverUrl' in entry || !isManagedCommand(entry.command, entry.args)) {
+      throw new Error('Custom WEPPY command preserved');
+    }
+  }
+  const present = entries.filter(entry => entry !== undefined);
+  if (action === 'claude') {
+    if (!present.length) process.exit(3);
+    for (const entry of present) Object.assign(entry, latest);
+  } else if (action === 'remove') {
+    if (!present.length) return;
+    if (present.some(entry => Object.keys(entry).some(key => !['command', 'args'].includes(key)))) {
+      throw new Error('Cannot move custom options to the native plugin');
+    }
+    delete config[name];
+    delete config.mcpServers?.[name];
+  } else {
+    if (antigravity) delete config[name];
+    config.mcpServers ??= {};
+    const options = present.reduceRight((merged, entry) => ({ ...merged, ...entry }), {});
+    config.mcpServers[name] = { ...options, ...latest };
+  }
+  if (source === null || original !== JSON.stringify(config)) {
+    save(configPath, source, JSON.stringify(config, null, 2) + '\n');
+  }
+  if (legacy && (name in legacy.config || legacy.config.mcpServers?.[name] !== undefined)) {
+    delete legacy.config[name];
+    delete legacy.config.mcpServers?.[name];
+    save(legacyPath, legacy.source, JSON.stringify(legacy.config, null, 2) + '\n');
+  }
 }
 
-has_any_antigravity_config_candidate() {
-  local candidate_path
-
-  for candidate_path in "${ANTIGRAVITY_CONFIG_CANDIDATES[@]}"; do
-    [ -f "$candidate_path" ] && return 0
-  done
-
-  for candidate_path in "${ANTIGRAVITY_DIR_CANDIDATES[@]}"; do
-    [ -d "$candidate_path" ] && return 0
-  done
-
-  return 1
+if (!action.endsWith('codex')) {
+  repairJson();
+  process.exit(0);
 }
 
-has_antigravity_ide_surface() {
-  local candidate_path
-
-  if [ "${WEPPY_ANTIGRAVITY_IDE_PRESENT:-}" = "1" ]; then
-    return 0
-  fi
-  if [ "${WEPPY_ANTIGRAVITY_IDE_PRESENT:-}" = "0" ]; then
-    return 1
-  fi
-
-  if [ -d "/Applications/Antigravity.app" ] || [ -d "$HOME/Applications/Antigravity.app" ]; then
-    return 0
-  fi
-
-  for candidate_path in \
-    "$HOME/.gemini/antigravity-ide/mcp_config.json" \
-    "$HOME/.gemini/antigravity/mcp_config.json" \
-    "$HOME/.gemini/antigravity-ide" \
-    "$HOME/.gemini/antigravity"; do
-    [ -e "$candidate_path" ] && return 0
-  done
-
-  if [ -z "${ANTIGRAVITY_CLI_COMMAND:-}" ] \
-    && { [ -f "$HOME/.gemini/config/mcp_config.json" ] || [ -d "$HOME/.gemini/config" ]; }; then
-    return 0
-  fi
-
-  return 1
-}
-
-add_antigravity_mcp_configs() {
-  migrate_legacy_antigravity_entry "$ANTIGRAVITY_SHARED_CONFIG" "$ANTIGRAVITY_LEGACY_CLI_CONFIG"
-}
-
-is_codex_config_configured() {
-  local config_path="$1"
-
-  [ -f "$config_path" ] || return 1
-  MCP_CODEX_CONFIG_PATH="$config_path" node --input-type=commonjs <<'NODE' >/dev/null 2>&1
-const fs = require("fs");
-
-const configPath = process.env.MCP_CODEX_CONFIG_PATH;
-const serverName = "weppy-roblox-mcp";
-const expectedCommand = "npx";
-// Require an explicit `@<tag>` so the installer can upgrade legacy bare entries.
-const packageSpecPattern = /^@weppy\/roblox-mcp@.+$/;
-const headerPattern = new RegExp(
-  "^\\s*\\[\\s*mcp_servers\\." + serverName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\]\\s*(?:#.*)?$",
-);
-
+const headerPattern = /^\s*\[\s*mcp_servers\s*\.\s*(["']?)weppy-roblox-mcp\1\s*\]\s*(?:#.*)?$/;
 function stripCommentOutsideStrings(line) {
   let inSingle = false;
   let inDouble = false;
@@ -381,22 +318,24 @@ function findAllCodexBlocks(source) {
   const lines = source.split("\n");
   const blocks = [];
   let activeLines = null;
+  let start;
   let state = {
     inTripleDouble: false,
     inTripleSingle: false,
   };
 
-  for (const line of lines) {
+  for (const [index, line] of lines.entries()) {
     const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
     const isCodexHeader = isHeaderCandidate && headerPattern.test(line);
 
     if (isCodexHeader) {
       if (activeLines !== null) {
-        blocks.push(activeLines.join("\n").trim());
+        blocks.push({ start, lines: activeLines });
       }
       activeLines = [line];
+      start = index;
     } else if (activeLines !== null && isHeaderCandidate) {
-      blocks.push(activeLines.join("\n").trim());
+      blocks.push({ start, lines: activeLines });
       activeLines = null;
     } else if (activeLines !== null) {
       activeLines.push(line);
@@ -406,7 +345,7 @@ function findAllCodexBlocks(source) {
   }
 
   if (activeLines !== null) {
-    blocks.push(activeLines.join("\n").trim());
+    blocks.push({ start, lines: activeLines });
   }
 
   return blocks;
@@ -533,8 +472,8 @@ function collectArrayLines(lines, startIndex) {
   return null;
 }
 
-function parseCodexBlock(blockContent) {
-  const lines = blockContent.split("\n");
+function parseCodexBlock(lines) {
+  const replaced = new Set();
   let command = null;
   let args = null;
   let hasConflict = false;
@@ -574,12 +513,14 @@ function parseCodexBlock(blockContent) {
       continue;
     }
 
+    if (/^url\s*=/.test(trimmed)) hasConflict = true;
     if (/^command\s*=/.test(trimmed)) {
       const parsedCommand = parseStringAssignment(trimmed, "command");
       if (command !== null || parsedCommand === null) {
         hasConflict = true;
       } else {
         command = parsedCommand;
+        replaced.add(index);
       }
       continue;
     }
@@ -592,6 +533,7 @@ function parseCodexBlock(blockContent) {
         hasConflict = true;
       } else {
         args = parsedArgs;
+        for (let i = index; i <= collected.nextIndex; i++) replaced.add(i);
         index = collected.nextIndex;
       }
     }
@@ -601,6 +543,7 @@ function parseCodexBlock(blockContent) {
     args,
     command,
     hasConflict,
+    replaced,
   };
 }
 
@@ -664,178 +607,120 @@ function isStructurallySafe(source) {
   );
 }
 
-try {
-  const source = fs.readFileSync(configPath, "utf8");
-  if (!isStructurallySafe(source)) {
-    process.exit(1);
-  }
+const source = read(configPath);
+const text = source ?? '';
+if (!isStructurallySafe(text)) throw new Error('Unsafe TOML');
+const blocks = findAllCodexBlocks(text);
+if (blocks.length > 1) throw new Error('Duplicate WEPPY server');
+const [block] = blocks;
+const parsed = block && parseCodexBlock(block.lines);
+if (parsed?.hasConflict) throw new Error('Unsafe WEPPY server');
+if (configured(parsed)) process.exit(0);
+if (action === 'check-codex') process.exit(1);
 
-  const blocks = findAllCodexBlocks(source);
-  if (blocks.length !== 1) {
-    process.exit(1);
-  }
-
-  const parsed = parseCodexBlock(blocks[0]);
-  const isConfigured =
-    !parsed.hasConflict &&
-    parsed.command === expectedCommand &&
-    Array.isArray(parsed.args) &&
-    parsed.args.length === 2 &&
-    parsed.args[0] === "-y" &&
-    typeof parsed.args[1] === "string" &&
-    packageSpecPattern.test(parsed.args[1]);
-
-  process.exit(isConfigured ? 0 : 1);
-} catch {
-  process.exit(1);
+const fields = ['command = "npx"', 'args = ["-y", "@weppy/roblox-mcp@latest"]'];
+const newline = text.includes('\r\n') ? '\r\n' : '\n';
+if (!block) {
+  const separator = text.length ? newline + newline : '';
+  save(configPath, source, text + separator + ['[mcp_servers.weppy-roblox-mcp]', ...fields, ''].join(newline));
+} else {
+  if (!isManagedCommand(parsed.command, parsed.args ?? undefined)) throw new Error('Custom Codex command preserved');
+  const lines = text.split(/\r?\n/);
+  for (const index of [...parsed.replaced].reverse()) lines.splice(block.start + index, 1);
+  lines.splice(block.start + 1, 0, ...fields);
+  save(configPath, source, lines.join(newline));
 }
 NODE
+}
+
+add_mcp_to_config() {
+  weppy_config json "$1"
+}
+
+is_json_mcp_configured() {
+  [ -f "$1" ] && weppy_config check-json "$1" >/dev/null 2>&1
+}
+
+has_json_mcp_entry() {
+  [ -f "$1" ] && weppy_config exists "$1" >/dev/null 2>&1
+}
+
+add_antigravity_mcp_config() {
+  weppy_config antigravity "$1"
+}
+
+is_antigravity_mcp_configured() {
+  [ -f "$1" ] && weppy_config check-antigravity "$1" >/dev/null 2>&1
+}
+
+is_antigravity_mcp_registration_complete() {
+  local config_path
+  local found_existing=0
+
+  for config_path in "${ANTIGRAVITY_CONFIG_CANDIDATES[@]}"; do
+    if [ -f "$config_path" ]; then
+      found_existing=1
+      is_antigravity_mcp_configured "$config_path" || return 1
+    fi
+  done
+
+  [ "$found_existing" -eq 1 ]
+}
+
+has_any_antigravity_config_candidate() {
+  local candidate_path
+
+  for candidate_path in "${ANTIGRAVITY_CONFIG_CANDIDATES[@]}"; do
+    [ -f "$candidate_path" ] && return 0
+  done
+
+  for candidate_path in "${ANTIGRAVITY_DIR_CANDIDATES[@]}"; do
+    [ -d "$candidate_path" ] && return 0
+  done
+
+  return 1
+}
+
+has_antigravity_ide_surface() {
+  local candidate_path
+
+  if [ "${WEPPY_ANTIGRAVITY_IDE_PRESENT:-}" = "1" ]; then
+    return 0
+  fi
+  if [ "${WEPPY_ANTIGRAVITY_IDE_PRESENT:-}" = "0" ]; then
+    return 1
+  fi
+
+  if [ -d "/Applications/Antigravity.app" ] || [ -d "$HOME/Applications/Antigravity.app" ]; then
+    return 0
+  fi
+
+  for candidate_path in \
+    "$HOME/.gemini/antigravity-ide/mcp_config.json" \
+    "$HOME/.gemini/antigravity/mcp_config.json" \
+    "$HOME/.gemini/antigravity-ide" \
+    "$HOME/.gemini/antigravity"; do
+    [ -e "$candidate_path" ] && return 0
+  done
+
+  if [ -z "${ANTIGRAVITY_CLI_COMMAND:-}" ] \
+    && { [ -f "$HOME/.gemini/config/mcp_config.json" ] || [ -d "$HOME/.gemini/config" ]; }; then
+    return 0
+  fi
+
+  return 1
+}
+
+add_antigravity_mcp_configs() {
+  migrate_legacy_antigravity_entry "$ANTIGRAVITY_SHARED_CONFIG" "$ANTIGRAVITY_LEGACY_CLI_CONFIG"
+}
+
+is_codex_config_configured() {
+  [ -f "$1" ] && weppy_config check-codex "$1" >/dev/null 2>&1
 }
 
 set_codex_mcp_config() {
-  local config_path="$1"
-  local parent_dir
-  parent_dir=$(dirname "$config_path")
-  mkdir -p "$parent_dir"
-  MCP_CODEX_CONFIG_PATH="$config_path" node --input-type=commonjs <<'NODE'
-const fs = require("fs");
-const path = require("path");
-
-const configPath = process.env.MCP_CODEX_CONFIG_PATH;
-const headerPattern = /^\s*\[\s*mcp_servers\.weppy-roblox-mcp\s*\]\s*(?:#.*)?$/;
-
-function stripCommentOutsideStrings(line) {
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index];
-
-    if (char === '"' && !inSingle && !escaped) {
-      inDouble = !inDouble;
-    } else if (char === "'" && !inDouble && !escaped) {
-      inSingle = !inSingle;
-    } else if (char === "#" && !inSingle && !inDouble) {
-      return line.slice(0, index).trimEnd();
-    }
-
-    escaped = char === "\\" && !escaped;
-    if (char !== "\\") {
-      escaped = false;
-    }
-  }
-
-  return line.trimEnd();
-}
-
-function countTripleQuoteToggles(line, quote) {
-  let count = 0;
-  let inSingle = false;
-  let inDouble = false;
-  let escaped = false;
-
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index] ?? "";
-    const nextThree = line.slice(index, index + 3);
-    const isOutsideStrings = !inSingle && !inDouble;
-
-    if (isOutsideStrings && nextThree === quote.repeat(3)) {
-      count += 1;
-      index += 2;
-      escaped = false;
-      continue;
-    }
-
-    if (char === '"' && !inSingle && !escaped) {
-      inDouble = !inDouble;
-    } else if (char === "'" && !inDouble && !escaped) {
-      inSingle = !inSingle;
-    } else if (char === "#" && !inSingle && !inDouble) {
-      break;
-    }
-
-    escaped = char === "\\" && !escaped;
-    if (char !== "\\") {
-      escaped = false;
-    }
-  }
-
-  return count;
-}
-
-function advanceTripleQuoteState(line, state) {
-  const next = { ...state };
-  const tripleDoubleCount = countTripleQuoteToggles(line, '"');
-  const tripleSingleCount = countTripleQuoteToggles(line, "'");
-
-  if (!next.inTripleSingle && tripleDoubleCount % 2 === 1) {
-    next.inTripleDouble = !next.inTripleDouble;
-  }
-
-  if (!next.inTripleDouble && tripleSingleCount % 2 === 1) {
-    next.inTripleSingle = !next.inTripleSingle;
-  }
-
-  return next;
-}
-
-function isTomlTableHeaderLine(line) {
-  const normalized = stripCommentOutsideStrings(line).trim();
-
-  if (normalized.length === 0) {
-    return false;
-  }
-
-  return /^\[\[.*\]\]$/.test(normalized) || /^\[.*\]$/.test(normalized);
-}
-
-function removeCodexBlocks(source) {
-  const kept = [];
-  let skipping = false;
-  let state = {
-    inTripleDouble: false,
-    inTripleSingle: false,
-  };
-
-  for (const line of source.split("\n")) {
-    const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
-    const isCodexHeader = isHeaderCandidate && headerPattern.test(line);
-
-    if (isCodexHeader) {
-      skipping = true;
-      state = advanceTripleQuoteState(line, state);
-      continue;
-    }
-
-    if (skipping && isHeaderCandidate) {
-      skipping = false;
-    }
-
-    if (!skipping) {
-      kept.push(line);
-    }
-
-    state = advanceTripleQuoteState(line, state);
-  }
-
-  return kept.join("\n").trimEnd();
-}
-
-let source = "";
-try { source = fs.readFileSync(configPath, "utf8"); } catch {}
-
-const withoutCodex = removeCodexBlocks(source);
-const canonicalBlock = [
-  "[mcp_servers.weppy-roblox-mcp]",
-  "command = \"npx\"",
-  "args = [\"-y\", \"@weppy/roblox-mcp@latest\"]",
-].join("\n");
-const separator = withoutCodex.trim().length > 0 ? "\n\n" : "";
-
-fs.mkdirSync(path.dirname(configPath), { recursive: true });
-fs.writeFileSync(configPath, `${withoutCodex}${separator}${canonicalBlock}\n`);
-NODE
+  weppy_config codex "$1"
 }
 
 resolve_optional_cli_command() {
@@ -1052,109 +937,11 @@ ensure_weppy_antigravity_mcp_entry() {
 }
 
 remove_weppy_antigravity_mcp_entry() {
-  local config_path="$1"
-  [ -f "$config_path" ] || return 0
-
-  MCP_CONFIG_PATH="$config_path" node --input-type=commonjs <<'NODE'
-const fs = require('fs');
-const path = require('path');
-const configPath = process.env.MCP_CONFIG_PATH;
-const source = fs.readFileSync(configPath, 'utf8');
-if (source.trim().length === 0) process.exit(0);
-const config = JSON.parse(source);
-
-if (!config || typeof config !== 'object' || Array.isArray(config)) {
-  throw new Error('Antigravity config must be an object');
-}
-
-const hasCanonical = Boolean(config.mcpServers?.['weppy-roblox-mcp']);
-const hasLegacy = Object.prototype.hasOwnProperty.call(config, 'weppy-roblox-mcp');
-if (!hasCanonical && !hasLegacy) process.exit(0);
-if (config.mcpServers !== undefined && (typeof config.mcpServers !== 'object' || config.mcpServers === null || Array.isArray(config.mcpServers))) {
-  throw new Error('Antigravity mcpServers must be an object');
-}
-
-const backupPath = `${configPath}.weppy-backup-${Date.now()}`;
-const tempPath = `${configPath}.weppy-tmp-${process.pid}`;
-fs.copyFileSync(configPath, backupPath);
-const next = { ...config, mcpServers: { ...(config.mcpServers || {}) } };
-delete next['weppy-roblox-mcp'];
-delete next.mcpServers['weppy-roblox-mcp'];
-fs.mkdirSync(path.dirname(configPath), { recursive: true });
-fs.writeFileSync(tempPath, `${JSON.stringify(next, null, 2)}\n`);
-fs.renameSync(tempPath, configPath);
-NODE
+  weppy_config remove "$1"
 }
 
 migrate_legacy_antigravity_entry() {
-  local shared_config="$1"
-  local legacy_config="$2"
-
-  ANTIGRAVITY_SHARED_CONFIG_PATH="$shared_config" \
-  ANTIGRAVITY_LEGACY_CONFIG_PATH="$legacy_config" \
-  node --input-type=commonjs <<'NODE'
-const fs = require('fs');
-const path = require('path');
-
-const sharedPath = process.env.ANTIGRAVITY_SHARED_CONFIG_PATH;
-const legacyPath = process.env.ANTIGRAVITY_LEGACY_CONFIG_PATH;
-const canonicalEntry = { command: 'npx', args: ['-y', '@weppy/roblox-mcp@latest'] };
-
-function readConfig(configPath) {
-  if (!fs.existsSync(configPath)) return { config: {}, exists: false };
-  const raw = fs.readFileSync(configPath, 'utf8');
-  if (raw.trim().length === 0) return { config: {}, exists: true };
-  const config = JSON.parse(raw);
-  if (!config || typeof config !== 'object' || Array.isArray(config)) {
-    throw new Error('Antigravity config must be an object');
-  }
-  if (config.mcpServers !== undefined && (typeof config.mcpServers !== 'object' || config.mcpServers === null || Array.isArray(config.mcpServers))) {
-    throw new Error('Antigravity mcpServers must be an object');
-  }
-  return { config, exists: true };
-}
-
-function timestamp() {
-  const date = new Date();
-  const parts = [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, '0'),
-    String(date.getDate()).padStart(2, '0'),
-    String(date.getHours()).padStart(2, '0'),
-    String(date.getMinutes()).padStart(2, '0'),
-    String(date.getSeconds()).padStart(2, '0'),
-  ];
-  return parts.join('');
-}
-
-function writeConfig(configPath, next, exists) {
-  const tempPath = `${configPath}.weppy-tmp-${process.pid}`;
-  if (exists) fs.copyFileSync(configPath, `${configPath}.weppy-backup-${timestamp()}`);
-  fs.mkdirSync(path.dirname(configPath), { recursive: true });
-  fs.writeFileSync(tempPath, `${JSON.stringify(next, null, 2)}\n`);
-  fs.renameSync(tempPath, configPath);
-}
-
-const shared = readConfig(sharedPath);
-const legacy = readConfig(legacyPath);
-const nextShared = { ...shared.config };
-delete nextShared['weppy-roblox-mcp'];
-nextShared.mcpServers = {
-  ...(shared.config.mcpServers || {}),
-  'weppy-roblox-mcp': canonicalEntry,
-};
-writeConfig(sharedPath, nextShared, shared.exists);
-
-const legacyHasWeppy =
-  Object.prototype.hasOwnProperty.call(legacy.config, 'weppy-roblox-mcp') ||
-  Boolean(legacy.config.mcpServers?.['weppy-roblox-mcp']);
-if (legacy.exists && legacyHasWeppy) {
-  const nextLegacy = { ...legacy.config, mcpServers: { ...(legacy.config.mcpServers || {}) } };
-  delete nextLegacy['weppy-roblox-mcp'];
-  delete nextLegacy.mcpServers['weppy-roblox-mcp'];
-  writeConfig(legacyPath, nextLegacy, true);
-}
-NODE
+  weppy_config antigravity "$1" "$2"
 }
 
 install_antigravity_cli_plugin() {
@@ -1358,31 +1145,21 @@ ANTIGRAVITY_DIR_CANDIDATES=(
 # AI app detection
 declare -a DETECTED_NAMES=()
 declare -a DETECTED_TYPES=()
+declare -a REGISTERED_TYPES=()
 declare -a NOT_DETECTED=()
 
 # Claude Code
-# `claude mcp add` stores entries under ~/.claude.json or in local/user scope,
-# so prefer `claude mcp list` as the source of truth when the CLI is available
-# (the JSON path checks remain as a fallback).
+# Read Claude scopes directly so detection does not start unrelated MCPs.
 CLAUDE_PROJECT_MCP_CONFIG="$PWD/.mcp.json"
 CLAUDE_GLOBAL_MCP_CONFIG="$HOME/.claude/mcp.json"
 CLAUDE_CLI_COMMAND="$(resolve_optional_cli_command claude 2>/dev/null || true)"
 
-is_claude_cli_configured() {
-  [ -n "$CLAUDE_CLI_COMMAND" ] || return 1
-  # The entry counts as configured only when its args carry an explicit `@tag`
-  # (e.g. `@latest`). Legacy bare entries fall through and get re-registered.
-  "$CLAUDE_CLI_COMMAND" mcp list 2>/dev/null \
-    | grep "^weppy-roblox-mcp:" \
-    | grep -q "@weppy/roblox-mcp@"
-}
-
-if is_claude_cli_configured \
+if weppy_config check-claude "$HOME/.claude.json" >/dev/null 2>&1 \
    || is_json_mcp_configured "$CLAUDE_PROJECT_MCP_CONFIG" \
    || is_json_mcp_configured "$CLAUDE_GLOBAL_MCP_CONFIG"; then
   DETECTED_NAMES+=("Claude Code (configured)")
   DETECTED_TYPES+=("claude-code")
-elif [ -n "$CLAUDE_CLI_COMMAND" ]; then
+elif [ -n "$CLAUDE_CLI_COMMAND" ] || weppy_config exists-claude "$HOME/.claude.json" >/dev/null 2>&1 || has_json_mcp_entry "$CLAUDE_PROJECT_MCP_CONFIG" || has_json_mcp_entry "$CLAUDE_GLOBAL_MCP_CONFIG"; then
   DETECTED_NAMES+=("Claude Code (CLI)")
   DETECTED_TYPES+=("claude-code")
 else
@@ -1429,7 +1206,7 @@ GEMINI_CLI_COMMAND="$(resolve_optional_cli_command gemini 2>/dev/null || true)"
 if is_json_mcp_configured "$GEMINI_CONFIG"; then
   DETECTED_NAMES+=("Gemini CLI (configured)")
   DETECTED_TYPES+=("gemini-cli")
-elif [ -n "$GEMINI_CLI_COMMAND" ]; then
+elif [ -n "$GEMINI_CLI_COMMAND" ] || has_json_mcp_entry "$GEMINI_CONFIG"; then
   DETECTED_NAMES+=("Gemini CLI")
   DETECTED_TYPES+=("gemini-cli")
 else
@@ -1526,50 +1303,36 @@ else
     case "$app_type" in
       claude-code)
         claude_updated=false
-        if [ -n "$CLAUDE_CLI_COMMAND" ]; then
-          claude_stderr_file=$(mktemp "${TMPDIR:-/tmp}/weppy-claude-XXXXXX.err" 2>/dev/null || echo "${HOME}/weppy-claude.err")
-          # Best-effort remove any legacy bare entry so the subsequent add can
-          # install the canonical `@latest` form. Ignore errors when nothing
-          # exists.
-          "$CLAUDE_CLI_COMMAND" mcp remove weppy-roblox-mcp >/dev/null 2>&1 || true
-          # Capture the CLI exit code immediately so it isn't overwritten by the
-          # subsequent grep check (which would otherwise leak its own exit code).
-          claude_exit_code=0
-          "$CLAUDE_CLI_COMMAND" mcp add weppy-roblox-mcp -- npx -y "@weppy/roblox-mcp@latest" 2>"$claude_stderr_file" || claude_exit_code=$?
-          if [ "$claude_exit_code" -eq 0 ]; then
-            claude_updated=true
-          elif grep -qi "already exists" "$claude_stderr_file"; then
-            add_mcp_to_config "$CLAUDE_GLOBAL_MCP_CONFIG"
-            claude_updated=true
-          else
-            fail "Failed: $app_name (exit=$claude_exit_code)"
-            printf "    CLI: %s\n" "$CLAUDE_CLI_COMMAND"
-            printf "    stderr:\n"
-            sed 's/^/      /' "$claude_stderr_file" || true
-            add_mcp_to_config "$CLAUDE_GLOBAL_MCP_CONFIG"
-            claude_updated=true
-          fi
-          rm -f "$claude_stderr_file"
+        if weppy_config claude "$HOME/.claude.json"; then
+          claude_updated=true
+        elif [ "$?" -ne 3 ]; then
+          fail "Failed: $app_name"
+          continue
         fi
-
-        if is_json_mcp_configured "$CLAUDE_PROJECT_MCP_CONFIG"; then
-          add_mcp_to_config "$CLAUDE_PROJECT_MCP_CONFIG"
+        if has_json_mcp_entry "$CLAUDE_PROJECT_MCP_CONFIG"; then
+          add_mcp_to_config "$CLAUDE_PROJECT_MCP_CONFIG" || { fail "Failed: $app_name"; continue; }
           claude_updated=true
         fi
-
-        if is_json_mcp_configured "$CLAUDE_GLOBAL_MCP_CONFIG"; then
-          add_mcp_to_config "$CLAUDE_GLOBAL_MCP_CONFIG"
+        if has_json_mcp_entry "$CLAUDE_GLOBAL_MCP_CONFIG"; then
+          add_mcp_to_config "$CLAUDE_GLOBAL_MCP_CONFIG" || { fail "Failed: $app_name"; continue; }
           claude_updated=true
         fi
-
         if [ "$claude_updated" = false ]; then
-          add_mcp_to_config "$CLAUDE_GLOBAL_MCP_CONFIG"
+          if [ -n "$CLAUDE_CLI_COMMAND" ]; then
+            "$CLAUDE_CLI_COMMAND" mcp add weppy-roblox-mcp -- npx -y "@weppy/roblox-mcp@latest" || {
+              fail "Failed: $app_name"
+              continue
+            }
+          else
+            add_mcp_to_config "$CLAUDE_GLOBAL_MCP_CONFIG" || { fail "Failed: $app_name"; continue; }
+          fi
         fi
-
+        REGISTERED_TYPES+=("$app_type")
         success "Updated: $app_name"
         ;;
       claude-desktop)
         if add_mcp_to_config "$CLAUDE_DESKTOP_CONFIG"; then
+          REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
           fail "Failed: $app_name"
@@ -1577,17 +1340,15 @@ else
         ;;
       cursor)
         if add_mcp_to_config "$HOME/.cursor/mcp.json"; then
+          REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
           fail "Failed: $app_name"
         fi
         ;;
       codex-cli)
-        if [ -n "$CODEX_CLI_COMMAND" ]; then
-          "$CODEX_CLI_COMMAND" mcp remove weppy-roblox-mcp >/dev/null 2>&1 || true
-          "$CODEX_CLI_COMMAND" mcp add weppy-roblox-mcp -- npx -y "@weppy/roblox-mcp@latest" >/dev/null 2>&1 || true
-        fi
         if set_codex_mcp_config "$CODEX_CONFIG"; then
+          REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
           fail "Failed: $app_name"
@@ -1595,6 +1356,7 @@ else
         ;;
       gemini-cli)
         if add_mcp_to_config "$GEMINI_CONFIG"; then
+          REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
           fail "Failed: $app_name"
@@ -1602,6 +1364,7 @@ else
         ;;
       antigravity)
         if add_antigravity_mcp_configs; then
+          REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
           fail "Failed: $app_name"
@@ -1609,6 +1372,7 @@ else
         ;;
       antigravity-cli)
         if migrate_legacy_antigravity_entry "$ANTIGRAVITY_SHARED_CONFIG" "$ANTIGRAVITY_LEGACY_CLI_CONFIG"; then
+          REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
         else
           fail "Failed: $app_name"
@@ -1623,12 +1387,20 @@ fi
 # ═══════════════════════════════════
 step "3/3" "Setup WEPPY AI Agent Plugin"
 
+registered_app() {
+  local registered
+  for registered in "${REGISTERED_TYPES[@]:-}"; do
+    if [ "$registered" = "$1" ]; then return 0; fi
+  done
+  return 1
+}
+
 if [ "${WEPPY_SKIP_AI_AGENT_PLUGIN:-}" = "1" ]; then
   warn "WEPPY AI Agent Plugin setup skipped (WEPPY_SKIP_AI_AGENT_PLUGIN=1)"
 else
   ai_agent_plugin_any=false
 
-  if [ -n "${CLAUDE_CLI_COMMAND:-}" ]; then
+  if registered_app claude-code && [ -n "${CLAUDE_CLI_COMMAND:-}" ]; then
     ai_agent_plugin_any=true
     claude_marketplace_stderr=$(mktemp "${TMPDIR:-/tmp}/weppy-claude-plugin-marketplace-XXXXXX.err" 2>/dev/null || echo "${HOME}/weppy-claude-plugin-marketplace.err")
     claude_marketplace_exit=0
@@ -1652,10 +1424,10 @@ else
     fi
     rm -f "$claude_marketplace_stderr"
   else
-    warn "WEPPY AI Agent Plugin for Claude Code skipped (claude CLI not found)"
+    warn "WEPPY AI Agent Plugin for Claude Code skipped (app not registered or claude CLI not found)"
   fi
 
-  if [ -n "${CODEX_CLI_COMMAND:-}" ]; then
+  if registered_app codex-cli && [ -n "${CODEX_CLI_COMMAND:-}" ]; then
     ai_agent_plugin_any=true
     codex_marketplace_stderr=$(mktemp "${TMPDIR:-/tmp}/weppy-codex-plugin-marketplace-XXXXXX.err" 2>/dev/null || echo "${HOME}/weppy-codex-plugin-marketplace.err")
     codex_marketplace_exit=0
@@ -1669,20 +1441,20 @@ else
     fi
     rm -f "$codex_marketplace_stderr"
   else
-    warn "WEPPY AI Agent Plugin for Codex skipped (codex CLI not found)"
+    warn "WEPPY AI Agent Plugin for Codex skipped (app not registered or codex CLI not found)"
   fi
 
   antigravity_detected=false
   antigravity_cli_detected=false
-  if printf '%s\n' "${DETECTED_TYPES[@]}" | grep -qx 'antigravity'; then
+  if registered_app antigravity; then
     antigravity_detected=true
   fi
-  if printf '%s\n' "${DETECTED_TYPES[@]}" | grep -qx 'antigravity-cli'; then
+  if registered_app antigravity-cli; then
     antigravity_cli_detected=true
   fi
 
   ANTIGRAVITY_MODE="fallback"
-  if [ "$antigravity_cli_detected" = true ] && [ "$antigravity_detected" = false ]; then
+  if [ "$antigravity_cli_detected" = true ] && [ "$antigravity_detected" = false ] && ! printf '%s\n' "${DETECTED_TYPES[@]}" | grep -qx 'antigravity'; then
     ANTIGRAVITY_MODE="native-only"
   elif [ "$antigravity_detected" = true ] || [ "$antigravity_cli_detected" = true ]; then
     ANTIGRAVITY_MODE="hybrid"
