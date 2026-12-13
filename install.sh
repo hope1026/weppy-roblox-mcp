@@ -107,7 +107,7 @@ weppy_config() {
   node --input-type=commonjs - "$@" <<'NODE'
 const fs = require('fs');
 const path = require('path');
-const [, , action, configPath, legacyPath] = process.argv;
+const [, , action, configPath, relatedPath] = process.argv;
 const name = 'weppy-roblox-mcp';
 const latest = { command: 'npx', args: ['-y', '@weppy/roblox-mcp@latest'] };
 
@@ -136,6 +136,10 @@ function isManagedCommand(command, args) {
 function configured(entry) {
   return entry?.command === latest.command && Array.isArray(entry.args) &&
     entry.args.length === 2 && entry.args.every((arg, i) => arg === latest.args[i]);
+}
+
+function isDisabled(entry) {
+  return entry?.disabled === true || entry?.enabled === false;
 }
 
 function read(file) {
@@ -185,7 +189,7 @@ function repairJson() {
   if (action === 'check-json' || action === 'check-antigravity') {
     process.exit(configured(current) && (action === 'check-json' || !(name in config)) ? 0 : 1);
   }
-  const legacy = legacyPath ? readJson(legacyPath) : null;
+  const legacy = relatedPath ? readJson(relatedPath) : null;
   const antigravity = action === 'antigravity' || action === 'remove';
   const original = JSON.stringify(config);
   const entries = action === 'claude' ? [current, local] : [current];
@@ -216,14 +220,16 @@ function repairJson() {
   if (source === null || original !== JSON.stringify(config)) {
     save(configPath, source, JSON.stringify(config, null, 2) + '\n');
   }
+  if (action === 'cursor' && isDisabled(config.mcpServers[name])) process.exit(4);
   if (legacy && (name in legacy.config || legacy.config.mcpServers?.[name] !== undefined)) {
     delete legacy.config[name];
     delete legacy.config.mcpServers?.[name];
-    save(legacyPath, legacy.source, JSON.stringify(legacy.config, null, 2) + '\n');
+    save(relatedPath, legacy.source, JSON.stringify(legacy.config, null, 2) + '\n');
   }
 }
 
-if (!action.endsWith('codex')) {
+const grok = action === 'grok' || action === 'grok-prepare';
+if (!action.endsWith('codex') && !grok) {
   repairJson();
   process.exit(0);
 }
@@ -315,7 +321,7 @@ function isTomlTableHeaderLine(line) {
   return /^\[\[.*\]\]$/.test(normalized) || /^\[.*\]$/.test(normalized);
 }
 
-function findAllCodexBlocks(source) {
+function findServerBlocks(source) {
   const lines = source.split("\n");
   const blocks = [];
   let activeLines = null;
@@ -327,9 +333,9 @@ function findAllCodexBlocks(source) {
 
   for (const [index, line] of lines.entries()) {
     const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
-    const isCodexHeader = isHeaderCandidate && headerPattern.test(line);
+    const isServerHeader = isHeaderCandidate && headerPattern.test(line);
 
-    if (isCodexHeader) {
+    if (isServerHeader) {
       if (activeLines !== null) {
         blocks.push({ start, lines: activeLines });
       }
@@ -473,11 +479,12 @@ function collectArrayLines(lines, startIndex) {
   return null;
 }
 
-function parseCodexBlock(lines) {
+function parseServerBlock(lines) {
   const replaced = new Set();
   let command = null;
   let args = null;
   let hasConflict = false;
+  let disabled = false;
   let inTripleDouble = false;
   let inTripleSingle = false;
 
@@ -514,7 +521,8 @@ function parseCodexBlock(lines) {
       continue;
     }
 
-    if (/^url\s*=/.test(trimmed)) hasConflict = true;
+    if (/^(?:["']?enabled["']?\s*=\s*false|["']?disabled["']?\s*=\s*true)$/.test(trimmed)) disabled = true;
+    if (/^url\s*=/.test(trimmed) || /^["'](?:command|args|url)["']\s*=/.test(trimmed)) hasConflict = true;
     if (/^command\s*=/.test(trimmed)) {
       const parsedCommand = parseStringAssignment(trimmed, "command");
       if (command !== null || parsedCommand === null) {
@@ -544,6 +552,7 @@ function parseCodexBlock(lines) {
     args,
     command,
     hasConflict,
+    disabled,
     replaced,
   };
 }
@@ -608,16 +617,77 @@ function isStructurallySafe(source) {
   );
 }
 
+// Grok CLI 2.0.21 resolves a colliding user key in TOML, Claude, Cursor order.
+// Never edit an unselected app or start other MCPs just to discover the source.
+function grokCompatibility(text) {
+  const enabled = { cursor: true, claude: true };
+  const seen = new Set();
+  let table = '';
+  const lines = text.split('\n');
+  for (let index = 0; index < lines.length; index++) {
+    const line = stripCommentOutsideStrings(lines[index]).trim();
+    if (!line) continue;
+    if (isTomlTableHeaderLine(line)) {
+      table = line.slice(1, -1).replace(/["'\s]/g, '');
+      if (table === 'mcp_servers.' + name && !headerPattern.test(line)) throw new Error('Unsafe Grok server table');
+      continue;
+    }
+    const equal = line.indexOf('=');
+    const value = line.slice(equal + 1).trim();
+    if (equal <= 0 || !value) throw new Error('Unsafe Grok TOML assignment');
+    if (value.startsWith('[')) {
+      const array = collectArrayLines(lines, index);
+      if (!array) throw new Error('Unsafe Grok TOML array');
+      index = array.nextIndex;
+    }
+    const key = line.slice(0, equal).replace(/["'\s]/g, '');
+    const full = table ? table + '.' + key : key;
+    if (full === 'mcp_servers' || ((table === '' || table === 'mcp_servers') &&
+        (full === 'mcp_servers.' + name || full.startsWith('mcp_servers.' + name + '.')))) {
+      throw new Error('Unsupported inline Grok MCP setting');
+    }
+    if (/^compat(?:\.(?:claude|cursor))?$/.test(full)) throw new Error('Unsupported inline Grok compatibility setting');
+    const vendor = /^compat\.(cursor|claude)\.mcps$/.exec(full)?.[1];
+    if (!vendor) continue;
+    if (seen.has(vendor) || !/^(true|false)$/.test(value)) throw new Error('Unsafe Grok compatibility setting');
+    seen.add(vendor);
+    enabled[vendor] = value === 'true';
+  }
+  return enabled;
+}
+
+function reuseGrokRegistration(home, enabled) {
+  for (const [vendor, file] of [['claude', '.claude.json'], ['cursor', '.cursor/mcp.json']]) {
+    const entry = readJson(path.join(home, file)).config.mcpServers?.[name];
+    if (entry === undefined) continue;
+    if (!enabled[vendor]) return false;
+    if (isDisabled(entry)) process.exit(4);
+    if (!configured(entry) || 'url' in entry || 'serverUrl' in entry) {
+      throw new Error('Existing ' + vendor + ' registration preserved. Check grok inspect or select that app to repair it.');
+    }
+    console.log('Grok CLI: reusing ~/' + file + ' (no second registration).');
+    return true;
+  }
+  return false;
+}
+
 const source = read(configPath);
 const text = source ?? '';
 if (!isStructurallySafe(text)) throw new Error('Unsafe TOML');
-const blocks = findAllCodexBlocks(text);
+if (grok && /"{3}|'{3}/.test(text)) throw new Error('Review multiline Grok strings manually');
+const compatibility = grok && grokCompatibility(text);
+const blocks = findServerBlocks(text);
 if (blocks.length > 1) throw new Error('Duplicate WEPPY server');
 const [block] = blocks;
-const parsed = block && parseCodexBlock(block.lines);
+const parsed = block && parseServerBlock(block.lines);
 if (parsed?.hasConflict) throw new Error('Unsafe WEPPY server');
-if (configured(parsed)) process.exit(0);
+const registrationStatus = grok && parsed?.disabled ? 4 : 0;
+if (configured(parsed)) process.exit(registrationStatus);
 if (action === 'check-codex') process.exit(1);
+if (grok && !block) {
+  if (reuseGrokRegistration(relatedPath, compatibility)) process.exit(0);
+  if (action === 'grok-prepare' && source === null) process.exit(3);
+}
 
 const fields = ['command = "npx"', 'args = ["-y", "@weppy/roblox-mcp@latest"]'];
 const newline = text.includes('\r\n') ? '\r\n' : '\n';
@@ -625,12 +695,13 @@ if (!block) {
   const separator = text.length ? newline + newline : '';
   save(configPath, source, text + separator + ['[mcp_servers.weppy-roblox-mcp]', ...fields, ''].join(newline));
 } else {
-  if (!isManagedCommand(parsed.command, parsed.args ?? undefined)) throw new Error('Custom Codex command preserved');
+  if (!isManagedCommand(parsed.command, parsed.args ?? undefined)) throw new Error(grok ? 'Custom Grok command preserved' : 'Custom Codex command preserved');
   const lines = text.split(/\r?\n/);
   for (const index of [...parsed.replaced].reverse()) lines.splice(block.start + index, 1);
   lines.splice(block.start + 1, 0, ...fields);
   save(configPath, source, lines.join(newline));
 }
+process.exitCode = registrationStatus;
 NODE
 }
 
@@ -1126,10 +1197,12 @@ fi
 # [2/3] Register MCP with AI apps
 # ═══════════════════════════════════
 step "2/3" "Register MCP with AI apps"
-printf "  Automatic registration: Claude Code, Claude Desktop, Cursor, Codex CLI/App, Gemini CLI, Antigravity / Antigravity IDE, Antigravity CLI\n"
+printf "  Automatic registration: Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI/App, Gemini CLI, Antigravity / Antigravity IDE, Antigravity CLI\n"
 
 MCP_COMMAND='npx -y @weppy/roblox-mcp@latest'
 ANTIGRAVITY_REGISTRATION_FAILED=false
+GROK_DISABLED=false
+GROK_FAILED=false
 ANTIGRAVITY_SHARED_CONFIG="$HOME/.gemini/config/mcp_config.json"
 ANTIGRAVITY_LEGACY_CLI_CONFIG="$HOME/.gemini/antigravity-cli/mcp_config.json"
 ANTIGRAVITY_CLI_COMMAND="$(resolve_optional_cli_command agy 2>/dev/null || true)"
@@ -1177,13 +1250,15 @@ elif [ "$(uname)" = "Darwin" ]; then
   NOT_DETECTED+=("Claude Desktop (config not found)")
 fi
 
-# Cursor (detect only when mcp.json or binary exists)
+# Grok Build Desktop and Cursor share one global MCP file.
 CURSOR_MCP_CONFIG="$HOME/.cursor/mcp.json"
-if [ -f "$CURSOR_MCP_CONFIG" ] || command -v cursor &>/dev/null; then
-  DETECTED_NAMES+=("Cursor")
+if [ -f "$CURSOR_MCP_CONFIG" ] || command -v cursor &>/dev/null || command -v grok-build &>/dev/null \
+   || [ -d "/Applications/Grok Build.app" ] || [ -d "$HOME/Applications/Grok Build.app" ] \
+   || [ -d "/Applications/Cursor.app" ] || [ -d "$HOME/Applications/Cursor.app" ]; then
+  DETECTED_NAMES+=("Grok Build (Cursor)")
   DETECTED_TYPES+=("cursor")
 else
-  NOT_DETECTED+=("Cursor (not found)")
+  NOT_DETECTED+=("Grok Build (Cursor) (not found)")
 fi
 
 # Codex CLI / Codex App (share the same ~/.codex/config.toml)
@@ -1239,6 +1314,19 @@ elif [ -n "$ANTIGRAVITY_CLI_COMMAND" ]; then
   DETECTED_TYPES+=("antigravity-cli")
 else
   NOT_DETECTED+=("Antigravity CLI (not found)")
+fi
+
+# Keep the existing app numbers stable by appending the CLI last.
+GROK_CONFIG="${GROK_HOME:-$HOME/.grok}/config.toml"
+GROK_COMMAND="$(resolve_optional_cli_command grok 2>/dev/null || true)"
+if [ -z "$GROK_COMMAND" ] && [ -x "${GROK_HOME:-$HOME/.grok}/bin/grok" ]; then
+  GROK_COMMAND="${GROK_HOME:-$HOME/.grok}/bin/grok"
+fi
+if [ -f "$GROK_CONFIG" ] || [ -n "$GROK_COMMAND" ]; then
+  DETECTED_NAMES+=("Grok CLI")
+  DETECTED_TYPES+=("grok-cli")
+else
+  NOT_DETECTED+=("Grok CLI (not found)")
 fi
 
 if [ ${#DETECTED_NAMES[@]} -eq 0 ]; then
@@ -1297,6 +1385,7 @@ else
       ;;
   esac
 
+  grok_cli_selected=false
   # Register selected apps
   for idx in "${SELECTED_INDICES[@]}"; do
     app_type="${DETECTED_TYPES[$idx]}"
@@ -1340,11 +1429,16 @@ else
           fail "Failed: $app_name"
         fi
         ;;
+      grok-cli) grok_cli_selected=true ;;
       cursor)
-        if add_mcp_to_config "$HOME/.cursor/mcp.json"; then
+        if weppy_config cursor "$CURSOR_MCP_CONFIG"; then
           REGISTERED_TYPES+=("$app_type")
           success "Updated: $app_name"
+        elif [ "$?" -eq 4 ]; then
+          GROK_DISABLED=true
+          warn "$app_name: WEPPY remains disabled in mcp.json."
         else
+          GROK_FAILED=true
           fail "Failed: $app_name"
         fi
         ;;
@@ -1384,6 +1478,24 @@ else
         ;;
     esac
   done
+  # Resolve Grok after all selected sources, even for a reversed selection.
+  if [ "$grok_cli_selected" = true ]; then
+    grok_status=0
+    weppy_config grok-prepare "$GROK_CONFIG" "$HOME" || grok_status=$?
+    if [ "$grok_status" -eq 3 ]; then
+      # Only a fresh user profile can go through the CLI without risking existing options.
+      if [ -n "$GROK_COMMAND" ]; then
+        "$GROK_COMMAND" mcp add weppy-roblox-mcp -- npx -y "@weppy/roblox-mcp@latest" </dev/null || warn "Checking Grok CLI config directly"
+      fi
+      grok_status=0
+      weppy_config grok "$GROK_CONFIG" "$HOME" || grok_status=$?
+    fi
+    case "$grok_status" in
+      0) REGISTERED_TYPES+=("grok-cli"); success "Grok CLI registration checked. Run grok inspect to verify the active source." ;;
+      4) GROK_DISABLED=true; warn "Grok CLI: WEPPY remains disabled. Check grok inspect." ;;
+      *) GROK_FAILED=true; fail "Failed: Grok CLI" ;;
+    esac
+  fi
 fi
 
 # ═══════════════════════════════════
@@ -1530,17 +1642,23 @@ fi
 # ═══════════════════════════════════
 # Installation summary
 # ═══════════════════════════════════
-# shellcheck disable=SC2059
+if [ "$GROK_FAILED" = true ]; then exit 1; fi
 printf "\n%s\n" "════════════════════════════════════"
-# shellcheck disable=SC2059
-printf "${BOLD}Installation complete!${NC}\n\n"
+if [ "$GROK_DISABLED" = true ]; then
+  warn "Installation finished with disabled Grok entries."
+else
+  # shellcheck disable=SC2059
+  printf "${BOLD}Installation complete!${NC}\n\n"
+fi
 # shellcheck disable=SC2059
 printf "  ${BOLD}Next steps:${NC}\n"
 printf "  1. Restart Roblox Studio\n"
 # shellcheck disable=SC2059
 printf "  2. Look for the ${BOLD}WEPPY${NC} button in the Plugins tab\n"
 printf "  3. Click Connect and start building with AI!\n\n"
-printf "  Auto registration: Claude Code, Claude Desktop, Cursor, Codex CLI/App, Gemini CLI, Antigravity / Antigravity IDE, Antigravity CLI\n\n"
+printf "  Auto registration: Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI/App, Gemini CLI, Antigravity / Antigravity IDE, Antigravity CLI\n\n"
 printf "  WEPPY AI Agent Plugin: Claude Code installs automatically; Antigravity installs only when Antigravity CLI is available; Codex installs from Plugin Directory after marketplace add.\n\n"
+if registered_app cursor; then info "Optional Grok Build skills: https://weppyai.com/en/docs/agents/cursor/"; fi
+if registered_app grok-cli; then info "Optional Grok CLI skills: https://weppyai.com/en/docs/agents/grok-cli/"; fi
 # shellcheck disable=SC2059
 printf "  ${DIM}Docs: https://weppyai.com/en/install${NC}\n\n"

@@ -58,7 +58,7 @@ At the intended camera distance, silhouettes, proportions, pose, movement, cloth
 
 An existing Roblox avatar may be the right identity; a game-specific character is another option. Do not replace user avatars or add monsters simply to make a scene look more authored. A static preview of a character is not evidence of rigging, animation, or playability.
 
-Compare allies, opponents and neutral characters at encounter distance. Keep a recognizable stance or emblem across outfit changes and make facing readable when direction matters. An affiliation mark, a grade motif, a temporary status symbol and a ground ring for selection can coexist without recoloring the entire character. Keep intentional disguises intact.
+Compare allies, opponents and neutral characters at encounter distance. Keep a recognizable stance or emblem across outfit changes and make facing readable when direction matters. For example, a team emblem, a temporary status symbol and a ground ring for selection can coexist without recoloring the entire character. Keep intentional disguises intact.
 
 ## Connect presentation without flattening it
 

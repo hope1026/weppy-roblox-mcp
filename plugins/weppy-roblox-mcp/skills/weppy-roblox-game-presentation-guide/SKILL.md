@@ -11,6 +11,8 @@ For a new game with defined play or a broad visual redesign, [give the creator a
 
 For a specific problem, keep the established art and lead with the smallest useful change and why. Skip the full pitch, new palette and style vote. Distinguish observed evidence from a proposal. Before replying, [check for competing signals](references/visual-meaning-and-hierarchy.md). Make it possible to distinguish pressing a control from confirmed success even when the action fails.
 
+For questions about what to show, even a quick opinion, [choose what the player needs to compare](references/game-ui-patterns.md#show-what-changes-the-choice). Use the states the game actually has. Keep its rules intact when only the presentation is in scope.
+
 For decisions about the core loop, progression, or economy, use the [game design guide](../weppy-roblox-game-design-guide/SKILL.md).
 
 ## Choose a useful first direction
@@ -25,7 +27,7 @@ Start from the user's request and existing project: what the player does, what t
 
 An existing game's visual language and explicit choices take priority over these suggestions. A request to align one icon calls for that adjustment, not a new art direction. Keep advice-only work advisory; creation or repair already authorizes suitable scoped implementation. A declined suggestion need not be offered again.
 
-For a new game, a useful starting point is one small scene seen through the intended camera: a character or existing avatar, a meaningful interaction, and the UI that supports it. Review these together before expanding when that helps. This is not a prerequisite for a small edit. Avoid inventing currencies, combat, rarity, inventories, or quests just to demonstrate a pattern.
+For a new game, a useful starting point is one small scene seen through the intended camera: a character or existing avatar, a meaningful interaction, and the UI that supports it. Review these together before expanding when that helps. This is not a prerequisite for a small edit. Use a pattern only when the game already has a reason for it.
 
 For a finished game, carry the creator's established asset preferences into the first scene. When no primitive-only look was chosen, compare a representative landmark and character against existing art or propose a generated concept early. Build the defining silhouette with suitable authored assets, Blender or Roblox model generation where available and authorized. Check the material read at player height: a flat cartoon cliff can still show rock strata, a dirt road grit, and a metal shutter painted seams. Keep deliberate flat colors where they fit. In the first playable HUD, apply style-matched art to the action or choice it explains. For an action with a visible effect, carry that style into its [in-game sprite or texture](../weppy-roblox-game-feel-guide/references/studio-vfx.md#give-the-effect-its-image). Show the goal change at gameplay size in ordinary play and in the boss encounter if present.
 
