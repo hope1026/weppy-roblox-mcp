@@ -6,7 +6,7 @@ Consider fit when planning or reviewing the whole game. Mention a purchase only 
 
 Follow a player who never pays through the core activity, a setback, [the first useful reward](rewards-and-economy.md) and the next goal or ending. Estimate the time and effort using stated assumptions. If players stall, inspect the obstacle before offering a way to skip it.
 
-Compare the same moment for a buyer, a non-buyer and someone playing alongside them. What does the buyer receive, when, for how long and at what cost? Could it remove a meaningful decision, change a ranking, conceal an important cue or make a friend irrelevant? A convenience upgrade can confer power when time or inventory determines the outcome. Preserve existing entitlements when proposing changes.
+Compare the same moment for a buyer, a non-buyer and someone playing alongside them. What does the buyer receive, when, for how long and at what cost? Could it remove a meaningful decision, change a ranking, conceal an important cue or make a friend irrelevant? For example, extra storage can give a competitive advantage when carrying capacity decides the outcome. Preserve existing entitlements when proposing changes.
 
 ## Handle a benefit already sold
 

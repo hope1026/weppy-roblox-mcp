@@ -18,7 +18,7 @@ Screen job and presentation are separate: gameplay HUD supports the world view; 
 
 Use the requested style, creator-supplied reference or established project UI directly. A reference offered as inspiration can inform several options. If only the game or world is defined, offer two or three suitable treatments for the **same** game button and icon before building. Describe the surface, silhouette, artwork and meaningful state in player language. Keep rules, timing and camera fixed across these looks. Show how a press differs from the confirmed result. Recommend one with a reason, ask which to use, adapt or delegate, then wait. A text comparison is sufficient. Carry a selected or explicitly delegated choice through subsequent screens. A small fix to an existing control keeps its established style.
 
-In the first playable UI, use artwork that shows what the player is choosing. Two upgrades for the same mount can share its small portrait. Give the main illustration to the difference: horns cutting a wider arc for a charge upgrade, or a pressure gauge filling for a quicker recharge. Use the game's line weight, shading and palette. Check the two choices side by side at their actual card size. Keep names, values and input on the controls so the art can support them as the state changes.
+In the first playable UI, use artwork that shows what the player is choosing. For example, two upgrades for the same mount can share its small portrait. Give the main illustration to the difference: horns cutting a wider arc for a charge upgrade, or a pressure gauge filling for a quicker recharge. Use the game's line weight, shading and palette. Check the two choices side by side at their actual card size. Keep names, values and input on the controls so the art can support them as the state changes.
 
 ### Offer a screen template with its artwork
 
@@ -126,6 +126,20 @@ If generation is unavailable and no suitable WEPPY store image fits, a few nativ
 
 A selected object's appearance, name, relevant information and action can form one focused unit. A comparison may keep baseline and change together; equipment may relate slots to the avatar; crafting may link inputs and result. Use these only when the game has those decisions. Mark sample data briefly without filling player-facing descriptions with implementation explanations.
 
+## Show what changes the choice
+
+What should players recognize at a glance? Which differences must they compare together? What consequence matters before they act? Keep identifying cues stable across views. If hiding a value forces players to open every option, bring it back to the comparison. Save repeated explanations for the selected view.
+
+For example, a casting screen can show a player's current selection with an outline and a role already taken with the actor's name. Check the two together at the smallest supported size. In a crafting game, a material picker can show each candidate's contribution. At the action, show what disappears, how much counts and any waste.
+
+### Show progress at the right precision
+
+Use the [actual progression rules](../../weppy-roblox-game-design-guide/references/rewards-and-economy.md#trace-the-next-step-at-a-limit). A discovery can be recognizable through a change in the world alone. A few distinct states may read through shape or position. For close values, keep the unit and enough precision to tell them apart. If the range is unknown, explain when the proposed treatment works and when it would hide a useful difference.
+
+Compare what players see just before and after a change. If an indicator resets, keep the lasting result recognizable after any animation. In a race, the next lap can start at zero while the best time and difference from the previous best remain visible.
+
+**Example from an equipment game.** If upgrades and rarity are separate, keep them distinct from selection. A frame might show a few stages. For many stages, use broad bands for browsing and exact numbers where players compare. If promotion resets the count, show the new grade, what carried over and what opened up. Keep the existing rules.
+
 ## Match item density to the screen's job
 
 For a bag the player repeatedly scans, use compact, consistent slots with distinct icons and a stack count or equipment mark where the game has one. Let the chosen slot reveal its name, attributes and equip or use action in one detail area. Size the grid for the supported input and representative item count. A side detail panel can become an on-selection view on narrow screens. Empty cells can explain capacity when the game tracks it. A small equipment comparison can devote more space to each item.
@@ -153,7 +167,7 @@ In an FPS-style view, consider the aim, target and normal movement sightline bef
 
 ### Make consequences clear
 
-[Separate outcome, risk, emphasis and state](visual-meaning-and-hierarchy.md#separate-the-action-from-its-appearance). Group controls where the player starts the task. Two equally important activities can both be prominent. In an upgrade view show the currency being spent, the balance and the change together. If the player is short, show the gap and a real way forward. Preserve any other values needed for comparison.
+[Separate outcome, risk, emphasis and state](visual-meaning-and-hierarchy.md#separate-the-action-from-its-appearance). Group controls where the player starts the task. Two equally important activities can both be prominent. For example, a paid upgrade can show the cost, balance and resulting change together. If the player is short, show the gap and a real way forward. Preserve any other values needed for comparison.
 
 Compare Close and Delete at touch size. A return arrow and “Keep” can sit beside “Delete copper gear” with a bin mark. For irreversible loss, make the target and consequences readable before commitment. Suggest review, cancel or undo as appropriate to the actual flow. Never promise unsupported recovery. If holding is used, consider an accessible alternative. See [Xbox guidance on destructive actions](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/115).
 
@@ -197,7 +211,7 @@ Present basic interaction feedback with the underlying state, not only at the fi
 
 ## Compose real states together
 
-Selection, input focus, hover, pressed, equipment, grade, availability and pending state have different meanings. Apply only existing states. One possible allocation is selection on an outline, equipment on a labelled badge, grade on a motif and unavailability on the action with a reason; another visual direction can allocate them differently. Color can reinforce a readable label, symbol, shape or position without carrying the meaning alone.
+Separate the state of the thing being shown from the player's selection, input focus and pending actions. Use only states present in the game. Give each a distinct cue that remains clear when they coincide. Color can reinforce a label, symbol, shape or position. For example, an inventory can show selection on an outline, equipment on a labelled badge, grade on a motif and unavailability on the action with a reason.
 
 Tabs switch content, a single-choice group selects a value, and an action executes a verb. Their grouping, shape, wording and persistent/transient states should make the role clear. Shared visuals are fine when the roles remain understandable. Hover alone does not expose an action to touch or directional focus.
 

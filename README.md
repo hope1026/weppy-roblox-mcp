@@ -1,6 +1,6 @@
 # WEPPY Roblox AI Toolkit — AI Game Development for Roblox Studio
 
-> **WEPPY Roblox AI Toolkit** is a Roblox Studio AI development product. It includes the **WEPPY MCP Server** for AI app connections and the **WEPPY Roblox Studio Plugin** for live Studio control. Claude Code, Codex, and Antigravity can also install the optional **WEPPY AI Agent Plugin** for client-native setup and workflow guidance.
+> **WEPPY Roblox AI Toolkit** is a Roblox Studio AI development product. It includes the **WEPPY MCP Server** for AI app connections and the **WEPPY Roblox Studio Plugin** for live Studio control. Claude Code, Codex, Antigravity, and Grok can also install the optional **WEPPY AI Agent Plugin** for client-native setup and workflow guidance.
 
 **Multi-Place Studio work · Generated assets to Roblox · Bidirectional sync · Automated playtest · UI Studio**
 
@@ -44,7 +44,7 @@ irm https://raw.githubusercontent.com/hope1026/weppy-roblox-mcp/main/install.ps1
 
 Then reopen your AI app and restart Roblox Studio.
 
-Automatic **WEPPY MCP Server** registration supports Claude Code, Claude Desktop, Cursor, Codex CLI/App, Gemini CLI, and Antigravity / Antigravity IDE / Antigravity CLI.
+Automatic **WEPPY MCP Server** registration supports Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI/App, Gemini CLI, and Antigravity / Antigravity IDE / Antigravity CLI.
 For Claude Code, the installer also installs the **WEPPY AI Agent Plugin**. For Codex, it adds the plugin marketplace and then asks you to install **WEPPY AI Agent Plugin** from Plugin Directory. For Antigravity, the AI agent plugin is installed only when Antigravity CLI and `agy plugin` are available; otherwise the installer preserves the direct MCP connection.
 
 ### Browser Web Install
@@ -61,7 +61,7 @@ Use this server command:
 npx -y @weppy/roblox-mcp@latest
 ```
 
-Automatic registration supports Claude Code, Claude Desktop, Cursor, Codex CLI, Codex App, Gemini CLI, and Antigravity / Antigravity IDE / Antigravity CLI.
+Automatic registration supports Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI, Codex App, Gemini CLI, and Antigravity / Antigravity IDE / Antigravity CLI.
 
 > Any MCP-compatible AI client works. The server command is `npx -y @weppy/roblox-mcp@latest`.
 
@@ -69,7 +69,7 @@ Automatic registration supports Claude Code, Claude Desktop, Cursor, Codex CLI, 
 
 ### Optional WEPPY AI Agent Plugin
 
-The **WEPPY Roblox AI Toolkit** connects to every supported AI app through the **WEPPY MCP Server**. Claude Code, Codex, and Antigravity can additionally install the **WEPPY AI Agent Plugin** for client-native setup and workflow guidance for Studio control, sync, and assets.
+The **WEPPY Roblox AI Toolkit** connects to every supported AI app through the **WEPPY MCP Server**. Claude Code, Codex, Antigravity, and Grok can additionally install the **WEPPY AI Agent Plugin** for client-native setup and workflow guidance for Studio control, sync, and assets.
 
 **Claude Code**
 
@@ -94,9 +94,16 @@ The installer reports results as installed, updated, reinstalled, repaired, fall
 
 On Windows Antigravity, CLI installation has been verified to expose skills and MCP. Windows Antigravity IDE plugin discovery is unverified because the verified environment has no plugin or skills inspection UI, so the shared MCP fallback is preserved. GitHub URLs are not passed directly to `agy plugin install`; the installer downloads the latest public release and installs from a prepared local path.
 
+**Grok Build (Cursor) and Grok CLI**
+
+The installer registers the MCP server. If the eight WEPPY guides are already available through another plugin, skip this step. Otherwise, extract the source ZIP of this repository and run `node prepare-grok-plugin.mjs` from its root. The generated folder contains the guides without a second MCP server.
+
+- [Grok Build (Cursor)](https://weppyai.com/en/docs/agents/cursor/) — If local plugin imports are allowed, copy the generated `weppy-roblox-ai-toolkit` folder into `~/.cursor/plugins/local/`, reload the editor and check **Customize → Skills**.
+- [Grok CLI](https://weppyai.com/en/docs/agents/grok-cli/) — Run `grok plugin validate ./weppy-roblox-ai-toolkit` followed by `grok plugin install ./weppy-roblox-ai-toolkit`. Check the guides with `/skills`.
+
 ## Compatibility
 
-| Claude Code | Claude Desktop | Cursor | Codex CLI | Gemini CLI | Antigravity / Antigravity IDE / Antigravity CLI | Dola Desktop |
+| Claude Code | Claude Desktop | Grok Build (Cursor) / Grok CLI | Codex CLI | Gemini CLI | Antigravity / Antigravity IDE / Antigravity CLI | Dola Desktop |
 |:-----------:|:--------------:|:------:|:---------:|:----------:|:-----------------------------:|:------------:|
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [Manual setup](https://weppyai.com/en/docs/agents/dola/) |
 
@@ -272,7 +279,7 @@ For app setup details, open the web docs hub and choose the relevant AI client g
 
 ## Privacy & Telemetry
 
-WEPPY uses Google Analytics 4 Measurement Protocol telemetry and a best-effort anonymous operations device observation to understand product usage, reliability, platform coverage, and feature adoption. Telemetry can be disabled by setting `ENABLE_TELEMETRY=false` or `ENABLE_TELEMETRY=0` in the MCP server environment.
+WEPPY uses Google Analytics 4 Measurement Protocol telemetry to understand product usage, reliability, platform coverage, and feature adoption. Telemetry can be disabled by setting `ENABLE_TELEMETRY=false` or `ENABLE_TELEMETRY=0` in the MCP server environment.
 
 WEPPY does not collect your name, email address, raw license key, local file paths, script source, or Roblox project contents through telemetry.
 
@@ -286,8 +293,11 @@ Install from the web install page to register the **WEPPY MCP Server** and insta
 ### How do I use Codex CLI with Roblox Studio?
 Install the **WEPPY Roblox Studio Plugin**, then add the **WEPPY MCP Server** config to Codex CLI. You can also add the Codex plugin marketplace and install **WEPPY AI Agent Plugin** from Plugin Directory.
 
-### Does Roblox MCP work with Cursor?
-Yes. Any MCP-compatible AI client works.
+### Does Roblox MCP work with Cursor and Grok CLI?
+
+[Grok Build (Cursor)](https://weppyai.com/en/docs/agents/cursor/) uses `~/.cursor/mcp.json`. [Grok CLI](https://weppyai.com/en/docs/agents/grok-cli/) can import that entry or the one in `~/.claude.json`. Run `grok inspect` in your project before adding anything. The CLI prefers `~/.grok/config.toml` over imports, and a matching project TOML entry overrides the user entry. Check the connection with `grok mcp doctor weppy-roblox-mcp`.
+
+Grok Build Desktop can identify itself as `cursor-vscode`. In the WEPPY Dashboard, **Grok Build (Cursor)** shows the MCP client version separately from the WEPPY MCP Adapter version. To check the desktop app version, use the app’s About menu.
 
 ### Can AI build Roblox games with this?
 Yes. AI can create instances, write scripts, generate terrain, set up lighting, insert assets, configure physics, and more - all inside a live Roblox Studio session. It goes beyond code generation to executable actions.

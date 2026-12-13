@@ -2,7 +2,7 @@
 
 > WEPPY Roblox AI Toolkit is a Roblox Studio AI development product. It includes
 > the WEPPY MCP Server for AI app connections and the WEPPY Roblox Studio Plugin
-> for live Studio control. Claude Code, Codex, and Antigravity can also install
+> for live Studio control. Claude Code, Codex, Antigravity, and Grok can also install
 > the optional WEPPY AI Agent Plugin.
 
 ## What it does
@@ -23,7 +23,7 @@ terrain, and more — inside a live Studio session.
 - Multi-place support (up to 5 places simultaneously)
 - Roblox Explorer VSCode extension for browsing Studio hierarchy
 - Image assets: register an existing PNG or JPG, or use an AI app that can create one, before Roblox Open Cloud upload
-- Works with Claude Code, Claude Desktop, Cursor, Codex CLI, Codex App, Gemini CLI, Antigravity / Antigravity IDE / Antigravity CLI; Dola Desktop uses manual local STDIO Custom Connector setup
+- Works with Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI, Codex App, Gemini CLI, Antigravity / Antigravity IDE / Antigravity CLI; Dola Desktop uses manual local STDIO Custom Connector setup
 
 ## Sync policy and safety
 
@@ -121,9 +121,15 @@ If automated install fails, use the app-specific manual guides from the docs.
 
 Dola Desktop uses manual setup with Dola's Pro mode and Local computer. Follow the [Dola setup guide](https://weppyai.com/en/docs/agents/dola/). The one-line installer and GitHub marketplace plugin do not configure it.
 
+## Grok Build (Cursor) and Grok CLI
+
+[Grok Build (Cursor)](https://weppyai.com/en/docs/agents/cursor/) uses `~/.cursor/mcp.json`. [Grok CLI](https://weppyai.com/en/docs/agents/grok-cli/) can import that entry or the one in `~/.claude.json`. Run `grok inspect` in your project before adding anything. The CLI prefers `~/.grok/config.toml` over imports, and a matching project TOML entry overrides the user entry. Check the connection with `grok mcp doctor weppy-roblox-mcp`.
+
+Grok setup registers MCP only. If WEPPY skills are missing, run `node prepare-grok-plugin.mjs` from the extracted public repository. The new `weppy-roblox-ai-toolkit` folder contains the eight guides without another server definition. For the CLI, run `grok plugin validate ./weppy-roblox-ai-toolkit` then `grok plugin install ./weppy-roblox-ai-toolkit`. For the desktop editor, copy the folder into `~/.cursor/plugins/local/` where local imports are allowed. Keep only one copy of the guides.
+
 ## Optional WEPPY AI Agent Plugin
 
-Claude Code, Codex, and Antigravity can additionally install the WEPPY AI Agent Plugin (`weppy-roblox-ai-toolkit`) for client-native setup and workflow guidance. Other supported AI apps connect through the WEPPY MCP Server.
+Claude Code, Codex, Antigravity, and Grok can additionally install the WEPPY AI Agent Plugin (`weppy-roblox-ai-toolkit`) for client-native setup and workflow guidance. Other supported AI apps connect through the WEPPY MCP Server.
 
 Claude Code:
 

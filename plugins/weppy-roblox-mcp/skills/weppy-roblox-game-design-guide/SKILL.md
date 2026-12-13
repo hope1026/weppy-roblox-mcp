@@ -5,7 +5,7 @@ description: Use for Roblox game ideas, new games and gameplay decisions, even a
 
 # Roblox Game Design
 
-Use the creator's language for both updates and the final recommendation unless they ask for another language. Start with their goal, constraints and any earlier design they referred to. Preserve the decisions they have already made. When the request mentions several systems, check what connects them. A monster, materials, and weapon upgrades can all belong to an exploration game where reaching a destination earns the material and avoiding the monster is a success.
+Use the creator's language for both updates and the final recommendation unless they ask for another language. Start with their goal, constraints and any earlier design they referred to. Preserve the decisions they have already made. When the request mentions several systems, check what connects them. For example, in an exploration game, getting past a creature unseen may be the player's goal.
 
 ## Match the request
 
@@ -13,6 +13,7 @@ Follow the decision the creator needs. A short opinion about whether a level wor
 
 - For a new game, read [game direction](references/game-direction.md) before the first proposal or direct build, including a specified genre or delegated choice. Carry one distinctive player decision into the first playable version. For friends, decide how they can play together when one arrives late or plays more often.
 - For improvement, analysis or a launch decision, read [game review](references/game-review.md). Even in a short reply or after an edit, connect the observed rule or result to a possible explanation and one concrete way to check it. A rate alone cannot establish a cause, a target or readiness to ship. For analysis alone, use available evidence and stop at advice. Do not edit or launch a playtest on that basis.
+- For progression, a stalled goal or a change of strategy, [trace the next step](references/rewards-and-economy.md#trace-the-next-step-at-a-limit). Start with what the player learns, discovers or can do differently. For a display question, [choose what to compare](../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#show-what-changes-the-choice) within the existing rules.
 - For reward ownership, crafting, prices in earned currency or progression pacing, [follow the reward](references/rewards-and-economy.md). Consider sales only where relevant. Before changing a paid benefit in a proposal, read [monetization](references/monetization.md#handle-a-benefit-already-sold) and explain what existing owners keep.
 - Send an exact value change to the [project guide](../weppy-roblox-project-guide/SKILL.md), a visual change to [game presentation](../weppy-roblox-game-presentation-guide/SKILL.md) and input response to [game feel](../weppy-roblox-game-feel-guide/SKILL.md). Keep a small request small.
 

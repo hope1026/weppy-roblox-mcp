@@ -2,27 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.22.3] - 2026-12-13
 
+### Features
 
+- **UI advice for the choices players make** — Ask your AI assistant what to show at a glance and what to keep visible after an action. For example, a lap timer can restart while players still see their new best time and how much they improved.
+- **Progression that fits your game** — The WEPPY AI Agent Plugin now helps you trace where players get stuck and what they can try next. It can suggest ways to show mastery, discovery or teamwork in games without levels or upgrades.
+- **Grok Build and Grok CLI support** — The installer can register the MCP server for Grok Build (Cursor) and Grok CLI. You can also add the eight WEPPY guides and identify connected Grok clients in the Dashboard.
 
+### Bug Fixes
 
+- **Antigravity setup** — The installer handles empty settings files and reports when registration fails.
 
+### Stability
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- **Fewer background requests** — The MCP server no longer sends a separate device-counting request on startup. Your analytics preferences and license settings stay the same.
 
 ## [2.22.2] - 2026-12-13
 

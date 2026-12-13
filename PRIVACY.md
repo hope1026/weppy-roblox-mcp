@@ -4,7 +4,7 @@ WEPPY uses privacy-conscious telemetry to understand product usage, reliability,
 
 ## Telemetry Providers
 
-The MCP server sends product telemetry through Google Analytics 4 Measurement Protocol. It also sends a best-effort anonymous device observation to WEPPY operations so the dashboard can compare GA4 MCP new-user counts with server-observed MCP device counts.
+The MCP server sends product telemetry through Google Analytics 4 Measurement Protocol.
 
 ## Telemetry Opt-Out
 
@@ -41,7 +41,6 @@ Telemetry can include:
 - Sync semantic scope in `sync_scope` (`scriptSource`, `properties`, `structure`, or `serviceProperties`) and active direction in `sync_direction` (`forward`, `reverse`, or `bidirectional`)
 - Approximate region derived by Google Analytics
 - Pseudonymous random device ID used to recognize repeat usage from the same local installation
-- A SHA-256-derived device observation key for server-side aggregate counting
 
 Command categories describe which WEPPY feature was used. They do not include your prompt text, script source, file path, or Roblox object path. License tier labels do not include the raw license key.
 
@@ -70,7 +69,7 @@ Telemetry diagnostics intentionally use broad categories instead of raw user con
 
 WEPPY creates a random local device identifier for telemetry deduplication and aggregate usage reporting. This identifier is pseudonymous and is not your name, email address, Roblox account, or license key.
 
-For server-observed device counts, the MCP server sends only a SHA-256-derived key created from that local random identifier. WEPPY operations stores a server-HMACed value, not the raw local identifier or raw derived key.
+When telemetry is enabled, GA4 receives this identifier as `client_id` and the first 32 hexadecimal characters of its SHA-256 hash as `user_id`. The release version also uses the local identifier for license device checks, even when telemetry is disabled.
 
 WEPPY does not register `device_key` as a GA4 custom dimension.
 
