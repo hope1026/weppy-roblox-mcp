@@ -226,7 +226,8 @@ function object(value) {
 
 function readJson(file) {
   const source = read(file);
-  const config = source === null ? {} : JSON.parse(source.replace(/^\uFEFF/, ''));
+  const blankAntigravity = action === 'antigravity' && !source?.trim();
+  const config = source === null || blankAntigravity ? {} : JSON.parse(source.replace(/^\uFEFF/, ''));
   if (!object(config) || (config.mcpServers !== undefined && !object(config.mcpServers))) {
     throw new Error('Invalid MCP configuration');
   }
@@ -1151,6 +1152,7 @@ Write-Host "  Automatic registration: Claude Code, Claude Desktop, Cursor, Codex
 $detectedNames = @()
 $detectedTypes = @()
 $registeredTypes = @()
+$antigravityRegistrationFailed = $false
 $notDetected = @()
 $antigravitySharedConfig = Join-Path $env:USERPROFILE '.gemini\config\mcp_config.json'
 $antigravityLegacyCliConfig = Join-Path $env:USERPROFILE '.gemini\antigravity-cli\mcp_config.json'
@@ -1385,7 +1387,12 @@ else {
             }
         }
         catch {
-            Write-Fail "Failed: $appName ($_)"
+            if ($appType -in @('antigravity', 'antigravity-cli')) {
+                Write-AntigravityStatus 'failed' "Cannot register $appName in the shared MCP config"
+                $antigravityRegistrationFailed = $true
+            } else {
+                Write-Fail "Failed: $appName ($_)"
+            }
         }
     }
 }
@@ -1393,6 +1400,7 @@ else {
 # ═══════════════════════════════════
 # [3/3] Setup WEPPY AI Agent Plugin
 # ═══════════════════════════════════
+if ($antigravityRegistrationFailed) { Abort-Install 'Antigravity MCP registration failed' }
 Write-Step "3/3" "Setup WEPPY AI Agent Plugin"
 
 if ($env:WEPPY_SKIP_AI_AGENT_PLUGIN -eq '1') {
