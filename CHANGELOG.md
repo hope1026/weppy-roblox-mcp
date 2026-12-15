@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.22.4] - 2026-12-15
+
+### Bug Fixes
+
+- **Guest sign-in on slower connections** — Guest sign-in now waits up to 10 seconds for a response. If the connection drops, trying again can resume the same sign-in. Canceling or signing out stops the pending request.
+- **Expired guest sessions** — When the server confirms your guest session has expired, the app waits for you to sign in again before starting a new guest session.
+
 ## [2.22.3] - 2026-12-13
 
 ### Features
