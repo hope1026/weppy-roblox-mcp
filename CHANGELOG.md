@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.22.5] - 2026-12-15
+
+### ⚠️ BREAKING CHANGES
+
+- **Pro access on older installations** — If your saved license session is no longer supported, open **License** in the Dashboard and sign in with the account linked to your purchase or enter your original license key. Your purchase and projects are unchanged. Current sessions continue to refresh automatically.
+
 ## [2.22.4] - 2026-12-15
 
 ### Bug Fixes
