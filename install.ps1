@@ -132,6 +132,44 @@ function Resolve-OptionalCliCommand($commandName) {
     return $null
 }
 
+function Install-CodexPlugin($cli, $configPath) {
+    $id = 'weppy-roblox-ai-toolkit@hope1026-roblox-mcp'
+    $guide = 'https://weppyai.com/en/docs/agents/codex-app/'
+    if (-not $cli) {
+        Write-Warn "Codex CLI not found. MCP remains registered. See $guide"
+        return
+    }
+    try {
+        Invoke-WeppyConfig plugin-codex $configPath
+        if ($LASTEXITCODE -eq 4) {
+            Write-Info 'WEPPY AI Agent Plugin for Codex remains disabled'
+            return
+        }
+        if ($LASTEXITCODE -ne 0) { throw 'Could not check Codex plugin settings' }
+        & $cli plugin marketplace add hope1026/weppy-roblox-mcp
+        if ($LASTEXITCODE -ne 0) { throw 'Could not add Codex marketplace' }
+        Write-Ok 'Codex marketplace ready'
+        $json = & $cli plugin list --marketplace hope1026-roblox-mcp --json
+        if ($LASTEXITCODE -ne 0) { throw 'Could not list Codex plugins' }
+        $inventory = ($json -join "`n") | ConvertFrom-Json
+        if ($inventory.installed -isnot [array]) { throw 'Unknown Codex plugin list format' }
+        $existing = $inventory.installed | Where-Object { $_.pluginId -eq $id }
+        if ($existing) {
+            if ($existing.enabled -eq $true) {
+                Write-Ok 'WEPPY AI Agent Plugin for Codex already installed'
+            } else {
+                Write-Info 'WEPPY AI Agent Plugin for Codex remains disabled'
+            }
+            return
+        }
+        & $cli plugin add $id
+        if ($LASTEXITCODE -ne 0) { throw 'Could not add Codex plugin' }
+        Write-Ok 'WEPPY AI Agent Plugin for Codex installed. Restart Codex.'
+    } catch {
+        Write-Warn "Codex plugin setup incomplete. MCP remains registered. Restart Codex and install WEPPY AI Agent Plugin from Plugin Directory. See $guide"
+    }
+}
+
 function Invoke-AiAgentPluginCommand($commandPath, [string[]]$arguments, $stderrPath) {
     try {
         & $commandPath @arguments 2> $stderrPath
@@ -381,7 +419,7 @@ function isTomlTableHeaderLine(line) {
   return /^\[\[.*\]\]$/.test(normalized) || /^\[.*\]$/.test(normalized);
 }
 
-function findServerBlocks(source) {
+function findServerBlocks(source, pattern = headerPattern) {
   const lines = source.split("\n");
   const blocks = [];
   let activeLines = null;
@@ -393,7 +431,7 @@ function findServerBlocks(source) {
 
   for (const [index, line] of lines.entries()) {
     const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
-    const isServerHeader = isHeaderCandidate && headerPattern.test(line);
+    const isServerHeader = isHeaderCandidate && pattern.test(line);
 
     if (isServerHeader) {
       if (activeLines !== null) {
@@ -735,6 +773,11 @@ const source = read(configPath);
 const text = source ?? '';
 if (!isStructurallySafe(text)) throw new Error('Unsafe TOML');
 if (grok && /"{3}|'{3}/.test(text)) throw new Error('Review multiline Grok strings manually');
+if (action === 'plugin-codex') {
+  const plugin = /^\s*\[\s*["']?plugins["']?\s*\.\s*(["'])weppy-roblox-ai-toolkit@hope1026-roblox-mcp\1\s*\]\s*(?:#.*)?$/;
+  const disabled = findServerBlocks(text, plugin).some(block => parseServerBlock(block.lines).disabled);
+  process.exit(disabled ? 4 : 0);
+}
 const compatibility = grok && grokCompatibility(text);
 const blocks = findServerBlocks(text);
 if (blocks.length > 1) throw new Error('Duplicate WEPPY server');
@@ -1295,7 +1338,7 @@ else {
     $notDetected += "Grok Build (Cursor) (not found)"
 }
 
-$codexConfig = Join-Path $env:USERPROFILE '.codex\config.toml'
+$codexConfig = if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'config.toml' } else { Join-Path $env:USERPROFILE '.codex\config.toml' }
 $codexConfigured = Test-CodexConfigConfigured $codexConfig
 $codexCliCommand = Resolve-OptionalCliCommand 'codex'
 
@@ -1570,23 +1613,9 @@ else {
         Write-Warn "WEPPY AI Agent Plugin for Claude Code skipped (app not registered or claude CLI not found)"
     }
 
-    if ($codexCliCommand -and $registeredTypes -contains 'codex-cli') {
+    if ($registeredTypes -contains 'codex-cli') {
         $aiAgentPluginAny = $true
-        $codexMarketplaceStderr = Join-Path ([System.IO.Path]::GetTempPath()) ("weppy-codex-plugin-marketplace-{0}.err" -f ([System.Guid]::NewGuid().ToString("N")))
-        $codexMarketplaceExit = Invoke-AiAgentPluginCommand $codexCliCommand @('plugin', 'marketplace', 'add', 'hope1026/weppy-roblox-mcp') $codexMarketplaceStderr
-
-        if ($codexMarketplaceExit -eq 0 -or (Test-AiAgentPluginAlreadyReady $codexMarketplaceStderr)) {
-            Write-Ok "Codex marketplace ready"
-            Write-Host "    Restart Codex, open Plugin Directory, then install WEPPY AI Agent Plugin."
-        }
-        else {
-            Write-Warn "Codex marketplace setup skipped or failed (non-blocking)"
-            Write-AiAgentPluginStderr $codexMarketplaceStderr
-        }
-        Remove-Item $codexMarketplaceStderr -ErrorAction SilentlyContinue
-    }
-    else {
-        Write-Warn "WEPPY AI Agent Plugin for Codex skipped (app not registered or codex CLI not found)"
+        Install-CodexPlugin $codexCliCommand $codexConfig
     }
 
     $antigravitySelected = $registeredTypes -contains 'antigravity'
@@ -1654,7 +1683,7 @@ Write-Host "  3. Click Connect and start building with AI!"
 Write-Host ""
 Write-Host "  Auto registration: Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI/App, Gemini CLI, Antigravity / Antigravity IDE, Antigravity CLI"
 Write-Host ""
-Write-Host "  WEPPY AI Agent Plugin: Claude Code installs automatically; Antigravity installs only when Antigravity CLI is available; Codex installs from Plugin Directory after marketplace add."
+Write-Host "  WEPPY AI Agent Plugin: Claude Code installs automatically; Antigravity installs only when Antigravity CLI is available; Codex automatic setup requires a CLI with plugin list and plugin add."
 Write-Host ""
 if ($registeredTypes -contains 'cursor') { Write-Info 'Optional Grok Build skills: https://weppyai.com/en/docs/agents/cursor/' }
 if ($registeredTypes -contains 'grok-cli') { Write-Info 'Optional Grok CLI skills: https://weppyai.com/en/docs/agents/grok-cli/' }

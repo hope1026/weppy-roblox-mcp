@@ -321,7 +321,7 @@ function isTomlTableHeaderLine(line) {
   return /^\[\[.*\]\]$/.test(normalized) || /^\[.*\]$/.test(normalized);
 }
 
-function findServerBlocks(source) {
+function findServerBlocks(source, pattern = headerPattern) {
   const lines = source.split("\n");
   const blocks = [];
   let activeLines = null;
@@ -333,7 +333,7 @@ function findServerBlocks(source) {
 
   for (const [index, line] of lines.entries()) {
     const isHeaderCandidate = !state.inTripleDouble && !state.inTripleSingle && isTomlTableHeaderLine(line);
-    const isServerHeader = isHeaderCandidate && headerPattern.test(line);
+    const isServerHeader = isHeaderCandidate && pattern.test(line);
 
     if (isServerHeader) {
       if (activeLines !== null) {
@@ -675,6 +675,11 @@ const source = read(configPath);
 const text = source ?? '';
 if (!isStructurallySafe(text)) throw new Error('Unsafe TOML');
 if (grok && /"{3}|'{3}/.test(text)) throw new Error('Review multiline Grok strings manually');
+if (action === 'plugin-codex') {
+  const plugin = /^\s*\[\s*["']?plugins["']?\s*\.\s*(["'])weppy-roblox-ai-toolkit@hope1026-roblox-mcp\1\s*\]\s*(?:#.*)?$/;
+  const disabled = findServerBlocks(text, plugin).some(block => parseServerBlock(block.lines).disabled);
+  process.exit(disabled ? 4 : 0);
+}
 const compatibility = grok && grokCompatibility(text);
 const blocks = findServerBlocks(text);
 if (blocks.length > 1) throw new Error('Duplicate WEPPY server');
@@ -1262,7 +1267,7 @@ else
 fi
 
 # Codex CLI / Codex App (share the same ~/.codex/config.toml)
-CODEX_CONFIG="$HOME/.codex/config.toml"
+CODEX_CONFIG="${CODEX_HOME:-$HOME/.codex}/config.toml"
 CODEX_CLI_COMMAND="$(resolve_optional_cli_command codex 2>/dev/null || true)"
 if is_codex_config_configured "$CODEX_CONFIG"; then
   DETECTED_NAMES+=("Codex CLI/App (configured)")
@@ -1504,6 +1509,47 @@ fi
 if [ "$ANTIGRAVITY_REGISTRATION_FAILED" = true ]; then exit 1; fi
 step "3/3" "Setup WEPPY AI Agent Plugin"
 
+setup_codex_plugin() {
+  local cli="$1" id="weppy-roblox-ai-toolkit@hope1026-roblox-mcp" state
+  if [ -z "$cli" ]; then
+    warn "Codex CLI not found. MCP remains registered. See https://weppyai.com/en/docs/agents/codex-app/"
+    return
+  fi
+  local status=0
+  weppy_config plugin-codex "$CODEX_CONFIG" || status=$?
+  if [ "$status" = 4 ]; then
+    info "WEPPY AI Agent Plugin for Codex remains disabled"
+    return
+  elif [ "$status" != 0 ]; then
+    warn "Could not check Codex plugin settings. MCP remains registered."
+    return
+  fi
+  if ! "$cli" plugin marketplace add hope1026/weppy-roblox-mcp </dev/null; then
+    warn "Codex marketplace setup failed. MCP remains registered. See https://weppyai.com/en/docs/agents/codex-app/"
+    return
+  fi
+  success "Codex marketplace ready"
+  if state=$("$cli" plugin list --marketplace hope1026-roblox-mcp --json </dev/null | node -e '
+    let installed;
+    try { installed = JSON.parse(require("fs").readFileSync(0, "utf8")).installed; }
+    catch { process.exit(1); }
+    if (!Array.isArray(installed)) process.exit(1);
+    const item = installed.find(p => p.pluginId === process.argv[1]);
+    console.log(!item ? "missing" : item.enabled === true ? "enabled" : "disabled");
+  ' "$id"); then
+    case "$state" in
+      enabled) success "WEPPY AI Agent Plugin for Codex already installed"; return ;;
+      disabled) info "WEPPY AI Agent Plugin for Codex remains disabled"; return ;;
+      missing)
+        if "$cli" plugin add "$id" </dev/null; then
+          success "WEPPY AI Agent Plugin for Codex installed. Restart Codex."
+          return
+        fi ;;
+    esac
+  fi
+  warn "Codex plugin setup incomplete. MCP remains registered. Restart Codex and install WEPPY AI Agent Plugin from Plugin Directory."
+}
+
 registered_app() {
   local registered
   for registered in "${REGISTERED_TYPES[@]:-}"; do
@@ -1544,21 +1590,9 @@ else
     warn "WEPPY AI Agent Plugin for Claude Code skipped (app not registered or claude CLI not found)"
   fi
 
-  if registered_app codex-cli && [ -n "${CODEX_CLI_COMMAND:-}" ]; then
+  if registered_app codex-cli; then
     ai_agent_plugin_any=true
-    codex_marketplace_stderr=$(mktemp "${TMPDIR:-/tmp}/weppy-codex-plugin-marketplace-XXXXXX.err" 2>/dev/null || echo "${HOME}/weppy-codex-plugin-marketplace.err")
-    codex_marketplace_exit=0
-    "$CODEX_CLI_COMMAND" plugin marketplace add hope1026/weppy-roblox-mcp 2>"$codex_marketplace_stderr" || codex_marketplace_exit=$?
-    if [ "$codex_marketplace_exit" -eq 0 ] || is_already_ai_agent_plugin_result "$codex_marketplace_stderr"; then
-      success "Codex marketplace ready"
-      printf "    Restart Codex, open Plugin Directory, then install WEPPY AI Agent Plugin.\n"
-    else
-      warn "Codex marketplace setup skipped or failed (non-blocking)"
-      sed 's/^/    /' "$codex_marketplace_stderr" || true
-    fi
-    rm -f "$codex_marketplace_stderr"
-  else
-    warn "WEPPY AI Agent Plugin for Codex skipped (app not registered or codex CLI not found)"
+    setup_codex_plugin "$CODEX_CLI_COMMAND"
   fi
 
   antigravity_detected=false
@@ -1657,7 +1691,7 @@ printf "  1. Restart Roblox Studio\n"
 printf "  2. Look for the ${BOLD}WEPPY${NC} button in the Plugins tab\n"
 printf "  3. Click Connect and start building with AI!\n\n"
 printf "  Auto registration: Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI/App, Gemini CLI, Antigravity / Antigravity IDE, Antigravity CLI\n\n"
-printf "  WEPPY AI Agent Plugin: Claude Code installs automatically; Antigravity installs only when Antigravity CLI is available; Codex installs from Plugin Directory after marketplace add.\n\n"
+printf "  WEPPY AI Agent Plugin: Claude Code installs automatically; Antigravity installs only when Antigravity CLI is available; Codex automatic setup requires a CLI with plugin list and plugin add.\n\n"
 if registered_app cursor; then info "Optional Grok Build skills: https://weppyai.com/en/docs/agents/cursor/"; fi
 if registered_app grok-cli; then info "Optional Grok CLI skills: https://weppyai.com/en/docs/agents/grok-cli/"; fi
 # shellcheck disable=SC2059

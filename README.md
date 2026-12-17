@@ -45,7 +45,7 @@ irm https://raw.githubusercontent.com/hope1026/weppy-roblox-mcp/main/install.ps1
 Then reopen your AI app and restart Roblox Studio.
 
 Automatic **WEPPY MCP Server** registration supports Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI/App, Gemini CLI, and Antigravity / Antigravity IDE / Antigravity CLI.
-For Claude Code, the installer also installs the **WEPPY AI Agent Plugin**. For Codex, it adds the plugin marketplace and then asks you to install **WEPPY AI Agent Plugin** from Plugin Directory. For Antigravity, the AI agent plugin is installed only when Antigravity CLI and `agy plugin` are available; otherwise the installer preserves the direct MCP connection.
+For Claude Code, the installer also installs the **WEPPY AI Agent Plugin**. For Codex, it registers MCP first, then uses the Codex CLI to add the marketplace and automatically install **WEPPY AI Agent Plugin**. Existing installations are skipped and disabled plugins stay off. For Antigravity, the AI agent plugin is installed only when Antigravity CLI and `agy plugin` are available; otherwise the installer preserves the direct MCP connection.
 
 ### Browser Web Install
 
@@ -82,9 +82,10 @@ claude plugin install weppy-roblox-ai-toolkit@hope1026-roblox-mcp --scope user
 
 ```bash
 codex plugin marketplace add hope1026/weppy-roblox-mcp
+codex plugin add weppy-roblox-ai-toolkit@hope1026-roblox-mcp
 ```
 
-After adding the Codex marketplace, restart Codex, open Plugin Directory, and install **WEPPY AI Agent Plugin**.
+The one-line installer tries these steps automatically after registering MCP for Codex. Restart Codex after installation. If the CLI is missing, outdated or fails, the MCP registration stays in place. Use Plugin Directory to install WEPPY AI Agent Plugin manually. Browser setup only registers MCP.
 
 **Antigravity**
 
@@ -291,7 +292,7 @@ See [PRIVACY.md](PRIVACY.md) for the full telemetry notice.
 Install from the web install page to register the **WEPPY MCP Server** and install the **WEPPY Roblox Studio Plugin**. You can also add the **WEPPY AI Agent Plugin** for Claude Code with the commands above. Its MCP command remains `npx -y @weppy/roblox-mcp@latest`.
 
 ### How do I use Codex CLI with Roblox Studio?
-Install the **WEPPY Roblox Studio Plugin**, then add the **WEPPY MCP Server** config to Codex CLI. You can also add the Codex plugin marketplace and install **WEPPY AI Agent Plugin** from Plugin Directory.
+Select Codex in the one-line installer. It registers **WEPPY MCP Server** and tries to install **WEPPY AI Agent Plugin** through the Codex CLI. Restart Codex and connect the **WEPPY Roblox Studio Plugin**.
 
 ### Does Roblox MCP work with Cursor and Grok CLI?
 
