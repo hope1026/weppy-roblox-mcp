@@ -375,7 +375,11 @@ jobs:
             printf '%s\n' "${4:-}" > "$HOME/.codex/weppy-marketplace-added"
             exit 0
           fi
-          # Other subcommands (list/remove) are no-ops for the CI stub.
+          if [ "$1 $2" = "plugin list" ]; then
+            echo '{"installed":[]}'
+          elif [ "$1 $2" = "plugin add" ]; then
+            echo "$3" > "$HOME/.codex/weppy-plugin-installed"
+          fi
           exit 0
           EOF
           sudo chmod +x /usr/local/bin/codex
@@ -784,7 +788,8 @@ jobs:
             ls -la "$HOME/.codex" || true
             exit 1
           fi
-          echo "✓ Codex marketplace add called"
+          grep -Fxq 'weppy-roblox-ai-toolkit@hope1026-roblox-mcp' "$HOME/.codex/weppy-plugin-installed"
+          echo "✓ Codex plugin add called"
 
       - name: Verify — MCP server responds to initialize + tools/list
         env:
@@ -875,6 +880,10 @@ jobs:
             const codexDir = path.join(home, '.codex');
             fs.mkdirSync(codexDir, { recursive: true });
             fs.writeFileSync(path.join(codexDir, 'weppy-marketplace-added'), args[3] || '');
+          } else if (args[0] === 'plugin' && args[1] === 'list') {
+            console.log('{"installed":[]}');
+          } else if (args[0] === 'plugin' && args[1] === 'add') {
+            fs.writeFileSync(path.join(process.env.USERPROFILE, '.codex', 'weppy-plugin-installed'), args[2] || '');
           }
           process.exit(0);
           '@
@@ -1321,7 +1330,11 @@ jobs:
             Get-ChildItem (Join-Path $env:USERPROFILE '.codex') -Force
             exit 1
           }
-          Write-Host "✓ Codex marketplace add called"
+          $pluginMarker = Join-Path $env:USERPROFILE '.codex\weppy-plugin-installed'
+          if ((Get-Content $pluginMarker -Raw).Trim() -ne 'weppy-roblox-ai-toolkit@hope1026-roblox-mcp') {
+            throw 'Codex plugin add was not called with the expected plugin'
+          }
+          Write-Host "✓ Codex plugin add called"
 
       - name: Verify — MCP server responds to initialize + tools/list
         shell: pwsh
