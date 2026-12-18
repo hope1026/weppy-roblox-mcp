@@ -3833,7 +3833,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
 
 ### `manage_studio.test_session_start`
 
-Start a structured Play-default test session. Optional Play screenshots and video are saved with the Dashboard result using the best available supported capture path.
+Start a structured Play-default test session. For call_test_adapter, use target.role and optional args.adapterSource outside args.arguments. Client calls require Play and client-1. Run supports server methods that do not require a player. Optional Play screenshots and video are saved with the Dashboard result using the best available supported capture path.
 
 - Tier: `pro`
 - Route: `internal`
@@ -3942,7 +3942,7 @@ Create, update, delete, or explicitly copy a Place-scoped local Playtest value p
 
 ### `manage_studio.playtest_adapter_plan`
 
-Preview an external Test Adapter definition with role, entries, hash, diff and usages. No game scripts are created. Only remove_legacy can remove a separately verified Studio installation. Prefer direct bindings when available.
+Preview a Studio-only registration with role, source, hash, diff and usages. New registrations default to external. Explicitly select a development Studio target, adapterRole and adapterSource=luau to generate a watch or control ModuleScript. Exclude development modules from game releases. remove_legacy only removes a reviewed server module.
 
 - Tier: `pro`
 - Route: `internal`
@@ -3950,14 +3950,15 @@ Preview an external Test Adapter definition with role, entries, hash, diff and u
 - Param aliases: none
 - Required params:
   - `adapterOperation` - "create" | "update" | "remove_entry" | "remove_adapter" | "remove_legacy" - Reviewed managed adapter operation. Used by: playtest_adapter_plan.
-  - `adapterId` - string - Stable external Test Adapter ID. Used by: playtest_adapter_plan.
+  - `adapterId` - string - Test Adapter ID for registration, or verified manifest name for source lookup. Used by: playtest_adapter_plan, playtest_source_open.
 - Optional params:
-  - `adapterRegistrationId` - string - Stable Dashboard entry ID. Used by create, update, and remove_entry adapter plans.
+  - `adapterRegistrationId` - string - Stable Dashboard entry ID. Used by create, update, remove_entry adapter plans and playtest_source_open.
   - `adapterRegistrationLabel` - string - User-facing adapter value label. Used by create and update adapter plans.
   - `adapterRegistrationGroup` - string - Dashboard group for the adapter value. Used by create and update adapter plans.
   - `adapterRegistrationKind` - "watch" | "control" | "action" - Reviewed local watch, reversible control, or explicit Action. Used by create and update adapter plans.
-  - `adapterRole` - "server" | "client" - Test Agent that owns the external registration. Defaults to server.
-  - `adapterActionKind` - "enter_owned_region" | "show_local_ui" - Fixed executor for action registrations. Enter the current Studio test player’s owned region on the server or show an existing PlayerGui element on the client.
+  - `adapterRole` - "server" | "client" - Test Agent role. Existing requests default to server. Select explicitly when creating a development Luau module.
+  - `adapterSource` - "luau" | "external" - Use luau for a project ModuleScript or external for a local definition. Creation defaults to external. For lookup, update or removal, choose when ambiguous. Used by: playtest_adapter_plan, playtest_source_open.
+  - `adapterActionKind` - "enter_owned_region" | "show_local_ui" - Fixed executor for external action registrations. Enter the current Studio test player’s owned region on the server or show an existing PlayerGui element on the client.
   - `adapterActionPath` - StructuredPath - Existing PlayerGui path for show_local_ui only.
   - `adapterLegacyReviewed` - boolean - Only for remove_legacy after separately reviewing ownership and all legacy dependencies. Does not bypass any ownership or hash check.
   - `adapterValueType` - "string" | "number" | "boolean" | "enum" - JSON-compatible adapter value type. Used by create and update adapter plans.
@@ -3968,7 +3969,7 @@ Preview an external Test Adapter definition with role, entries, hash, diff and u
   - `adapterStudioOnly` - boolean - Studio-only enforcement is mandatory. False requests are rejected.
   - `adapterConstraints` - object - Optional numeric editor constraints. Used by create and update adapter plans.
   - `adapterEnumValues` - array<unknown> - Allowed enum values. Used by create and update adapter plans.
-  - `productionExclusionStrategy` - "rojo" | "private_test_place" - Optional reference for auditing an existing legacy installation. New definitions always remain outside game files. Used by: playtest_adapter_plan.
+  - `productionExclusionStrategy` - "rojo" | "private_test_place" - Optional publishing note for excluding development Luau from the game release. External definitions stay outside game files. Used by: playtest_adapter_plan.
   - `productionExclusionReference` - string - Optional production project file or configured test Place reference for the exclusion strategy. Used by: playtest_adapter_plan.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -3992,17 +3993,18 @@ Apply one unexpired reviewed managed Test Adapter plan only when the target, def
 
 ### `manage_studio.playtest_source_open`
 
-Open a verified legacy Studio locator or report that an external adapter definition has no Studio source.
+Open a verified server or client project ModuleScript in Edit without executing it. External definitions have no Studio file. Ambiguous or stale locators require source verification.
 
 - Tier: `basic`
 - Route: `internal`
 - Execution mode: `readonly`
 - Param aliases: none
 - Required params:
-  - `adapterId` - string - Stable external Test Adapter ID. Used by: playtest_adapter_plan.
-  - `adapterRegistrationId` - string - Stable Dashboard entry ID. Used by create, update, and remove_entry adapter plans.
+  - `adapterId` - string - Test Adapter ID for registration, or verified manifest name for source lookup. Used by: playtest_adapter_plan, playtest_source_open.
+  - `adapterRegistrationId` - string - Stable Dashboard entry ID. Used by create, update, remove_entry adapter plans and playtest_source_open.
 - Optional params:
-  - `adapterRole` - "server" | "client" - Test Agent that owns the external registration. Defaults to server.
+  - `adapterRole` - "server" | "client" - Test Agent role. Existing requests default to server. Select explicitly when creating a development Luau module.
+  - `adapterSource` - "luau" | "external" - Use luau for a project ModuleScript or external for a local definition. Creation defaults to external. For lookup, update or removal, choose when ambiguous. Used by: playtest_adapter_plan, playtest_source_open.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.

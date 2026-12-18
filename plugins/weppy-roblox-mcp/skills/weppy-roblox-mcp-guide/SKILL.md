@@ -1,6 +1,6 @@
 ---
 name: weppy-roblox-mcp-guide
-description: Use for Roblox QA, bug reproduction and fixes, regression tests, reviewing playtest evidence and release risks, including offline checks. Also use for Studio control, MCP actions, multiple Studio targets, UI Studio, playtests, logs, Roblox chat and player-written text visible to others.
+description: Use for Roblox QA, bug reproduction and fixes, regression tests, reviewing playtest evidence and release risks, including offline checks. Also use for Studio control, MCP actions, multiple Studio targets, UI Studio, playtests, server and client Test Adapters, logs, Roblox chat and player-written text visible to others.
 ---
 
 # WEPPY Roblox MCP Guide
@@ -20,7 +20,7 @@ For a new game or advice about whether the gameplay works, [match the design req
 3. When creating, editing, or reviewing player-to-player chat or player-written text visible to others, read `references/chat-and-player-text.md` before designing or changing the feature.
 4. Choose the narrowest MCP action that matches the request. Read `references/mcp-actions.md` for exact action names, params, tier, route, and aliases.
 5. For UI work, consult `references/ui-studio.md` for optional planning/review and authorized creation/repair. Briefs and visual review are design aids, not approval gates. Keep observed facts, official platform guidance, and AI recommendations distinct. For world, character, and UI presentation choices, consider the available `weppy-roblox-game-presentation-guide`.
-6. For play mode, test scripts, logs, or dashboard reports, use `references/playtest.md`.
+6. For play mode, test scripts, logs or Dashboard reports, read [Playtest](references/playtest.md). For a game-specific test, check [project Luau and external Test Adapters](references/playtest.md#project-luau-and-external-test-adapters) before creating or changing an adapter. When preparing a release, [check the actual publication file](references/playtest.md#before-publishing).
 7. Prefer purpose-built tools over `execute_luau`. Use arbitrary Luau only when no typed action covers the request.
 8. After mutating Studio, verify with a readback action, preview/check, logs, or playtest output depending on the workflow.
 
