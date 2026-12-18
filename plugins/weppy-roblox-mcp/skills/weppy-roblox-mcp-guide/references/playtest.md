@@ -19,9 +19,9 @@ Use [QA direction](qa-direction.md) to choose the question and the evidence need
 - `manage_studio.playtest_prepare`: inspect the current Place scope, profiles, persisted catalog, capabilities, and next actions without opening a lease.
 - `manage_studio.playtest_binding_candidates`: read actual direct candidates from the Edit selection or a bounded Play runtime path.
 - `manage_studio.playtest_profile_save`: create, update, delete, or explicitly copy a Place-scoped profile with optimistic revision checks.
-- `manage_studio.playtest_source_open`: open a source locator from the current verified catalog in Explorer and Script Editor.
-- `manage_studio.playtest_adapter_plan` / `playtest_adapter_apply`: preview and apply owned Test Adapter source with hash, diff, usage, backup, and rollback checks.
-- `manage_studio.run_test`: use the legacy `executionKind="raw_luau"` path as an explicit advanced diagnostic opt-in.
+- `manage_studio.playtest_source_open`: check the verified registration location. An external definition has no game script to select in Explorer.
+- `manage_studio.playtest_adapter_plan` / `playtest_adapter_apply`: preview and apply an external Test Adapter definition. Review the target, role, diff, hash, known uses, and backup first.
+- `manage_studio.run_test`: Raw Luau is unavailable because the legacy runner would write to the Edit place. Use a structured session.
 
 ## Locale Test Environment
 
@@ -35,9 +35,17 @@ Player Emulator settings and the in-experience language are separate capabilitie
 
 The stable plugin does not use private Player Emulator services or CoreGui input automation. When no public profile provider or opted-in language adapter is available, set operations return structured `test_profile_manual_required` or `experience_language_manual_required` failures. Do not treat requested values as applied values.
 
-`manage_studio.play_start`, `manage_studio.test_session_start`, and `manage_studio.run_test` accept an optional `testProfile` patch and `restoreAfterTest`. Profile application must succeed before play starts. With restoration enabled, the selected Studio target's snapshot is restored on success, error, timeout, or cancellation. Use `manage_studio.play_status` to inspect `activeTestProfileResult` and `lastTestProfileResult` for a manually started play session.
+`manage_studio.play_start` and `manage_studio.test_session_start` accept an optional `testProfile` patch and `restoreAfterTest`. Profile application must succeed before play starts. With restoration enabled, the selected Studio target's snapshot is restored on success, error, timeout, or cancellation. Use `manage_studio.play_status` to inspect `activeTestProfileResult` and `lastTestProfileResult` for a manually started play session.
 
 Read `mcp-actions.md` for exact params and tiers.
+
+## Test in the selected Studio
+
+Use the current Place for a normal F5 check. For an isolated copy, choose a local Place file and confirm the source version and the specific Studio window. An exported file can be older than unsaved edits. Sync is optional. Never send test-copy changes back to the original or share a writable mirror. Two unpublished Places can both have `placeId=0`. Pin the exact `clientId`, including during readback and Stop.
+
+The Play widget uses the Edit plugin’s existing Bridge connection. **Connection** distinguishes the Bridge link from the Play agents. On Basic and Pro, open **Test** in Edit to create or rename a profile, select it, and save local defaults. Use **Manage profile** next to the profile picker for profile changes. To add a Watch, select one object in Explorer, choose **+ Add** in the **Watch** section, select the field and role, then confirm with **Add Watch**. Use **Remove** in that section to remove a watch. Register a unique path. If the selection changes, check the new candidates before saving. Edit reads direct values. Check player state and adapters in Play. **Overview** shows up to three observations with pinned entries first.
+
+**Test** and **Dashboard → Playtest → Test Values** share one active profile per session. Basic users can switch profiles and watch current values during manual Play and Run. Pro adds automatic application of saved defaults at the start of a new session, live changes, reset, and Action execution from buttons and shortcuts. Saving a default changes only the local profile. Switching profiles preserves existing runtime changes. Read the latest state before making changes after reconnecting. If an Action outcome is unknown, verify its effect before requesting another run.
 
 ## Test Values and Watch Values
 
@@ -47,29 +55,29 @@ Use **Add value** and start with **Studio selection**. Choose a real Attribute, 
 
 Each control keeps three values distinct: **Current value** is the latest runtime observation, **Input value** is the pending edit, and **Default value** is stored in the profile for later use. Applying an input changes the current Play; saving a default changes the profile. Neither action performs the other one. Manual apply is the default. **Apply changes automatically** is optional and applies only after a valid edit is committed, rather than after every keystroke. **Apply defaults when Play starts** is a separate option for new manual Play sessions. Both options are off until the user enables them.
 
-Value changes are available while Studio reports Running or Paused and become successful only after runtime readback. Edit, Disconnected, Basic, and runtime setup states lock the inputs and show the reason beside the controls. Read-only observations remain visible, including the last observed value when the live value becomes stale or unavailable.
+Dashboard runtime controls are available on Pro while Studio reports Running or Paused. Verify each change through runtime readback. During Edit, disconnection or setup, and on Basic, these controls show why a runtime change is unavailable. Read-only observations remain visible, including the last observed value when the live value becomes stale or unavailable.
 
 Prefer direct bindings to an Attribute, `ValueBase.Value`, or an explicitly supported writable property. A direct binding is applied only after the fixed server or client Test Agent registers. Each Pro transaction validates every requested value, snapshots the original state, writes the values, reads them back, and commits only when all readbacks match. A failure restores the applied prefix in reverse order. Reset, timeout, cancellation, disconnect, and Studio Play ending run cleanup; values disappear naturally when the Play DataModel is disposed. Closing the Dashboard observation does not stop Studio Play.
 
-Every active direct control also becomes a Watch Value. Additional read-only watches can show runtime state that is not visible in the game UI. Direct watches use Roblox change signals instead of periodic polling. The Dashboard distinguishes a fresh current value from a stale or unavailable last observation after a disconnect, sequence gap, or read failure.
+Every active direct control also becomes a Watch Value. Additional read-only watches can show runtime state that is not visible in the game UI. Direct watches in Play use Roblox change signals. The Dashboard distinguishes a fresh current value from a stale or unavailable last observation after a disconnect, sequence gap, or read failure.
 
-Direct bindings do not run before game scripts and cannot prove that code which cached a value at startup changed its behavior. If the game needs a domain operation or internal state access, use a reviewed Project Test Adapter method. Add optional Dashboard entry metadata to expose a stable ID, label, group, value type, a `read_only` reader, and, for controls, a `reversible_fixture` writer. The writer must register cleanup. Adapter reads poll no faster than once per second and remain bounded. Catalog discovery validates metadata without executing the methods, and profiles never carry adapter source or arbitrary Luau.
+## External Test Adapters
 
-Removing a value from a profile removes only that profile reference. Remove the Dashboard entry from its Test Adapter to remove the registration everywhere. Removing an entire adapter can also break automated test scenarios that call its methods, so review known references first.
+A runtime change cannot prove that startup-cached game logic changed. Check the behavior separately. Prefer direct bindings. When you need a reviewed game API or a supported Action, use `playtest_adapter_plan` to review an external definition and `playtest_adapter_apply` with the unexpired plan token and matching source hash. Stop first. The definition stays outside the game. No operation accepts arbitrary script source. Studio-only checks are mandatory. Never disable them or add a test Script, RemoteEvent, key listener, or module to the Edit tree.
 
-For managed code, call `playtest_adapter_plan` first. It accepts a structured server ModuleScript path plus explicit getter, optional setter, and dot/colon calling convention; it does not accept arbitrary Luau source. `adapterStudioOnly` defaults to `true`, which generates a `RunService:IsStudio()` check before the adapter accesses game code. Set it to `false` only when the user explicitly asks to omit that check; the plan then returns a production warning. Review `sourcePath`, local mapping status, current and proposed SHA-256, diff, known profile usages, dynamic-reference coverage, cleanup, and any optional production exclusion reference. Apply only the returned unexpired token with its exact source hash. User-edited or unowned source is never overwritten automatically.
-
-Project Test Adapters are Luau ModuleScripts that expose internal game state for testing. WEPPY-managed adapters are Studio-only by default and live under `ServerStorage`, which is server-only and not replicated to clients. Because their methods check `RunService:IsStudio()` before accessing game code, guarded managed adapters may remain when publishing directly from Studio. This guard prevents live execution; it does not physically remove source. If policy requires source omission, Rojo can omit `ServerStorage.WeppyTestAdapters` from the production tree or add it to `globIgnorePaths`.
+- Choose `adapterRole` explicitly. Server getters and setters can target an existing ModuleScript under ReplicatedStorage, ServerStorage, or ServerScriptService. A client module must be in ReplicatedStorage. Supply the exact module path, read method, dot or colon style, and a setter only for a control. Review the actual method’s side effects before registration. Watch reads are bounded. Reversible writes require confirmed readback and cleanup.
+- An `action` registration uses a fixed operation. Client `show_local_ui` opens an existing PlayerGui target. Server `enter_owned_region` requires a single verified player with a ready disposable profile and a matching owned workshop entrance. It uses the normal entrance so game code handles combat and settlement. These operations do not grant general access to arbitrary game functions.
+- After registration, start a fresh Play and check the role and entries in the verified catalog. Run only provides server targets. A virtual key event does not prove that a physical shortcut works. Use the button if the current client cannot receive the key, or the action needs input or confirmation.
+- Removing a profile entry only removes that reference. `remove_adapter` removes the external definition for the selected role. `remove_legacy` is a separate, explicitly reviewed operation for a verified prior installation. Check dependencies, ownership and backup first. If a script is modified, ambiguous, or unverified, preserve it.
 
 ## Before Publishing
 
 Open **Before publishing** from the Playtest page header for guidance. Basic and Pro can use **Check assets** with a selected Studio Place in Edit mode, or call `system_info.publish_asset_check`. It reports references in that Place. Follow the [asset publishing workflow](../../weppy-roblox-assets-guide/references/generated-assets.md#check-assets-before-publishing) for local art and runtime checks.
 
 - Include normal game assets, scripts, and intended game defaults. Registering an existing Attribute or property does not make its owning object test-only.
-- Guarded WEPPY-managed adapters may remain under `ServerStorage.WeppyTestAdapters` for direct Studio publishing. Review adapters created with `adapterStudioOnly=false`, user-written adapters whose guard WEPPY cannot verify, test-only objects, debug UI, test Remotes, and hooks added inside normal game modules. Removing a value from a profile does not remove its adapter source.
-- Rojo is optional. Publish directly from Studio when guarded managed adapters are the only test source you intend to keep. If an artifact must be physically omitted, preserve the development original and remove it from a separate Studio deployment copy, or configure the Rojo production tree or `globIgnorePaths` to exclude it and inspect the actual output.
-- Studio Stop discards Play/Run Instance changes. Adapter source created in Edit remains. Profile defaults and test reports stay in WEPPY's local storage; saving a profile default does not change the game's production default.
-- Check the published behavior and confirm the actual Publish target. A normal game module must not depend on a guarded or excluded Test Adapter in live servers.
+- Verify two separate outcomes. The saved Place and the actual deployment inputs must contain no test-only code or objects, and public servers and clients must not run test operations. Check the original and any local copy. A Studio guard alone cannot prove file exclusion.
+- Review previous installations under `ServerStorage.WeppyTestAdapters`, custom debug tools, test Remotes and any test hooks inside game code. Do not automatically load or delete a legacy module. Keep the original intact when reviewing an isolated deployment copy. For Rojo projects, verify the mapped build output as well.
+- Studio Stop discards Play/Run Instance changes. It does not remove existing Edit scripts. Saving test defaults in WEPPY does not change production defaults. Confirm the Publish target and verify that the game works without WEPPY. The publishing guide and asset check do not certify the deployment.
 - Review game code that writes DataStore or external services. Studio Stop does not undo external writes. Places in the same Experience can share DataStore, so a private test Place alone does not isolate production data; use a separate test Experience or a deliberately separate data scope.
 
 ## Structured Test Session
@@ -125,11 +133,9 @@ Use a fresh test profile or isolated test state and verify three routes for a gu
 
 Report the routes actually observed. A successful scripted traversal verifies behavior. To assess whether the cue makes sense to a first-time player, watch someone try it without directions.
 
-## Legacy Raw Luau Runner
+## Legacy Raw Luau reports
 
-`manage_studio.run_test` requires `script` and represents the Raw Luau explicit advanced diagnostic opt-in. Optional fields include `mode`, `test_name`, `timeout`, `testProfile`, `restoreAfterTest`, `contextId`, `contextSummary`, and `replayMetadata`.
-
-The runner wraps the user script, emits `[WEPPY_TEST]` log signals, collects `manage_logs` output, stops playtest during cleanup, and stores report artifacts under the active place test directory.
+Older reports remain readable. The current `manage_studio.run_test` request is rejected before profile changes or execution because both legacy paths would install scripts in Edit. If you see `raw_luau_edit_write_forbidden`, express the check as a `test_session_start` scenario. Never retry via an older client or generate a game script to bypass the restriction.
 
 ## Screenshots and Video
 

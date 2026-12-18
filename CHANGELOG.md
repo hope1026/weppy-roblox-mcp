@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.23.0] - 2026-12-18
+
+### ⚠️ BREAKING CHANGES
+
+- **Use structured playtests instead of Raw Luau** — WEPPY blocks the old runner before it can add a test script to your Edit Place. Existing reports remain readable. Update the MCP server and Studio plugin together, restart Studio, and use a structured test for new runs.
+- **Review older test adapters before publishing** — New test definitions stay outside the game. Existing adapter scripts in your Place are not removed automatically. Check their dependencies and back up the Place before removing any legacy code.
+
+### Features
+
+- **Watch values from Studio** — Open the Test tab in Edit, create a profile and pick a property, attribute or value from Explorer. Basic and Pro users can see live values in the plugin and Dashboard during Play. Switch profiles without restarting, or pin values to keep up to three in Overview.
+- **Change values and trigger actions in Play with Pro** — Apply saved defaults on the next Play, adjust a value as you test, or run a prepared action with a button or shortcut. Reset all restores reversible value changes. It cannot undo rewards, saved data or external requests.
+- **Test on a local copy** — Create a separate test Place from an exported Roblox file in Dashboard → Playtest. The original file stays intact and Sync is optional.
+- **Easier Codex setup** — The one-line installer registers MCP and tries to install the WEPPY AI Agent Plugin through the Codex CLI. It leaves disabled plugins off and preserves the MCP connection if the plugin needs manual installation.
+
+### Documentation
+
+- **Combat movement guidance** — Updated AI guides help improve movement and hit feedback while keeping optional mechanics separate from the requested changes.
+
 ## [2.22.5] - 2026-12-15
 
 ### ⚠️ BREAKING CHANGES

@@ -17,6 +17,8 @@ Follow the decision the creator needs. A short opinion about whether a level wor
 - For reward ownership, crafting, prices in earned currency or progression pacing, [follow the reward](references/rewards-and-economy.md). Consider sales only where relevant. Before changing a paid benefit in a proposal, read [monetization](references/monetization.md#handle-a-benefit-already-sold) and explain what existing owners keep.
 - Send an exact value change to the [project guide](../weppy-roblox-project-guide/SKILL.md), a visual change to [game presentation](../weppy-roblox-game-presentation-guide/SKILL.md) and input response to [game feel](../weppy-roblox-game-feel-guide/SKILL.md). Keep a small request small.
 
+For combat decisions, [choose the attack rhythm](references/playable-loops.md#attack-rhythm) from the intended player decision. Genre alone never requires a combo.
+
 ## Choose the game before building
 
 When a creator asks to make a new game and leaves the kind of play open, the first reply is a choice. Offer two short concepts with different player decisions. Pair each with a concrete graphic style the creator can picture, keeping any art preferences they already gave. Recommend one, explain why, and ask which direction they would like to choose, combine, change or leave to you. End the turn there and wait for their reply before opening a Place, writing game files or changing Studio.

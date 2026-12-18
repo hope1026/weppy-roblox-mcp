@@ -2962,7 +2962,8 @@ Check the current WEPPY session without creating a guest. If profile or enrollme
 - Execution mode: `readonly`
 - Param aliases: none
 - Required params: none
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.login_start`
 
@@ -2977,6 +2978,7 @@ Start sign-in without choosing a provider and open the verified URL once in the 
   - `provider` - "google" | "roblox" - Optional compatibility hint. Omit for login_start so the user chooses Google or Roblox on the WEPPY website.
   - `locale` - string - locale
   - `openBrowser` - boolean - For login_start only: open the verified sign-in URL in the default browser (default true). Set false for manual or headless use.
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.login_finish`
 
@@ -2987,7 +2989,8 @@ Check the current sign-in attempt. While pending, wait at least two seconds and 
 - Execution mode: `mutating`
 - Param aliases: none
 - Required params: none
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.login_cancel`
 
@@ -2998,7 +3001,8 @@ login cancel
 - Execution mode: `mutating`
 - Param aliases: none
 - Required params: none
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.sign_out`
 
@@ -3009,7 +3013,8 @@ sign out
 - Execution mode: `mutating`
 - Param aliases: none
 - Required params: none
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.list`
 
@@ -3028,6 +3033,7 @@ list
   - `state` - string - state
   - `sort` - string - sort
   - `language` - string - language
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.detail`
 
@@ -3042,6 +3048,7 @@ detail
   - `postId` - string - postId
 - Optional params:
   - `language` - string - language
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.own_posts`
 
@@ -3053,7 +3060,8 @@ List owned post summaries. Use get_draft to read full content and current revisi
 - Param aliases: none
 - Required params:
   - `board` - "game" | "tips" | "feedback" | "notices" | "benefit" - board
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.get_draft`
 
@@ -3066,7 +3074,8 @@ get draft
 - Required params:
   - `board` - "game" | "tips" | "feedback" | "notices" | "benefit" - board
   - `postId` - string - postId
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.game_preview`
 
@@ -3078,7 +3087,8 @@ Verify a candidate public Roblox game URL and retrieve game details and image ca
 - Param aliases: none
 - Required params:
   - `gameUrl` - string - Public Roblox /games/{PlaceId} URL, inferred from known conversation or read-only Studio context when possible. Ask the user only if the target or public link cannot be confirmed. A positive PlaceId alone does not prove public access.
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.image_import`
 
@@ -3091,7 +3101,8 @@ image import
 - Required params:
   - `commandId` - string - commandId
   - `candidateId` - string - candidateId
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.image_upload`
 
@@ -3104,7 +3115,8 @@ image upload
 - Required params:
   - `commandId` - string - commandId
   - `filePath` - string - filePath
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.draft_create`
 
@@ -3128,6 +3140,7 @@ Save a private draft and return its command reference. Use get_draft with target
   - `attachmentIds` - array<string> - Reviewed issue attachment IDs. Omit to preserve existing links; [] removes links. Feedback posts only.
   - `clearSupport` - boolean - Explicitly remove structured issue metadata. Feedback only; cannot combine with support. Omit to preserve metadata.
   - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.draft_update`
 
@@ -3152,6 +3165,7 @@ draft update
   - `attachmentIds` - array<string> - Reviewed issue attachment IDs. Omit to preserve existing links; [] removes links. Feedback posts only.
   - `clearSupport` - boolean - Explicitly remove structured issue metadata. Feedback only; cannot combine with support. Omit to preserve metadata.
   - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.publish`
 
@@ -3177,6 +3191,7 @@ Publish the reviewed draft on explicit user request. For games, quote first and 
   - `clearSupport` - boolean - Explicitly remove structured issue metadata. Feedback only; cannot combine with support. Omit to preserve metadata.
   - `sourceLanguage` - string - sourceLanguage
   - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.quote`
 
@@ -3189,7 +3204,8 @@ quote
 - Required params:
   - `postId` - string - postId
   - `quoteAction` - "publish" | "promote" - quoteAction
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.promote`
 
@@ -3206,6 +3222,7 @@ Bump a game post using the current quote and revision after confirming any Spark
   - `expectedCost` - integer - expectedCost
 - Optional params:
   - `expectedEvent` - object - Event ID and revision from the current quote. Omit when the quote has no event; the server receives explicit null.
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.delete`
 
@@ -3220,7 +3237,8 @@ delete
   - `commandId` - string - commandId
   - `postId` - string - postId
   - `revision` - integer - revision
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.comments`
 
@@ -3236,6 +3254,7 @@ comments
 - Optional params:
   - `cursor` - integer - cursor
   - `limit` - integer - limit
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.comment_create`
 
@@ -3250,7 +3269,8 @@ Post the user-reviewed comment or reply using their actual experience and curren
   - `commandId` - string - commandId
   - `postId` - string - postId
   - `body` - string - body
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.comment_reply`
 
@@ -3268,6 +3288,7 @@ Post the user-reviewed comment or reply using their actual experience and curren
   - `parentId` - string - parentId
 - Optional params:
   - `replyToId` - string - replyToId
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.comment_edit`
 
@@ -3283,7 +3304,8 @@ comment edit
   - `commentId` - string - commentId
   - `revision` - integer - revision
   - `body` - string - body
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.comment_delete`
 
@@ -3298,7 +3320,8 @@ comment delete
   - `commandId` - string - commandId
   - `commentId` - string - commentId
   - `revision` - integer - revision
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.play`
 
@@ -3311,7 +3334,8 @@ Start explicitly requested Play participation and return the validated game URL 
 - Required params:
   - `postId` - string - postId
   - `commandId` - string - commandId
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.reward_eligibility`
 
@@ -3323,7 +3347,8 @@ reward eligibility
 - Param aliases: none
 - Required params:
   - `postId` - string - postId
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.activity`
 
@@ -3335,7 +3360,8 @@ activity
 - Param aliases: none
 - Required params:
   - `activityKind` - "me" | "ledger" - activityKind
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.receipt`
 
@@ -3348,7 +3374,8 @@ receipt
 - Required params:
   - `board` - "game" | "tips" | "feedback" | "notices" | "benefit" - board
   - `commandId` - string - commandId
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.support_context`
 
@@ -3359,7 +3386,8 @@ Read observed local environment and AI/Studio candidates without remote login or
 - Execution mode: `readonly`
 - Param aliases: none
 - Required params: none
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.attachment_upload`
 
@@ -3372,7 +3400,8 @@ Upload user-reviewed issue PNG/JPG (4MiB) or ZIP (10MiB). Private until linked t
 - Required params:
   - `commandId` - string - commandId
   - `filePath` - string - filePath
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.attachment_list`
 
@@ -3385,7 +3414,8 @@ Read permitted attachment metadata for a feedback post.
 - Required params:
   - `board` - "game" | "tips" | "feedback" | "notices" | "benefit" - board
   - `postId` - string - postId
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.attachment_delete`
 
@@ -3398,11 +3428,12 @@ Delete owned unlinked attachment. Remove linked files with post revision and att
 - Required params:
   - `attachmentId` - string - Issue attachment ID returned by attachment_upload.
   - `commandId` - string - commandId
-- Optional params: none
+- Optional params:
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.diagnostics_prepare`
 
-Prepare a local diagnostics ZIP only when needed to investigate a product issue. No remote sign-in, upload or publication. Review logs/project context before sharing; upload permission alone does not authorize publication. Optional locale only; collection paths are fixed.
+Prepare a local diagnostics ZIP only when needed to investigate a product issue. No remote sign-in, upload or publication. Review logs/project context before sharing. Upload permission alone does not authorize publication. Locale is optional. Collection paths are fixed.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3411,6 +3442,7 @@ Prepare a local diagnostics ZIP only when needed to investigate a product issue.
 - Required params: none
 - Optional params:
   - `locale` - string - locale
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.reward_guide`
 
@@ -3424,6 +3456,7 @@ Guide Share Link creation without signing in or changing the game. Omit issuance
 - Optional params:
   - `issuanceMethod` - "creator_dashboard" | "developer_menu" - Choose this only after asking the developer. Omit to show both methods, even if a developer menu already exists.
   - `locale` - string - locale
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.reward_preview`
 
@@ -3450,6 +3483,7 @@ Preview an unpublished reward post with its current server Spark cost, deletion 
   - `sourceLanguage` - string - sourceLanguage
   - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
   - `locale` - string - locale
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ### `manage_community.reward_publish`
 
@@ -3478,6 +3512,7 @@ Publish the identical reviewed reward on explicit user request, with the same co
   - `sourceLanguage` - string - sourceLanguage
   - `translations` - object - Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title and body. For rewards, supply title and benefits, with optional conditions and codeLocation. Pass only reviewed languages. For game draft edits, include any saved translations that should be retained if replacing this object.
   - `locale` - string - locale
+  - `flowId` - string - Optional UUID v4 from the Dashboard AI prompt. Reuse only across manage_community calls for that one submission. Do not invent one or include it in content. Grants no permissions.
 
 ## Tool: `manage_documents`
 
@@ -3907,29 +3942,33 @@ Create, update, delete, or explicitly copy a Place-scoped local Playtest value p
 
 ### `manage_studio.playtest_adapter_plan`
 
-Preview a managed Test Adapter create, update, entry removal, or adapter removal with a default Studio-only runtime guard, source hash, diff, usages, Luau validation, and optional production exclusion reference. adapterStudioOnly defaults to true and false is only for an explicit user request to omit the IsStudio check. Direct value candidates should use playtest_profile_save instead.
+Preview an external Test Adapter definition with role, entries, hash, diff and usages. No game scripts are created. Only remove_legacy can remove a separately verified Studio installation. Prefer direct bindings when available.
 
 - Tier: `pro`
 - Route: `internal`
 - Execution mode: `readonly`
 - Param aliases: none
 - Required params:
-  - `adapterOperation` - "create" | "update" | "remove_entry" | "remove_adapter" - Reviewed managed adapter operation. Used by: playtest_adapter_plan.
-  - `adapterId` - string - Stable managed Test Adapter ID and ModuleScript name. Used by: playtest_adapter_plan.
+  - `adapterOperation` - "create" | "update" | "remove_entry" | "remove_adapter" | "remove_legacy" - Reviewed managed adapter operation. Used by: playtest_adapter_plan.
+  - `adapterId` - string - Stable external Test Adapter ID. Used by: playtest_adapter_plan.
 - Optional params:
   - `adapterRegistrationId` - string - Stable Dashboard entry ID. Used by create, update, and remove_entry adapter plans.
   - `adapterRegistrationLabel` - string - User-facing adapter value label. Used by create and update adapter plans.
   - `adapterRegistrationGroup` - string - Dashboard group for the adapter value. Used by create and update adapter plans.
-  - `adapterRegistrationKind` - "watch" | "control" - Observation or reversible control intent. Used by create and update adapter plans.
+  - `adapterRegistrationKind` - "watch" | "control" | "action" - Reviewed local watch, reversible control, or explicit Action. Used by create and update adapter plans.
+  - `adapterRole` - "server" | "client" - Test Agent that owns the external registration. Defaults to server.
+  - `adapterActionKind` - "enter_owned_region" | "show_local_ui" - Fixed executor for action registrations. Enter the current Studio test player’s owned region on the server or show an existing PlayerGui element on the client.
+  - `adapterActionPath` - StructuredPath - Existing PlayerGui path for show_local_ui only.
+  - `adapterLegacyReviewed` - boolean - Only for remove_legacy after separately reviewing ownership and all legacy dependencies. Does not bypass any ownership or hash check.
   - `adapterValueType` - "string" | "number" | "boolean" | "enum" - JSON-compatible adapter value type. Used by create and update adapter plans.
-  - `adapterModulePath` - StructuredPath - Existing server-visible ModuleScript that owns the internal value. Used by create and update adapter plans.
+  - `adapterModulePath` - StructuredPath - Existing role-visible game ModuleScript that owns the internal value. Used by create and update adapter plans.
   - `adapterReadMethod` - string - Existing module getter name. Used by create and update adapter plans.
   - `adapterWriteMethod` - string - Existing module setter name for a reversible control. Used by create and update adapter plans.
   - `adapterMethodStyle` - "dot" | "colon" - Explicit dot or colon calling convention for the existing module API. Used by create and update adapter plans.
-  - `adapterStudioOnly` - boolean - Keep the managed Test Adapter unavailable outside Roblox Studio. Defaults to true and may be false only when the user explicitly asks to omit the RunService:IsStudio() check. Used by create and update adapter plans.
+  - `adapterStudioOnly` - boolean - Studio-only enforcement is mandatory. False requests are rejected.
   - `adapterConstraints` - object - Optional numeric editor constraints. Used by create and update adapter plans.
   - `adapterEnumValues` - array<unknown> - Allowed enum values. Used by create and update adapter plans.
-  - `productionExclusionStrategy` - "rojo" | "private_test_place" - Optional artifact-hygiene strategy for excluding the adapter source even when studioOnly protection is enabled. Used by: playtest_adapter_plan.
+  - `productionExclusionStrategy` - "rojo" | "private_test_place" - Optional reference for auditing an existing legacy installation. New definitions always remain outside game files. Used by: playtest_adapter_plan.
   - `productionExclusionReference` - string - Optional production project file or configured test Place reference for the exclusion strategy. Used by: playtest_adapter_plan.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -3937,7 +3976,7 @@ Preview a managed Test Adapter create, update, entry removal, or adapter removal
 
 ### `manage_studio.playtest_adapter_apply`
 
-Apply one unexpired reviewed managed Test Adapter plan only when the target, source hash, ownership, usages, active lease, and Luau validation still match.
+Apply one unexpired reviewed managed Test Adapter plan only when the target, definition hash, ownership, usages, and Studio state still match.
 
 - Tier: `pro`
 - Route: `internal`
@@ -3946,20 +3985,24 @@ Apply one unexpired reviewed managed Test Adapter plan only when the target, sou
 - Required params:
   - `planToken` - string - Unexpired reviewed adapter plan token. Used by: playtest_adapter_apply.
   - `expectedSourceHash` - string - Reviewed current source SHA-256 or absent sentinel. Used by: playtest_adapter_apply.
-- Optional params: none
+- Optional params:
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
 ### `manage_studio.playtest_source_open`
 
-Open the current catalog-verified Test Adapter ModuleScript in Explorer and Script Editor without changing source or routing.
+Open a verified legacy Studio locator or report that an external adapter definition has no Studio source.
 
 - Tier: `basic`
 - Route: `internal`
 - Execution mode: `readonly`
 - Param aliases: none
 - Required params:
-  - `adapterId` - string - Stable managed Test Adapter ID and ModuleScript name. Used by: playtest_adapter_plan.
+  - `adapterId` - string - Stable external Test Adapter ID. Used by: playtest_adapter_plan.
   - `adapterRegistrationId` - string - Stable Dashboard entry ID. Used by create, update, and remove_entry adapter plans.
 - Optional params:
+  - `adapterRole` - "server" | "client" - Test Agent that owns the external registration. Defaults to server.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
@@ -4111,14 +4154,14 @@ Request cancellation and bounded teardown for a structured test session.
 
 ### `manage_studio.run_test`
 
-Legacy explicit opt-in executionKind="raw_luau" runner. Do not select it for ordinary structured test requests.
+Legacy raw_luau diagnostic. Unavailable where the runner would inject Edit scripts. Use structured test_session_start.
 
 - Tier: `pro`
 - Route: `internal`
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params:
-  - `script` - string - Luau test body for the explicit legacy opt-in executionKind="raw_luau" path. It is injected into ServerScriptService.__MCP_TestRunner. Used by: run_test only.
+  - `script` - string - Luau test body for the explicit legacy opt-in executionKind="raw_luau" path. The legacy runner is refused before writing any scripts to Edit. Used by: run_test only.
 - Optional params:
   - `mode` - "play" | "run" - Playtest mode. "play" = Play mode (F5, default), "run" = Run mode (F8). Used by: play_start, run_test.
   - `test_name` - string - Optional report display name for the automated playtest run. Used by: run_test.
