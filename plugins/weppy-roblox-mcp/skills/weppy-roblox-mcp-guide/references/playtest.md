@@ -19,8 +19,8 @@ Use [QA direction](qa-direction.md) to choose the question and the evidence need
 - `manage_studio.playtest_prepare`: inspect the current Place scope, profiles, persisted catalog, capabilities, and next actions without opening a lease.
 - `manage_studio.playtest_binding_candidates`: read actual direct candidates from the Edit selection or a bounded Play runtime path.
 - `manage_studio.playtest_profile_save`: create, update, delete, or explicitly copy a Place-scoped profile with optimistic revision checks.
-- `manage_studio.playtest_source_open`: check the verified registration location. An external definition has no game script to select in Explorer.
-- `manage_studio.playtest_adapter_plan` / `playtest_adapter_apply`: preview and apply an external Test Adapter definition. Review the target, role, diff, hash, known uses, and backup first.
+- `manage_studio.playtest_source_open`: open the verified module in Edit using its role and source. External definitions have no game script to select in Explorer.
+- `manage_studio.playtest_adapter_plan` / `playtest_adapter_apply`: review and apply a change to the selected definition. Read [registration and source selection](#register-or-change-a-definition) first.
 - `manage_studio.run_test`: Raw Luau is unavailable because the legacy runner would write to the Edit place. Use a structured session.
 
 ## Locale Test Environment
@@ -61,24 +61,64 @@ Prefer direct bindings to an Attribute, `ValueBase.Value`, or an explicitly supp
 
 Every active direct control also becomes a Watch Value. Additional read-only watches can show runtime state that is not visible in the game UI. Direct watches in Play use Roblox change signals. The Dashboard distinguishes a fresh current value from a stale or unavailable last observation after a disconnect, sequence gap, or read failure.
 
-## External Test Adapters
+## Project Luau and external Test Adapters
 
-A runtime change cannot prove that startup-cached game logic changed. Check the behavior separately. Prefer direct bindings. When you need a reviewed game API or a supported Action, use `playtest_adapter_plan` to review an external definition and `playtest_adapter_apply` with the unexpired plan token and matching source hash. Stop first. The definition stays outside the game. No operation accepts arbitrary script source. Studio-only checks are mandatory. Never disable them or add a test Script, RemoteEvent, key listener, or module to the Edit tree.
+Start with the creator’s existing setup. A server module from an earlier WEPPY version can keep its file, manifest name, methods, arguments, and profile. A module with no Dashboard entries can still expose methods to a structured scenario. Preserve custom Luau behavior when an external definition cannot express it. If a field already exposes the needed value, use a direct binding and verify the game behavior separately.
 
-- Choose `adapterRole` explicitly. Server getters and setters can target an existing ModuleScript under ReplicatedStorage, ServerStorage, or ServerScriptService. A client module must be in ReplicatedStorage. Supply the exact module path, read method, dot or colon style, and a setter only for a control. Review the actual method’s side effects before registration. Watch reads are bounded. Reversible writes require confirmed readback and cleanup.
-- An `action` registration uses a fixed operation. Client `show_local_ui` opens an existing PlayerGui target. Server `enter_owned_region` requires a single verified player with a ready disposable profile and a matching owned workshop entrance. It uses the normal entrance so game code handles combat and settlement. These operations do not grant general access to arbitrary game functions.
-- After registration, start a fresh Play and check the role and entries in the verified catalog. Run only provides server targets. A virtual key event does not prove that a physical shortcut works. Use the button if the current client cannot receive the key, or the action needs input or confirmation.
-- Removing a profile entry only removes that reference. `remove_adapter` removes the external definition for the selected role. `remove_legacy` is a separate, explicitly reviewed operation for a verified prior installation. Check dependencies, ownership and backup first. If a script is modified, ambiguous, or unverified, preserve it.
+| Source | Server | Client |
+|---|---|---|
+| Project Luau (`luau`) | A direct ModuleScript child of `ServerStorage.WeppyTestAdapters` | A direct ModuleScript child of `ReplicatedStorage.WeppyTestAdapters` |
+| External definition (`external`) | Existing game methods or a supported server Action | Existing replicated game methods or a supported client Action |
+
+The two Luau folders belong to the **development Place**. Clients receive the replicated folder during testing. Keep secrets, server authority and server-only code out of it. WEPPY stores external definitions and profiles locally, outside the game files. A local test copy can contain every module already in its source file. Copying a profile does not transfer approval.
+
+### Review project code in Edit
+
+1. Pin the exact Studio window. In **Dashboard → Playtest → Test Values → Add value → Test Adapter**, check **Project modules**, the role, path, version and review status. A verified WEPPY module with matching records can be reused automatically.
+2. For a hand-written, changed or unrecognized module, have the creator review its source and dependencies before choosing **Allow this version**. Loading runs top-level Luau before WEPPY can validate the returned manifest. Never approve code on the creator’s behalf. Approval covers this version in this development copy. It does not grant permission to edit or delete the file.
+3. Resolve unsaved changes, missing dependencies or an ambiguous source in Edit. Studio-only checks are mandatory. Preserve an older installation whose protection was disabled and explain why it is blocked. Do not load it to inspect its name or retry with a different source.
+4. Start a fresh Play or Run. Confirm the role, source, manifest name and available methods in the current catalog. Check the actual result and any reversible cleanup. A failed entry or a stale observation is not evidence that the intended operation ran.
+
+### Select and call an adapter
+
+For F5 Play, use the server for authoritative state and the single Play client for its own UI or camera. An F8 Run supports server methods and server Actions that do not require a player. Keep client steps, player-dependent requests and game shortcuts in Play. A virtual key event cannot verify a physical shortcut. Use a button when the client cannot receive the key or the Action needs confirmation or input.
+
+In the step’s `args` object, set `adapter` to the verified manifest name, even if the filename differs. Keep a verified existing source selection. If there are multiple candidates, choose the role and `adapterSource` explicitly and resolve duplicates within that source before running. Never substitute a similarly named method if a registration disappears.
+
+For example, if the reviewed client manifest exposes `WorkshopUI.openPanel`, use this step inside the `steps` array of a `test_session_start` scenario. Replace the example names with verified names from the game.
+
+```json
+{
+  "id": "open-workshop-panel",
+  "target": { "role": "client", "clientId": "client-1" },
+  "action": "call_test_adapter",
+  "args": {
+    "adapter": "WorkshopUI",
+    "adapterSource": "luau",
+    "method": "openPanel",
+    "arguments": {}
+  }
+}
+```
+
+Existing server steps keep `"target": { "role": "server" }`. Within `args`, put only the method inputs in `arguments`. Keep `adapterSource` alongside it. The step’s `client-1` identifies the player inside the session. The top-level Studio `clientId` selects the Studio window. Verify any server outcome separately from a client UI response.
+
+### Register or change a definition
+
+- Stop the test before changing a registration. On Pro, preview the change with `playtest_adapter_plan`. Check the development target, role, source, dependencies, known uses, diff and backup plan. Apply only the reviewed change with `playtest_adapter_apply`, its unexpired `planToken` and matching `expectedSourceHash`. If the target, source, Sync direction or dependencies change, review a new plan.
+- New registrations default to `external`. For a managed Luau Watch or Control, explicitly select the development Studio window, `adapterSource="luau"` and `adapterRole="server"` or `"client"`. This writes a ModuleScript into the development Place. Without a source selection, an update or removal must resolve to one existing registration. Never add a test script just to work around a failed test. Hand-written project code requires its own review.
+- Confirm the existing game module path, getter, dot or colon style, and a setter only for a reversible control. Server modules can use ReplicatedStorage, ServerStorage or ServerScriptService. Client modules can use ReplicatedStorage only. A client registration must never copy a server module. Check that reading has no unintended side effects and that writing supports readback and cleanup.
+- External Action registrations use fixed operations. Client `show_local_ui` opens an existing PlayerGui target. Server `enter_owned_region` requires a single verified player, a ready disposable profile and a matching owned workshop entrance. The game handles combat and settlement through its normal entry path.
+- Removing a profile entry leaves the source intact. `remove_entry` and `remove_adapter` act on the verified role and source. `remove_legacy` is a separate, explicitly reviewed cleanup of a verified server Luau installation. Keep edited, unowned or unresolved modules intact. After an interrupted write, compare the Studio source, saved record and backup before any retry.
 
 ## Before Publishing
 
-Open **Before publishing** from the Playtest page header for guidance. Basic and Pro can use **Check assets** with a selected Studio Place in Edit mode, or call `system_info.publish_asset_check`. It reports references in that Place. Follow the [asset publishing workflow](../../weppy-roblox-assets-guide/references/generated-assets.md#check-assets-before-publishing) for local art and runtime checks.
+Open **Before publishing** from the Playtest page header for guidance. On Basic and Pro, **Check assets** in Edit or `system_info.publish_asset_check` reports references in the selected Place. Follow the [asset publishing workflow](../../weppy-roblox-assets-guide/references/generated-assets.md#check-assets-before-publishing) for local art and runtime checks.
 
-- Include normal game assets, scripts, and intended game defaults. Registering an existing Attribute or property does not make its owning object test-only.
-- Verify two separate outcomes. The saved Place and the actual deployment inputs must contain no test-only code or objects, and public servers and clients must not run test operations. Check the original and any local copy. A Studio guard alone cannot prove file exclusion.
-- Review previous installations under `ServerStorage.WeppyTestAdapters`, custom debug tools, test Remotes and any test hooks inside game code. Do not automatically load or delete a legacy module. Keep the original intact when reviewing an isolated deployment copy. For Rojo projects, verify the mapped build output as well.
-- Studio Stop discards Play/Run Instance changes. It does not remove existing Edit scripts. Saving test defaults in WEPPY does not change production defaults. Confirm the Publish target and verify that the game works without WEPPY. The publishing guide and asset check do not certify the deployment.
-- Review game code that writes DataStore or external services. Studio Stop does not undo external writes. Places in the same Experience can share DataStore, so a private test Place alone does not isolate production data; use a separate test Experience or a deliberately separate data scope.
+1. Preserve the development Place. Prepare a separate release file or production build. Exclude both `ServerStorage.WeppyTestAdapters` and `ReplicatedStorage.WeppyTestAdapters`, their test-only dependencies, temporary UI, key listeners, Remotes and debug hooks. Keep normal game modules and assets, including ones observed by a test. Do not delete code from the development Place as a publishing shortcut.
+2. Inspect the exact file to be published. A local test copy or Sync mirror can still include development modules. For Rojo, check parent mappings, nested projects, packages and models as well as exclusion patterns. Reopen the built file and compare paths, classes, source hashes and references. Include renamed modules and unused entries. If a file changes, repeat the check. Report anything you cannot inspect.
+3. Verify the game works without WEPPY. Check separately that public servers and clients cannot load test modules, bind test inputs or execute test methods. Studio guards, Stop, profile removal and **Check assets** cannot prove file exclusion. WEPPY does not intercept Studio’s Publish command.
+4. Use a separate test Experience or isolated data scope for operations that can save progress or call external services. Places in one Experience can share data. Stop and **Reset all** cannot undo external writes.
 
 ## Structured Test Session
 
@@ -135,7 +175,7 @@ Report the routes actually observed. A successful scripted traversal verifies be
 
 ## Legacy Raw Luau reports
 
-Older reports remain readable. The current `manage_studio.run_test` request is rejected before profile changes or execution because both legacy paths would install scripts in Edit. If you see `raw_luau_edit_write_forbidden`, express the check as a `test_session_start` scenario. Never retry via an older client or generate a game script to bypass the restriction.
+Existing server and client Test Adapters run reviewed methods in structured sessions. A Raw Luau request supplies an entire script to the older test API. Older reports remain readable. The current `manage_studio.run_test` request is rejected before profile changes or execution because both legacy paths would install scripts in Edit. If you see `raw_luau_edit_write_forbidden`, express the check as a `test_session_start` scenario. Never retry via an older client or generate a game script to bypass the restriction.
 
 ## Screenshots and Video
 

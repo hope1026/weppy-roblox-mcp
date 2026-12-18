@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.23.1] - 2026-12-18
+
+### Features
+
+- **Use Luau Test Adapters on the client** — In a solo Studio playtest (F5), use a reviewed module in `ReplicatedStorage.WeppyTestAdapters` to watch local values. With Pro, you can also change values and run actions such as opening a player’s UI. External definitions and project modules work side by side.
+
+### Bug Fixes
+
+- **Use existing server Test Adapters again** — Your modules in `ServerStorage.WeppyTestAdapters` can keep their names, methods and profiles. No conversion is required. WEPPY automatically reuses verified modules with matching records. For custom or changed modules, review the source and its dependencies in Dashboard → Playtest → Test Values → Add value → Test Adapter before starting a new session.
+- **Keep actions on the intended target** — Client buttons and shortcuts use the active Play client. Server actions that do not need a player also work in Run (F8). If two sources have the same name and WEPPY cannot identify the original, you can select the source in your profile.
+
+### Documentation
+
+- **Update the MCP server and Studio plugin together**, then restart Studio. The legacy Raw Luau test runner remains disabled.
+- **Publish a separate game build** — Stopping a playtest leaves project modules in your development Place. Exclude both test folders and any test-only dependencies outside them. Verify the final file before publishing. External definitions stay outside the game.
+
 ## [2.23.0] - 2026-12-18
 
 ### ⚠️ BREAKING CHANGES

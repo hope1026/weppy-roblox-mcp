@@ -189,13 +189,18 @@ Press F5 to see live values. The plugin and **Dashboard → Playtest → Test Va
 
 Switching profiles preserves current game values and changes which controls, Watch Values, Actions and shortcuts are available. Use **Add value** to choose a Studio selection, runtime path or Test Adapter entry. When a value goes stale, check the time of its last observation before relying on it.
 
-On Pro, profile **Actions** can run a prepared game operation during Play, such as changing a value or calling a reviewed Test Adapter. Actions report their result separately from value changes. **Reset all** restores reversible value changes; it cannot undo saved game data, deaths, rewards, or external requests caused by an Action.
+On Pro, profile **Actions** can run a prepared game operation during Play, such as changing a value or calling a reviewed Test Adapter. Actions report their result separately from value changes. **Reset all** restores reversible value changes. It cannot undo saved game data, deaths, rewards or external requests caused by an Action.
 
 In the Dashboard, Basic includes profile creation and live runtime observation. Pro adds typed value changes during Play, rollback, **Reset all**, and actual saved **Automated Test Results**. The Playtest page explains the Pro additions and links directly to available plans and purchase options.
 
-Test Adapter definitions stay on your computer, outside both Place files. A reviewed definition can read or change a value through an existing game module or call a supported Action. Server and client registrations are separate. WEPPY checks that it is running in Studio before using them.
+**Choose how to connect game-specific tests**
 
-Open **Before publishing** on the Playtest page to review what stays in the game. New profiles and Test Adapter registrations do not install scripts in the Place. Check older test modules, custom debug tools and test shortcuts separately. Removing a profile entry leaves any older installation untouched. If local records show that Studio-only protection was disabled in the past, the Dashboard adds a note for that Place. Inspect the actual file you intend to publish, including the output of any Rojo build. A Studio-only guard cannot prove that a file is absent.
+- **Project Luau** keeps your existing server Test Adapters in `ServerStorage.WeppyTestAdapters`. You can also use client modules in `ReplicatedStorage.WeppyTestAdapters` for checks such as opening a player’s inventory. Clients receive those modules, so keep secrets and server logic out of them.
+- **External definitions** stay on your computer, outside both Place files. They connect existing game methods or supported Actions. New registrations use this option by default. Creating a managed Luau module requires an explicit choice of development window and role.
+
+In Edit, open **Dashboard → Playtest → Test Values → Add value → Test Adapter**. Check the role and source, especially if names match. WEPPY reuses verified managed modules. For other modules, review the code and its dependencies before selecting **Allow this version**. Loading a module runs its top-level code. Approval applies to that version in that development copy. Press F5 to test server and client behavior together. F8 supports server checks and Actions that do not require a player.
+
+**Before publishing**, preserve the development Place and prepare a separate release file. Exclude both Test Adapter folders and test-only dependencies, including debug UI, shortcuts and Remotes. Reopen the exact file or Rojo build output you intend to publish. A local test copy can still include test code. Stopping Play, removing a profile entry or checking assets does not remove it. If local records show that Studio-only protection was disabled in the past, the Dashboard adds a note for that Place. Check that the game works without WEPPY and that test operations cannot run on public servers or clients.
 
 In Edit, use **Check assets** or `system_info.publish_asset_check` to find temporary or local references and scripts to review. Verify permissions and asset loading in the published experience. Studio Stop discards Play/Run Instance changes. Progress or currency saved by game code can persist across Places in the same Experience. Use isolated test data for operations that save progress.
 
@@ -203,7 +208,7 @@ In Edit, use **Check assets** or `system_info.publish_asset_check` to find tempo
 - "Check that the HUD appears and the selected card activates after input."
 - "Validate that the script I just changed runs without errors in Playtest."
 
-Run mode is reserved for an explicitly requested server-only check. Raw Luau execution is unavailable because the legacy runner would add scripts to the Edit place. Use a structured Play session instead. WEPPY prefers the official Studio MCP for Play captures. With it turned off, WEPPY can take Play screenshots and, on supported systems, record world-only footage. For video that includes game UI, turn on **Enable Studio as MCP server** in Studio under **Assistant Settings → MCP Servers**. Request the capture as part of the structured run and open it from **Dashboard → Playtest → Automated Test Results**. Reports and captures stay local, and existing Raw Luau reports remain readable.
+Use Run mode for an explicit server-only check. Reviewed Luau adapter methods work in structured tests. Raw Luau execution is unavailable because the legacy runner would add a script to Edit. WEPPY prefers the official Studio MCP for Play captures. With it turned off, WEPPY can take Play screenshots and, on supported systems, record world-only footage. For video that includes game UI, turn on **Enable Studio as MCP server** in Studio under **Assistant Settings → MCP Servers**. Request the capture as part of the structured run and open it from **Dashboard → Playtest → Automated Test Results**. Reports and captures stay local, and existing Raw Luau reports remain readable.
 
 ![WEPPY Playtest Dashboard - Live test controls and runtime values](https://raw.githubusercontent.com/hope1026/weppy-roblox-mcp/main/docs/assets/screenshots/dashboard/dashboard_playtest.png)
 
