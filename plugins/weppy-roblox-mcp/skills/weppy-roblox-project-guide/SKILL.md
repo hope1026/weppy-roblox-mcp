@@ -31,7 +31,7 @@ For example, a project can author code, gameplay data and upload sources in Git 
 - For a new UI, a change to how a screen is built, assets needed at startup, or a loading problem, read [UI authoring and loading](references/ui-authoring-and-loading.md).
 - For stutters, server slowdown, rising memory or excessive replication, read [Game performance](references/performance.md).
 - For character selection, player groups, team assignment or ally and enemy checks, read [Squads, parties, teams and factions](references/groups-and-affiliations.md).
-- For attacks or abilities that apply gameplay effects such as healing or shielding, read [Skills and gameplay effects](references/combat-skills.md).
+- For attacks or abilities that apply gameplay effects such as healing or shielding, read [Skills and gameplay effects](references/combat-skills.md). Use its sections on timing, reactions and prediction only as needed. For new visible actions, follow [motion and weight](../weppy-roblox-game-feel-guide/references/game-feel-patterns.md#motion-and-weight).
 - To choose a module owner, lifetime or name, read [Runtime roles and naming](references/runtime-and-naming.md).
 - For reward values, item definitions, or gameplay tuning, read [Content design](references/content-design.md).
 

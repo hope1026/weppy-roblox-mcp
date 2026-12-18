@@ -2,7 +2,17 @@
 
 Read only the sections relevant to the requested experience. The examples are design options to evaluate, not requirements. Preserve deliberate exceptions and user preferences.
 
+## Motion and weight
+
+**Default for natural motion.** Vary speed within the action. Decide where force begins, where speed peaks and what brings the motion to rest. A lid can accelerate off its catch and slow near the hinge stop. A recoil kicks quickly and settles with diminishing movement. Use different curves for different phases. Keep a constant-speed platform linear when players rely on that speed. Preserve intentional stepped poses and reduced-motion preferences.
+
+For a forceful swing, plant the supporting foot and shift weight through the knees and hips. Where the rig allows, start the hip turn first, then stagger the torso, shoulder, hand and blade tip. Maintain the grip and avoid sliding planted feet. Accelerate through contact, carry the blade past it, then damp the return. Blend into the next allowed pose, including another single swing. Keep cosmetic turns out of aim, camera and collision unless the rules couple them.
+
+For procedural motion, sample each phase by elapsed time relative to its duration. For example, a drive can use squared progress and the return can ease out. Keep contact aligned with the actual hit window as speed changes. Watch at play speed for stiff synchronized joints, a drifting grip or a snap on interruption.
+
 ## Combat impact
+
+**Feedback per event.** Give immediate input acknowledgement where the rules allow. Make hit and miss distinguishable with cues appropriate to the target, even if it resists movement. One sweep might play a single impact sound with a local spark on each victim. Keep separate strikes distinct. If using [damage numbers](../../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#damage-numbers), anchor them to the same contact.
 
 **First implementation.** Read the action's timing, hit rule and weapon or character setup. For rapid fire, a short recoil and muzzle cue can acknowledge each shot while the aim stays steady. Show a target reaction at the confirmed contact point on a hit. An unobstructed miss has only the firing cues. For a dodgeable slam, a raised pose and a readable danger area can anticipate the strike, followed by a localized impact when the existing hit window opens and a recovery pose as control returns. Choose movement that reads with the actual rig and gameplay camera. Match the game's visual style and reduce layered effects if repeated use hides the next attack. Try the action at normal speed, including a miss and a repeat or interruption, before copying its timing to other abilities.
 
@@ -23,7 +33,7 @@ For an unclear attack footprint or a burst that obscures the next attack, see th
 
 **Reduce or omit:** Continuous-flow combat, strict timing, understated realism, rapid multi-hit attacks, or an explicit dislike of freezes or shake may favor uninterrupted animation. Do not suggest hitstop solely because the game contains combat. Avoid pausing the whole simulation or other players to sell one player's hit.
 
-**If implemented:** Keep authoritative damage independent of cosmetic callbacks. Preserve and restore previous animation speed and state, including interruptions, death, and overlapping hits; do not blindly restore every track to a fixed speed. Decide how repeated effects combine so rapid attacks cannot accumulate an unintended long freeze. Keep unconfirmed local feedback distinct from confirmed-hit feedback.
+**If implemented:** Choose attacker and victim holds independently. When a pose must meet an unchanged gameplay deadline, cap the hold to leave time to finish and sample the remaining motion over that shorter interval. Skip the hold if contact arrives too late. Keep authoritative damage independent of cosmetic callbacks. Preserve and restore previous animation speed and state, including interruptions, death, and overlapping hits; do not blindly restore every track to a fixed speed. Decide how repeated effects combine so rapid attacks cannot accumulate an unintended long freeze. Keep unconfirmed local feedback distinct from confirmed-hit feedback.
 
 **Judge it by:** Can the player read the hit while still controlling the character as intended? Compare isolated, rapid, and simultaneous hits. Check misses and delayed confirmation as well as successful hits. A stronger-looking hit is not a success if the requested flow is lost.
 

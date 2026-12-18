@@ -222,3 +222,11 @@ For unavailable actions, show the real cause and an accessible next option; pend
 Inspect a relevant component at actual size and in its full screen context. Ask what reads first for the player's next decision, whether icon scale and viewpoint, type and surfaces belong together, whether edges and text hold up at use size, and whether the UI fits the world and situation. An inventory can foreground the selected object and equipment cue. An ammo HUD can foreground the current count and reload status while leaving the view clear. Compare the same camera, viewport, content and state where possible, and report any differences. Record visual judgment, asset loading and input evidence separately. Record skipped states instead of inferring them from a still image.
 
 If the user keeps a design, preserve it. Keep useful corrections scoped to a component, screen or project using existing notes/tokens; no new manifest, screenshot quota, score or review gate is required. For image-boundary and slice inspection, follow the asset reference rather than duplicating its checklist here.
+
+## Damage numbers
+
+Use numbers when the player benefits from knowing amounts. If shown, keep the target identifiable. A world-space contact point projected into the view can keep a label near the strike as the enemy flies away. Check overlapping targets, rapid hits and the aiming area at gameplay size.
+
+One option is to show a large value at contact, hold its position while it eases down to reading size, then let it rise and fade. With GuiService.ReducedMotionEnabled or an equivalent project setting, remove the bounce and travel while keeping contrast and reading time. Keep critical hits and healing distinguishable without relying solely on motion.
+
+If the game shows estimated damage, keep remaining HP tied to confirmed state. Match [predictions and results](../../weppy-roblox-project-guide/references/combat-skills.md#prediction-and-confirmation) so the same hit never produces a second number through a health update.

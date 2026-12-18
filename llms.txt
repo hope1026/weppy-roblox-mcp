@@ -62,20 +62,13 @@ activation separately, and verify the server result in another step. The local
 Dashboard groups saved evidence by server, client UI, interaction, and visual
 status.
 
-The Playtest Dashboard also has a Test Values workspace. Users can save multiple
-profiles per Place, and the Dashboard restores the last profile and the last
-selected Test Values or Automated Test Results workspace. Its shared session bar keeps
-the Studio state visible without starting or stopping Play. Users start Play in
-Studio Editor, and the Dashboard attaches the selected profile to that active
-session. They can switch, create, edit, or delete profiles while Play or Run
-continues; switching keeps current game values and replaces the controls, Watch
-Values, and Actions shown for the same session. Profile editing can add controls and read-only Watch Values from a
-runtime path or current Studio selection. Controls support number, min/max
-range, string, and boolean checkbox inputs. Basic includes profile creation and Watch Values. Pro adds typed value
-changes, rollback, Reset all across reversible changes made through every profile in the session, and actual saved Automated Test Results. Watch Values shows
-fresh server or client state and moves disconnected or
-out-of-sequence data to a separate last-observed state. Project Test Adapters
-are reviewed development code with bounded calls and required cleanup.
+In the WEPPY plugin, Overview shows up to three Watch Values, with pinned entries first. Connection shows which links are ready. Open Test in Edit on Basic or Pro to create a profile, choose one active profile and save local defaults. Use Manage profile next to the profile picker to rename it. Select an object in Explorer, choose + Add in the Watch section, then confirm the field and role with Add Watch. Saving a default leaves the Place unchanged.
+
+Press F5 to see live values. The plugin and Dashboard → Playtest → Test Values share the session through the existing Edit connection. You can open the Dashboard later and switch profiles without restarting Play. Basic includes live observation. Pro also lets you apply defaults on startup, change or reset live values, and trigger Actions with buttons and shortcuts. Use the current Place or a separate local copy. Both work with Sync off.
+
+In the Dashboard, Basic includes profiles and read-only Watch Values. Pro adds typed changes, rollback, Reset all, Action execution and saved Automated Test Results. Switching profiles keeps the same Play session and its reversible changes. Observe the latest confirmed values and distinguish stale observations. Reconnect to the same Studio and check the last result before considering a retry.
+
+Test Adapter definitions stay on your computer, outside both Place files. A reviewed definition can read or change a value through an existing game module or call a supported Action. Server and client registrations are separate. WEPPY checks that it is running in Studio before using them.
 
 Pro Test Actions can run a prepared game operation during Play. Reset all restores reversible value changes, but does not undo deaths, rewards, saved game data, or external requests caused by Actions.
 
@@ -83,16 +76,10 @@ Before publishing is available from the Playtest page header on Basic and Pro as
 reference. It explains what returns to its original value after a Studio test,
 what WEPPY keeps only on the user's computer, and what to check before and after
 publishing. Common checks are separated from items for games with test-only
-features or saved player data. Test connection code created with default
-settings does not run in the public game. If a local WEPPY record shows that
-Studio-only protection was explicitly removed, the Dashboard adds a note only
-for that Place. Rojo remains optional for omitting test source from a production
-project. Currency or progress saved by game code can remain after a test, and
-Places in the same Experience can share that data.
+features or saved player data. Review existing test modules and debug tools separately before publishing. If a local record shows that Studio-only protection was disabled for an older installation, the Dashboard adds a note for that Place. Check the actual file and any Rojo build output. Removing a profile entry leaves existing modules intact. Game code can save progress even after a test ends. Use isolated test data because Places in the same Experience can share that data.
 With a Studio Place selected in Edit mode, use **Check assets** to find temporary or local references and scripts to review before publishing. You can also call `system_info.publish_asset_check`. Confirm permissions and asset loading in the published experience.
 
-Run mode is for an explicitly requested server-only check. Raw Luau is an
-advanced explicit opt-in when a diagnostic does not fit the structured steps.
+Run mode is for an explicitly requested server-only check. Raw Luau execution is unavailable because the legacy runner would add scripts to the Edit place. Use a structured Play session instead.
 Structured Play can optionally capture screenshots and video. Enable Studio
 as MCP server for viewport video with game UI. WEPPY can also capture screenshots
 and supported world-only video without it. Open

@@ -1,11 +1,11 @@
 ---
 name: weppy-roblox-game-feel-guide
-description: Use when building an attack, ability or interaction whose motion and feedback communicate timing or outcome, when creating or tuning gameplay visual effects (VFX), or when tuning Roblox combat impact, reward collection, movement and responsiveness. Match the game's intended pace and controls.
+description: Use when animating characters or objects, building an attack, ability or interaction whose motion and feedback communicate timing or outcome, when creating or tuning gameplay visual effects (VFX), or when tuning Roblox combat impact, reward collection, movement and responsiveness. Match the game's intended pace and controls.
 ---
 
 # WEPPY Roblox Game Feel Guide
 
-Help the user find feedback that serves their particular game. These are optional design techniques, not a required style or a checklist every game should satisfy.
+When building motion, [shape its timing](references/game-feel-patterns.md#motion-and-weight) from the first pass. Default to nonlinear acceleration and deceleration for natural movement. Preserve deliberate constant speed and the creator's style. For attacks, make [contact and recovery](references/game-feel-patterns.md#combat-impact) readable within the agreed rules. A combo, hitstop or camera shake needs its own reason.
 
 ## Start with the intended experience
 
@@ -19,7 +19,7 @@ For a new action, build the cue that lets a player read the action at its intend
 
 For Studio VFX, use [Build and tune visual effects](references/studio-vfx.md) to choose the effect object, preview the cue and diagnose what players see.
 
-When implementing the first enemy, make anticipation readable in the body itself. Translate the root to travel, and animate a feature relative to that root to act: give a soft body a wider, lower outline before takeoff and extend on release, or let a hinged jaw open and snap. Keep feet or contact points grounded during preparation. During a shot, connect a visible cast, throw or strike pose to the hand/tool origin. Inspect the preparation and contact at the same camera angle so a colored warning or a change in health does not conceal a rigid actor.
+When players should anticipate an enemy attack, make the warning readable in the body itself from the first enemy onward. Translate the root to travel, and animate a feature relative to that root to act: give a soft body a wider, lower outline before takeoff and extend on release, or let a hinged jaw open and snap. Keep feet or contact points grounded during preparation. During a shot, connect a visible cast, throw or strike pose to the hand/tool origin. Inspect the preparation and contact at the same camera angle so a colored warning or a change in health does not conceal a rigid actor.
 
 ## Offer fitting options
 

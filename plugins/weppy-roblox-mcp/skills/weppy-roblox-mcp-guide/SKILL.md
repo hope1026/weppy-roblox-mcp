@@ -7,7 +7,7 @@ description: Use for Roblox QA, bug reproduction and fixes, regression tests, re
 
 ## Overview
 
-For a bug, regression, test plan or decision about what the evidence proves, read [QA direction](references/qa-direction.md) first. Include local fixes even when Studio is off limits. For a plan or review of supplied evidence, stay with that evidence and give advice. Use the Studio workflow below only for work that needs Studio.
+For a bug, regression, test plan or decision about what the evidence proves, read [QA direction](references/qa-direction.md) first. For attack timing, hit feedback or defeat, select the relevant [combat checks](references/qa-direction.md#combat-checks). Include local fixes even when Studio is off limits. For a plan or review of supplied evidence, stay with that evidence and give advice. Use the Studio workflow below only for work that needs Studio.
 
 Use this skill to operate Roblox Studio through WEPPY Roblox MCP with the right tool/action sequence. Keep exact action and parameter lookup in references so the main workflow stays small. For a technical review based on supplied files or measurements alone, use the [project guide](../weppy-roblox-project-guide/SKILL.md) directly. Skip the Studio workflow, including connection checks, for that review.
 
