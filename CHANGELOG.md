@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.23.2] - 2026-12-19
+
+### Bug Fixes
+
+- **Keep your guest account when you return** — WEPPY now renews your guest session while you work. If your session expires, you can return to the same guest account and linked license after a break of more than 30 days, as long as your device still has valid recovery information.
+- **Resume interrupted connections** — Restarting the MCP server during a connection or reopening your project after a temporary network issue is less likely to create a second guest account. Signing out stops automatic recovery.
+
 ## [2.23.1] - 2026-12-18
 
 ### Features
