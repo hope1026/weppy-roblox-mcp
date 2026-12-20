@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+
+## [2.23.3] - 2026-12-20
+
+### Bug Fixes
+
+- **Create multiple objects without false failures** — When several parts are created together, a problem saving the change history no longer makes a successful Studio edit look like a failure.
+- **Stop a playtest while Studio starts** — Stop waits longer for the Play server to connect. Repeated Stop requests no longer interrupt shutdown, and play status shows how long to wait before starting again.
+- **Check the Studio connection before running Luau** — If no Studio window is connected, you get an immediate explanation. Code still waiting for its first delivery is cancelled when the selected window disconnects.
+- **Identify missing RBXM assets** — Import errors now explain whether to check the library ID, select another asset, or restore the original file.
+
+### Stability
+
+- **Keep queued commands in order** — When the Studio queue fills up, WEPPY keeps previously accepted commands and immediately identifies new requests that were not sent. Retry just those requests after the queue drains.
+
 ## [2.23.2] - 2026-12-19
 
 ### Bug Fixes
