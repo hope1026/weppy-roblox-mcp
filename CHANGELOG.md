@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.23.4] - 2026-12-20
+
+### Features
+
+- **Open the matching Dashboard page from Studio** — Select **View in Dashboard ↗** in Connection, Test, Sync, or Assets to go straight to that page in your browser. Hover over the button to see what you can do there. In narrow panels, look for the ↗ icon.
+- **Check connections and test results during Play or Run** — The same shortcut is available in Connection and Test while your session is running.
 
 ## [2.23.3] - 2026-12-20
 
