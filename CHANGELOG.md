@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+
+## [2.23.5] - 2026-12-24
+
+### Features
+
+- **Switch devices with your AI assistant** — With Pro, ask your assistant to switch Studio to a desktop, phone, tablet, or console preset in Edit mode or during Play. Adjust orientation, resolution, display scaling, and pixel density, or return to the current device.
+
+### Bug Fixes
+
+- **Keep your chosen device during UI reviews** — When your assistant checks or previews UI on another screen size, WEPPY restores your previous device settings afterward and reports the screen size it actually observed.
+
 ## [2.23.4] - 2026-12-20
 
 ### Features

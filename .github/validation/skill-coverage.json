@@ -70,6 +70,10 @@
       "skill": "weppy-roblox-mcp-guide",
       "reference": "references/playtest.md",
       "actions": [
+        "manage_studio.device_list",
+        "manage_studio.device_get",
+        "manage_studio.device_set",
+        "manage_studio.device_reset",
         "manage_studio.test_profile_get",
         "manage_studio.test_profile_set",
         "manage_studio.test_profile_reset",
