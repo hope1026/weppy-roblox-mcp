@@ -3705,6 +3705,60 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
+### `manage_studio.device_list`
+
+- Tier: `pro`
+- Route: `plugin`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
+### `manage_studio.device_get`
+
+- Tier: `pro`
+- Route: `plugin`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
+### `manage_studio.device_set`
+
+- Tier: `pro`
+- Route: `plugin`
+- Execution mode: `unspecified`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `deviceId` - string - Device preset ID from device_list. Omit to update the active device. Use device_reset to stop simulation.
+  - `orientation` - "Portrait" | "LandscapeLeft" | "LandscapeRight" - Phone or Tablet screen orientation. Used by: device_set.
+  - `width` - integer - Landscape-basis resolution width, paired with height. Used by: device_set.
+  - `height` - integer - Landscape-basis resolution height, paired with width. Used by: device_set.
+  - `scalingMode` - "ActualResolution" | "FitToWindow" | "ScaleToPhysicalSize" - Device Simulator display scaling. Used by: device_set.
+  - `pixelDensity` - number - Positive pixel density of the active simulated device. Used by: device_set.
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
+### `manage_studio.device_reset`
+
+- Tier: `pro`
+- Route: `plugin`
+- Execution mode: `unspecified`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
 ### `manage_studio.test_profile_get`
 
 - Tier: `pro`

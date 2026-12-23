@@ -198,3 +198,7 @@ Play pauses change sending from Edit. Do not start full sync during Play. After 
 ### Interactive Play input
 
 Use a client step with `action: "await_input"`, `args: {}` and enough `timeoutSeconds` for the interaction. After `test_session_status` shows the step, call `test_session_frame` with its sessionId and stepId. It returns MCP image content and a frameId. Use `test_session_input` with a unique requestId and inputKind. Mouse actions take frameId and image x/y pixels. Keyboard actions take keyCode, and text takes inputText for an already focused game TextBox. Reuse a requestId only for the identical input. Capture a new frame after resizing. Call `test_session_continue` with the same sessionId and stepId when done. Verify the game effect with another frame or assertion.
+
+### Device Simulator
+
+Use `manage_studio.device_list` to discover actual Studio device IDs, then `device_set` to select a desktop, phone, tablet or console preset. `device_get` reads the effective configuration. Optional device settings include mobile orientation, landscape-basis resolution, scaling mode and pixel density. `device_reset` stops simulation. These Pro actions retain the chosen device until another change. `manage_ui.preview` and `manage_ui.check` use the current device by default; selected profile reviews temporarily switch and restore the prior device configuration. Check returned capability and readback before relying on the viewport for playtest evidence.
