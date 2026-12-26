@@ -5,7 +5,7 @@ description: Use when animating characters or objects, building an attack, abili
 
 # WEPPY Roblox Game Feel Guide
 
-When building motion, [shape its timing](references/game-feel-patterns.md#motion-and-weight) from the first pass. Default to nonlinear acceleration and deceleration for natural movement. Preserve deliberate constant speed and the creator's style. For attacks, make [contact and recovery](references/game-feel-patterns.md#combat-impact) readable within the agreed rules. A combo, hitstop or camera shake needs its own reason.
+When building motion, [shape its timing](references/game-feel-patterns.md#motion-and-weight) from the first pass. For a new rig or a change in playback, [choose what to animate with a clip and what to calculate live](references/game-feel-patterns.md#choose-how-to-play-the-motion). For attacks, make [contact and recovery](references/game-feel-patterns.md#combat-impact) readable within the agreed rules. A combo, hitstop or camera shake needs its own reason.
 
 ## Start with the intended experience
 
@@ -15,7 +15,7 @@ Ask a focused question only when missing intent would materially change the reco
 
 Quiet, abrupt, awkward, delayed, restrained, and highly precise responses can all be intentional. More animation, shake, sound, or input forgiveness is not automatically better. Keeping the current behavior or adding nothing is a valid recommendation. Do not introduce combat into a non-combat game or redesign its mechanics to create a use for an effect.
 
-For a new action, build the cue that lets a player read the action at its intended speed. For physical combat, choose the moving weapon, limb or chassis and its contact or muzzle point while building the model. Leave space for the jaw to open or the striking arm to rise during anticipation. Watch one attack at gameplay distance: the pose, direction and effect should read together on firing, missing and hitting. For a dodgeable enemy, see whether the body announces the strike and recovers after impact. Record what was visible separately from the damage and clear result. Use the relevant pattern below for the first playable version. A larger polish pass is a separate choice.
+For the first playable attack, choose the moving limb, weapon or chassis and its contact or muzzle point while building the model. Leave room for the preparation and follow-through. At gameplay distance, check whether the pose, direction and effect read together at normal speed on a hit and a miss. Report what was visible separately from the damage and encounter outcome.
 
 For Studio VFX, use [Build and tune visual effects](references/studio-vfx.md) to choose the effect object, preview the cue and diagnose what players see.
 

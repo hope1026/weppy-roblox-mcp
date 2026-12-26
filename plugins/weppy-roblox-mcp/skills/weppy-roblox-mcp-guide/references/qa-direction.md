@@ -37,11 +37,20 @@ Pick the row that can change the answer. Skip unrelated checks.
 
 Lead with the decision or player impact. For a fix, say which behavior failed before and what the same check showed afterward. If the original failure was never observed, make that clear. Separate a confirmed failure from a blocked check and an unconfirmed report. In a short verdict, identify the strongest supported claim and the next missing piece of evidence. A local test can establish a rule without proving replication, durable storage or player understanding.
 
+## Compare motion
+
+For a before/after check, use the same rig, scale, equipment, camera and initial pose. Replay the same inputs and reproduce any prediction, confirmation or rejection at matching times. A prediction expiring on just one side can look like a faster recovery. Use the project's existing test harness or an isolated [Play session](playtest.md) with a development-only adapter. Restore the camera and controls and remove test copies on completion or cancellation.
+
+- **Pose at the same time.** Sample both versions at matching action times, including just before and after contact and recovery. Check the actual contact surface or a known point on it. A bounding box can span empty space. Check equipment relative to its real attachment or weld, including when the character turns. For a blade, compare tip travel with the intended cutting edge and broad face.
+- **Timing in play.** Let playback advance at normal speed. Check for drift or a snap after a late start, pause, speed change or interruption. For server-timed attacks, compare visible contact with the hit window and keep damage on the server schedule. Use slow replay to locate a second impact, sliding foot or abrupt return. Changing track speed alone leaves independent game clocks running.
+
+`manage_animation.get_tracks` reports playing tracks. For poses driven or corrected by code, observe the final parts and attachments after the rig updates, including on rigs using `Motor6D` or `AnimationConstraint`. An empty track list cannot establish that the character is still.
+
 ## Combat checks
 
 Choose the failure that matters for the changed feature. Skip mechanics the game does not use.
 
-- **Motion.** Watch the same action at play speed, repeated and interrupted. Compare a hit with a miss. Check weight transfer, grip, contact, recovery and the next input. Try changed attack speed and reduced motion where supported. A still cannot establish timing.
+- **Motion.** Try a hit and a miss. When [comparing versions](#compare-motion), repeat each case on both sides. Check weight transfer, grip and the next input. Try changed attack speed and reduced motion where supported.
 - **Timing.** Compare actual next contact times with and without an allowed cancel. Try cancellation just before contact and continuation after chain expiry. Cross multiple scheduled actions in one long frame. Compare different frame rates for missed or repeated actions and hitstop drifting past the original deadline.
 - **Targets and reactions.** Exceed the cap with tied distances. Compare predicted and confirmed selections from equivalent inputs. Try impact below, at and above a threshold and against immunity. Check movement and ability to act separately.
 - **Delivery and defeat.** Delay requests and replies independently, reject a predicted step and repeat a result. Check the next accepted step, cue counts and HP. Try simultaneous lethal hits and any allowed post-death contact. Verify one defeat and one grant per intended reward.

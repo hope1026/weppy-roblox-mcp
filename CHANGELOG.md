@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.23.6] - 2026-12-26
+
+Update the MCP server and Roblox Studio plugin together, then restart Studio.
+
+### Bug Fixes
+
+- **Keep Sync working after replacing models** — Replacing models with the same name and deleting their folder could leave Sync repeatedly trying to delete their parts after Play. Later script edits now sync normally.
+- **Keep playtest controls on the intended Studio session** — Pause, Resume, and Stop stay with the original Play server. Repeated Stop requests share one shutdown, and ending a test while a control profile is being applied lets WEPPY restore the changes first.
+- **Know when a playtest can accept input** — Your assistant can check which step is ready for input. If a frame is out of date or a session has ended, WEPPY explains what to check next.
+
+### Stability
+
+- **Identify commands that never reached Studio** — When no Studio is available, WEPPY tells your assistant right away and explains how to reconnect. A newly opened window won't pick up those requests.
+
+### Documentation
+
+- **Work with animation tracks** — The updated guides explain how to create and preview motion clips, register them in the Asset Library, and select a loaded track for playback.
 
 ## [2.23.5] - 2026-12-24
 

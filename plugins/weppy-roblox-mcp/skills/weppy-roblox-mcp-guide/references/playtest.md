@@ -126,11 +126,13 @@ For ordinary runtime verification, use `test_session_start`. It defaults to Play
 
 Poll `test_session_status` with the returned `sessionId`. The default page contains at most 20 step entries; `stepLimit` cannot exceed 50. Use the opaque `stepCursor` for the next page. Call `test_session_stop` to cancel a non-terminal session.
 
+If a completed session returns `session_not_found` after a Bridge restart, check the saved report in Dashboard → Playtest → Automated Test Results for the same Place before starting another run.
+
 For UI interaction checks, wait for the target UI, capture semantic UI structure and geometry, then use VirtualInput. `snapshot_gui` may target `{root:"PlayerGui",segments:[]}` for a bounded UI Studio runtime review and records stable node identity, viewport, text fit, ScreenGui layer/inset, and truncation. Keep input delivery and `GuiButton.Activated` observation as separate evidence, and verify server effects in a separate server step. Semantic UI, interaction, and screenshot evidence are recorded separately.
 
 Use a client `query_descendants` step under `{root:"Character",segments:[]}` with a class or name filter to discover engine-generated objects, then `query_instance` to read specific properties. A lookup that returns `truncated` has only partial coverage. A property error identifies the affected property and preserves the other values. A required query with a property error fails its step.
 
-For a button that triggers a server action, use `input_click` to check input, `wait_for_instance` on an object the server creates as a result, and a required assertion for the expected state. A query records the value that was present. When the feature has visible motion, observe the relevant movement on the Play client and compare it with the expected motion. An interaction, a state assertion, and a captured image each provide different evidence.
+For a button that triggers a server action, use `input_click` to check input, `wait_for_instance` on an object the server creates as a result, and a required assertion for the expected state. A query records the value that was present. For visible motion, [compare the pose and timing](qa-direction.md#compare-motion) on the Play client. An interaction, a state assertion, and a captured image each provide different evidence.
 
 For a session paused at `await_input`, use `manage_studio.test_session_query` with the current `sessionId` and `stepId` to inspect the same Play client. Pass `query: {action:"query_descendants",args:{path:{root:"Character",segments:[]},className:"AnimationConstraint"}}` for a joint inventory. Read an individual joint with `query_instance` before continuing. These ad hoc reads are separate from the required steps that determine the test result.
 
@@ -184,7 +186,7 @@ For a structured Play screenshot or short video, set `scenario.visualCapture` to
 
 On macOS, requesting a live frame during native world recording ends that recording early and retains the clip as partial. For uninterrupted footage with interactive screenshots, enable the official Studio MCP before starting Play.
 
-Request media when it is needed for visual evidence. Set `requiredEvidence.visual` to `true` when every requested capture is needed to pass. An unavailable optional capture leaves the test assertions to determine the result.
+Request media when it is needed for visual evidence. Set `requiredEvidence.visual` to `true` when every requested capture is needed to pass. Keep a partial recording marked `partial`. Use only complete intervals for observations and identify what is missing. A partial or unavailable required recording prevents a pass. Optional capture gaps leave the other evidence to determine the result.
 
 ## Sync Interaction
 
@@ -197,7 +199,9 @@ Play pauses change sending from Edit. Do not start full sync during Play. After 
 
 ### Interactive Play input
 
-Use a client step with `action: "await_input"`, `args: {}` and enough `timeoutSeconds` for the interaction. After `test_session_status` shows the step, call `test_session_frame` with its sessionId and stepId. It returns MCP image content and a frameId. Use `test_session_input` with a unique requestId and inputKind. Mouse actions take frameId and image x/y pixels. Keyboard actions take keyCode, and text takes inputText for an already focused game TextBox. Reuse a requestId only for the identical input. Capture a new frame after resizing. Call `test_session_continue` with the same sessionId and stepId when done. Verify the game effect with another frame or assertion.
+Use a client step with `action: "await_input"`, `args: {}` and enough `timeoutSeconds` for the interaction. Poll `test_session_status` with the returned `sessionId`. Wait for `state="running"` and `activeInputStepId` matching your intended step before issuing frame, input, query or continue requests. If the session is terminal, inspect its outcome and stop polling. For `interaction_not_active`, check `reason` and `nextAction`. Verify an unknown ID against the start response.
+
+Capture the viewport with `test_session_frame` using that sessionId and stepId. It returns MCP image content and a frameId. Use `test_session_input` with a unique requestId and inputKind. Mouse actions take frameId and image x/y pixels. Keyboard actions take keyCode, and text takes inputText for an already focused game TextBox. If the viewport is unavailable, restore the same Play Client view. Capture a new frame after resizing or a stale frame error. If delivery is uncertain, inspect the game and session state before taking another action. Reuse a requestId only for identical input. Verify the game effect with another frame or assertion, then call `test_session_continue` once for that wait.
 
 ### Device Simulator
 
