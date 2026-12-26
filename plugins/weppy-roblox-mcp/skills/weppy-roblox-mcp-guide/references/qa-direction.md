@@ -8,6 +8,7 @@ Start from the experience the player should be able to rely on. Name the failure
 - **Tests only.** Keep production behavior intact. Add the requested checks using the project's conventions. Run them when available. Report an exposed defect even if the new test fails.
 - **Fix or implementation.** Follow the [project's existing source](../../weppy-roblox-project-guide/SKILL.md). For a defect, try the failing path before editing the behavior. For a new feature, check the promised outcome and one nearby interruption or rejection. Keep an exact change focused on its consumer.
 - **Live playtest.** Follow the [playtest reference](playtest.md) on the selected Place, using isolated test state. Use test accounts or simulated purchase outcomes. Avoid real charges and writes to live player data. When live testing is outside scope, run appropriate local checks and identify what they cannot prove.
+- **Published experience investigation.** Use the [production evidence guide](production-analytics.md) for an update comparison, an alert, or an error reported from a specific session. Start with the requested Universe, time range, and source. Collect only the relevant observations.
 
 ## Prioritize the player's risk
 

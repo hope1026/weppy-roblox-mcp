@@ -16,6 +16,9 @@ terrain, and more — inside a live Studio session.
 - Basic Luau syntax validation for raw source or an existing Script without starting Playtest
 - Bidirectional project sync between Roblox Studio and local files (Pro)
 - Structured Playtest: ordinary checks use Play and record UI, input, and server evidence locally
+- Playtest performance: Basic checks available measurements. Pro measures client and server checkpoints or short intervals and compares saved reports from the same Place or verified local copy.
+- Published Roblox data: Basic lists supported metrics and dimensions. Pro reads and compares periods, looks up alerts and incidents, and investigates play sessions, servers, and logs. Use an authorized Open Cloud key or select official Studio MCP for supported reads. Alerts and incidents require a key.
+- Edit diagnostics: Pro inspects streaming readiness and collision geometry, with Playtest checks for zone round trips.
 - Game presentation guidance: The WEPPY AI Agent Plugin offers adaptable suggestions for world, character, and UI composition, icon alignment, HUD readability, item tiers, stat comparisons, button states, and image parts. Layouts, imagery, and reviews are optional choices.
 - UI Studio: Design briefs and visual reviews are optional; missing review evidence stays unverified. Reviews separate observed facts, official Roblox guidance, and AI suggestions; recommendations are advisory and changes stay within the requested scope. AI creates in-game UI or analyzes existing Edit and Play Client UI; an unreviewed runtime is reported as missing evidence, and Play semantic checks and optional Playtest captures provide separate evidence
 - Web dashboard: monitor AI actions, tool history, sync state, changelog, and multi-agent / multi-Studio Connection topology with Studio Targets at `http://localhost:3002`
@@ -23,6 +26,9 @@ terrain, and more — inside a live Studio session.
 - Multi-place support (up to 5 places simultaneously)
 - Roblox Explorer VSCode extension for browsing Studio hierarchy
 - Image assets: register an existing PNG or JPG, or use an AI app that can create one, before Roblox Open Cloud upload
+- Registered assets: Pro reads page-by-page version history and version-specific dependencies with an authorized Open Cloud key.
+- Mesh inspection (Pro): check shared mesh and texture references and surface settings in an Edit-mode model or selection
+- Collision groups (Pro): inspect or configure groups in Workspace or an independent preview world, and identify when a preview world uses Workspace groups
 - Works with Claude Code, Claude Desktop, Grok Build (Cursor), Grok CLI, Codex CLI, Codex App, Gemini CLI, Antigravity / Antigravity IDE / Antigravity CLI; Dola Desktop uses manual local STDIO Custom Connector setup
 
 ## Sync policy and safety
@@ -151,6 +157,7 @@ Antigravity:
 
 - Install and setup: https://weppyai.com/en/install
 - Pro upgrade: https://weppyai.com/plans/
+- [Published analytics and logs](https://github.com/hope1026/weppy-roblox-mcp/blob/main/plugins/weppy-roblox-mcp/skills/weppy-roblox-mcp-guide/references/production-analytics.md)
 
 ## Requirements
 

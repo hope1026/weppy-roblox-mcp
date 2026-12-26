@@ -36,6 +36,10 @@ Use the [performance guide](performance.md) to separate client frame time, serve
 
 For example, sending a full collection to everyone scales with entries times recipients times updates. Batching can cut message count while the same entries still travel. Compare changed entries and interested recipients before moving shared decisions to clients. Plan how a new or returning client obtains an initial view and repairs a missed change. Measure bytes and time separately. Keep local decoration independent of shared outcomes.
 
+For a shared object that pushes players or blocks a passage, keep the physical assembly or collider the game needs and verify contact and ownership in multiplayer. If attachments only show state, consider a compact authoritative record such as an object ID, variant and phase. The server keeps the hit and interaction rules. Each client can clone the matching visual template and keep it aligned with the object. Decide which visual feedback must be present even if this client skips cosmetic details.
+
+Send enough current state for joins and refreshes, and apply it when a streamed target appears or reenters. Release local copies and pending work when the target leaves. Check that a late load cannot replace a newer variant and that the visual returns in the right state when the target streams back. Compare network, server and client cost at [each stage of the object's lifetime](performance.md#compare-the-cost-of-repeated-content).
+
 When two effects were disabled together, test each separately before choosing one. Keep the same device, scene and player task. Compare again at target load and verify the original interaction still works. Report unmeasured capacity as an open question.
 
 ## Verify the tradeoff

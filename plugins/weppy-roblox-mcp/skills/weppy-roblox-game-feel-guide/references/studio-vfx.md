@@ -30,6 +30,8 @@ If the exhaust looks like identical white beads, try a soft-edged texture and va
 
 ## Scale effects by distance and importance
 
+When many effects overlap, [compare the first burst, sustained fire and cleanup](../../weppy-roblox-project-guide/references/performance.md#compare-the-cost-of-repeated-content) at the same camera distance. Check that emitters and their event connections are released or returned to a bounded pool.
+
 Choose the local presentation when an impact arrives. At close range, keep the flash and direction readable. If the blast fills the screen, thin overlapping smoke first. At medium range, reduce the particle count passed to `ParticleEmitter:Emit()` for a burst or lower `Rate` for continuous exhaust. Skip creating a distant or offscreen one-shot decoration when it conveys no useful information. A persistent plume can resume when the camera approaches. [Roblox particle emitters](https://create.roblox.com/docs/effects/particle-emitters)
 
 Give a distant attack that can still reach the player a clear direction or danger boundary even when decorative debris is omitted. Keep the timing and footprint of the actual hit unchanged. Choose the cutoffs using the game's camera, screen coverage, simultaneous effects and target hardware. Replay the busiest exchange at multiple distances and compare frame times and warning readability. For server or network costs, use [Game performance](../../weppy-roblox-project-guide/references/performance.md).

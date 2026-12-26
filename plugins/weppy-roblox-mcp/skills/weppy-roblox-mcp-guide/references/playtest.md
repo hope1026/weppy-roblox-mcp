@@ -130,11 +130,49 @@ If a completed session returns `session_not_found` after a Bridge restart, check
 
 For UI interaction checks, wait for the target UI, capture semantic UI structure and geometry, then use VirtualInput. `snapshot_gui` may target `{root:"PlayerGui",segments:[]}` for a bounded UI Studio runtime review and records stable node identity, viewport, text fit, ScreenGui layer/inset, and truncation. Keep input delivery and `GuiButton.Activated` observation as separate evidence, and verify server effects in a separate server step. Semantic UI, interaction, and screenshot evidence are recorded separately.
 
+For a round trip that tests streaming, follow [Check streaming on a round trip](../../weppy-roblox-project-guide/references/performance.md#check-streaming-on-a-round-trip).
+
 Use a client `query_descendants` step under `{root:"Character",segments:[]}` with a class or name filter to discover engine-generated objects, then `query_instance` to read specific properties. A lookup that returns `truncated` has only partial coverage. A property error identifies the affected property and preserves the other values. A required query with a property error fails its step.
 
 For a button that triggers a server action, use `input_click` to check input, `wait_for_instance` on an object the server creates as a result, and a required assertion for the expected state. A query records the value that was present. For visible motion, [compare the pose and timing](qa-direction.md#compare-motion) on the Play client. An interaction, a state assertion, and a captured image each provide different evidence.
 
 For a session paused at `await_input`, use `manage_studio.test_session_query` with the current `sessionId` and `stepId` to inspect the same Play client. Pass `query: {action:"query_descendants",args:{path:{root:"Character",segments:[]},className:"AnimationConstraint"}}` for a joint inventory. Read an individual joint with `query_instance` before continuing. These ad hoc reads are separate from the required steps that determine the test result.
+
+## Collect performance evidence
+
+Use Basic `manage_performance.capabilities` to check support. For an active structured Playtest, pass its `sessionId` and `role` to check the specific agent. Play can observe its server and registered client (`client-1`). Run can observe its server.
+
+Use the same `sessionId` and `role` for these Pro measurements. Add a short `phase` label to save the summary in that run's report.
+
+| Question | Action |
+|---|---|
+| What is happening now? | `manage_performance.stats` reads role-specific timing, network rates, memory and instance counts. Keep each metric in its reported unit. |
+| What contributes to the scene? | `manage_performance.scene` reads one supported `view`. The client defaults to `triangles` for render passes and draw calls. The server defaults to `instances`. Both can check available script, unparented instance, animation and audio views. |
+| How variable was this interval? | `manage_performance.sample` summarizes Stats over `durationMs` from 100 to 3500 (default 1000) at a requested `intervalMs` from 16 to 1000 (default 50). Check how many samples were valid for each metric. A p95 requires at least 20 values. |
+| What stayed allocated after cleanup? | `manage_performance.memory` reads total memory and available engine tags. Compare the same point after several cleanup cycles. If tag tracking is unavailable, keep that status with the total. |
+| Were new frames slow during a profiler capture? | `manage_performance.profile` reads new Studio process frames while MicroProfiler is already capturing. The agent reports the observed process scope and leaves capture settings alone. For event detail, inspect the capture in Studio. |
+
+Check support, completed sample counts, and any truncation or early end before using a measurement. An unavailable measurement is missing evidence. It leaves the test's behavioral assertions intact. In a batch, keep up to four performance requests in one session. When mixing them with other actions, use the same Studio target at the top level. Collection can affect the frames being measured, so ask for the views needed for the question.
+
+### Measure a scenario phase
+
+In `manage_studio.test_session_start`, set `scenario.performance.conditions` to the device, screen, quality, camera, load, frame cap, window focus and streaming conditions for the test. Use the exact keys `device`, `screen`, `quality`, `camera`, `load`, `frameCap`, `focus` and `streaming`. These are test annotations. Record whether the device was emulated and verify hardware performance on a representative actual device.
+
+Add up to six `scenario.performance.windows`. Each entry takes `phase`, `role`, `startStepId`, `endStepId` and optional `intervalMs`. For an interaction, start the window at the input step and end it at the response check. Name real step IDs in order and keep windows for the same role from overlapping. Sampling is requested before the first step. Check `status`, `startedAtMs` and `actionStartedAtMs`. If the first sample came after the action started, `window_started_late` identifies a partial interval. Keep it out of whole-interval comparisons. For an input wait, the reference time is the first input or the end of the wait if no input was sent. [Choose comparable measurement conditions](../../weppy-roblox-project-guide/references/performance.md)
+
+### Compare saved runs
+
+Use the same project and published `placeId` or verified `localCopyId` for both runs. For a connected Studio, use its specific `clientId` or `targetAlias`. A display name or Place ID zero cannot identify a local test copy.
+
+- `manage_performance.list_runs` lists saved reports. Pass `limit` to bound the page and use the returned `nextCursor` as `cursor` within the same scope.
+- `manage_performance.analyze_run` reads one `runId` from that list or the structured test's `recordId`. The `sessionId` refers to the active Studio test.
+- `manage_performance.compare_runs` compares `runId` with `baselineRunId`. Review any mismatch or missing data before considering deltas. Match the scenario, phase, role, measurement method, and the recorded conditions. Older reports can contain test results with no performance measurements.
+
+These summaries are also available in **Dashboard → Playtest → Automated Test Results**.
+
+### Investigate a published session
+
+For a report from a published experience, follow the [published play session workflow](production-analytics.md#inspect-a-published-play-session). It explains how to read reported FPS and memory, confirm the session and access method, and find server or client logs.
 
 ## Representative models
 

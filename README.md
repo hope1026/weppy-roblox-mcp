@@ -130,6 +130,8 @@ AI can directly handle scripts, instances, properties, terrain, lighting, assets
 - "Generate terrain with mountains and rivers, then place spawn points on flat areas."
 - "Search the Creator Store for a sword model and insert it into StarterPack."
 
+With Pro, you can inspect or configure collision groups in Workspace or an independent preview world. For a preview world that shares Workspace groups, the inspection identifies Workspace as the source.
+
 ### 2) Multi-Place work: Split one request across several Studio windows
 
 Many Roblox experiences are not a single Place. WEPPY lets you keep up to five Studio windows connected to one MCP server, then route work by Studio ID.
@@ -151,6 +153,10 @@ WEPPY Assets turns a natural-language asset request into a Studio-ready result.
 - Save generated images, Decals, and RBXM files to the local Asset Library
 - Upload images through Roblox Open Cloud and reuse place-specific or shared assets
 - Apply the returned asset URI to ImageLabel, Decal, Texture, or other Studio properties
+- With Pro, inspect an Edit-mode model or selection to see which copies share mesh and texture references and where their surface settings differ.
+- With Pro and an authorized Open Cloud API key, check a registered asset’s version history and the dependencies Roblox reports for a chosen version. [Asset version and dependency guide](plugins/weppy-roblox-mcp/skills/weppy-roblox-assets-guide/references/open-cloud-upload.md#read-registered-asset-versions-and-dependencies)
+- With Pro, review an upload job's files, Creator and costs before submitting. Resume from saved progress and save the confirmed IDs as a local map. [Asset upload jobs](plugins/weppy-roblox-mcp/skills/weppy-roblox-assets-guide/references/asset-upload-jobs.md)
+- With Pro and an authorized Open Cloud API key, read the notes Roblox returns for package versions. [Package version notes](plugins/weppy-roblox-mcp/skills/weppy-roblox-assets-guide/references/open-cloud-upload.md#read-package-version-notes)
 
 ![WEPPY Dashboard Assets - local Asset Library items and Roblox upload status](https://raw.githubusercontent.com/hope1026/weppy-roblox-mcp/main/docs/assets/screenshots/dashboard/dashboard_assets.png)
 
@@ -182,6 +188,10 @@ The first validation that needs the companion parser downloads the exact `luau-p
 ### 6) Playtest: Let AI run and verify tests automatically
 
 Ordinary runtime checks use a structured Play session. AI can wait for game UI, inspect its semantic structure and geometry, deliver virtual input, observe the UI response, and verify the resulting server state in separate evidence steps. The local Dashboard groups the saved result by server, client UI, interaction, and visual evidence so you can review what passed and why.
+
+Basic shows which performance measurements are available in a structured Playtest. Pro can measure a short client or server interval, save a test phase, and compare it with a previous run in **Automated Test Results**. Use matching device, camera and workload conditions. Pro can also inspect streaming readiness and check collision geometry before you run a test. [Playtest performance guide](plugins/weppy-roblox-mcp/skills/weppy-roblox-mcp-guide/references/playtest.md#collect-performance-evidence)
+
+For a published experience, Basic lists the Roblox metrics and the dimensions you can use. Pro can compare periods, read alert incidents, and investigate a specific server or play session. Use a configured Open Cloud key or choose official Studio MCP for supported reads in the same published experience. Alerts and incidents require a key. [Published analytics and logs](plugins/weppy-roblox-mcp/skills/weppy-roblox-mcp-guide/references/production-analytics.md)
 
 In the WEPPY plugin, **Overview** shows up to three Watch Values, with pinned entries first. **Connection** shows which links are ready. Open **Test** in Edit on Basic or Pro to create a profile, choose one active profile and save local defaults. Use **Manage profile** next to the profile picker to rename it. Select an object in Explorer, choose **+ Add** in the **Watch** section, then confirm the field and role with **Add Watch**. Saving a default leaves the Place unchanged.
 

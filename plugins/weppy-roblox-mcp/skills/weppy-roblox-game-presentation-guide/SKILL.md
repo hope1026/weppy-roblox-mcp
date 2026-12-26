@@ -51,6 +51,8 @@ For image parts, consider the available `weppy-roblox-assets-guide` and its [gen
 
 For Studio operations, use the available `weppy-roblox-mcp-guide`; for natural terrain, the `weppy-roblox-environment-guide`; for the first motion and feedback of a new action or later tuning, the [game feel guide](../weppy-roblox-game-feel-guide/SKILL.md). Loading this guide does not require those workflows or adding effects.
 
+For a crowd or a set of interchangeable accessories, [compare the first appearance and later swaps](../weppy-roblox-project-guide/references/performance.md#compare-the-cost-of-repeated-content) while checking that each pose and attachment still reads from the gameplay camera.
+
 ## Observe and adapt
 
 When reviewing a game, [review the decision in play](references/art-direction.md#review-the-decision-in-play). Rank observed functional impact first, potential confusion next and optional finish last. Tie the priority to a specific view or event. Preserve what works. Offer a way to verify the change without treating an untested concern as a failure.

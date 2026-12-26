@@ -1,5 +1,7 @@
 # Open Cloud Upload Reference
 
+For several originals or a saved upload job, use the [asset upload job workflow](asset-upload-jobs.md).
+
 ## Roblox Studio MCP for local file uploads
 
 Use `manage_open_cloud_assets.capabilities` to check the supported category and extension. Then use `manage_open_cloud_assets.upload` with `provider="studio"`, the category, original file path, and the published target `placeId`. Mesh uses the API key method. Before submitting, show the file, Place and its Roblox user or group owner. The login determines upload permissions. The owner of the game open in Studio owns the uploaded asset.
@@ -35,7 +37,23 @@ Use MP4 or MOV, at most 5 minutes and 4096 × 2160 pixels. Roblox requires uploa
 6. Use `manage_open_cloud_assets.upload` for a new remote asset. It copies the source into the selected Asset Library scope, tracks upload or processing state, and returns the stable Asset Library ID with Roblox metadata.
 7. Use `manage_open_cloud_assets.link` when a non-Decal Roblox asset already exists. It verifies the remote asset and connects the existing ID to the local source without another upload. The link action rejects Decal wrapper IDs because the Asset Library requires the backing Image asset ID. Do not call `upload` to backfill an existing ID.
 8. Use `manage_open_cloud_assets.update` only when the user explicitly asks to change an existing asset ID.
-9. Use `manage_open_cloud_assets.operation_status` when a standalone operation must be checked. The Dashboard also resumes bounded status refresh for Asset Library items that remain in processing.
+9. Use `manage_open_cloud_assets.operation_status` with the `libraryAssetId`, category and original scope for a managed attempt, or `operationId` for a standalone request. The Dashboard also refreshes Asset Library items that remain in processing.
 10. Verify `assetLibraryAssetId`, Roblox asset ID and URI, operation status, Creator, scope, and the preserved local source.
 
 The Dashboard lists local Asset Library items, not every asset owned by the Roblox user or group. WEPPY does not expose remote Roblox asset deletion, archive, or restore actions. Never pass a raw API key in tool parameters, logs, or skill output.
+
+## Read registered asset versions and dependencies
+
+With Pro and a configured Open Cloud API key, use `manage_open_cloud_assets.info` for asset metadata and `manage_open_cloud_assets.list_versions` for registered version history. Pass the exact decimal-string `assetId`. Use `profileId` when selecting an existing key with `asset:read` access to the owning user or group. For a Place, `publishedOnly=true` filters to versions Roblox marks as published. Use deployment evidence to identify which Place version is running. An upload's operation status describes its processing.
+
+For a model found in [the publishing check](generated-assets.md#check-assets-before-publishing), pass its `assetId` to `manage_open_cloud_assets.list_dependencies`. Pass a known `assetVersion` as `versionNumber` to inspect that registered version. If omitted, Roblox resolves the latest published version. Inspect reported children, types and access states. The experimental Roblox endpoint uses `asset-permissions:read` and applies the key's access to that asset. For a denied lookup, check the selected profile's scope and access to the owning user or group.
+
+Each action returns one page. Use `nextPageToken` as `pageToken` with the same key, asset and query. For dependencies, keep the returned `sourceVersionNumber` as `versionNumber` on later pages. Preserve access-denied, missing and unreported states, and check loading separately in the target Experience. [Roblox Assets API](https://create.roblox.com/docs/cloud/reference/features/assets)
+
+## Read package version notes
+
+Use `manage_open_cloud_assets.list_package_notes` with Pro and a configured Open Cloud API key that has `asset.package:read` and access to the owning Roblox user or group. Choose the key with `profileId` when needed. The lookup works with uploads disabled and without a Studio connection.
+
+Pass an `assetId` with optional `versionNumbers` to read one asset, or `packageVersions` pairs of `assetId` and `versionNumber` to read multiple assets. Pass IDs and versions as decimal strings, and select up to 25 versions per call when specifying them. Select specific versions if the full result is too large. Use `missingVersions` to report requested versions Roblox omitted. A general asset can return an empty result.
+
+If a batch omits a version you need, repeat the lookup with the same profile and pass that `assetId` and version in `versionNumbers`. Roblox may return that version with a blank note in the single-asset lookup. A permission denial calls for checking the scope and owner access. Treat the notes as plain text, and use separate evidence for the registered version history and the Place version running in Roblox. [Roblox package version notes API](https://create.roblox.com/docs/cloud/reference/features/assets#PackageVersionNote_GetAssetVersionNotes)

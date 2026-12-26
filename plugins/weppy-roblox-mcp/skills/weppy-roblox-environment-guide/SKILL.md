@@ -9,7 +9,7 @@ For camera, space, character, and UI relationships, consider the available `wepp
 
 For layered floors or props along a player route, follow [Walk the affected route](references/environment-workflow.md#walk-the-affected-route). This also applies to existing and hand-built maps.
 
-For a hand-built world, choose the material and collision role of a road, wall or post when placing it. Check the player-height approach and one plausible obstruction before repeating a prop family.
+For a hand-built world, choose the material and collision role of a road, wall or post when placing it. Check the player-height approach and one plausible obstruction before repeating a prop family. For dense scenery, [compare loading and steady play](../weppy-roblox-project-guide/references/performance.md#compare-the-cost-of-repeated-content) along the same approach before scattering the full set.
 
 When a space should feel active, choose motion that suits its role using [environment motion](references/environment-workflow.md#give-environment-objects-a-reason-to-move). For smoke, steam or another environmental effect, use the [Studio VFX guide](../weppy-roblox-game-feel-guide/references/studio-vfx.md#moving-airship-exhaust).
 
