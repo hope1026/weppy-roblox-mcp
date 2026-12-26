@@ -12,6 +12,14 @@ Start with what the player experiences, the devices the game supports and a scen
 
 Roblox documents the tradeoffs for [scripts, physics, replication, memory and rendering](https://create.roblox.com/docs/performance-optimization/improve). Use the [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) to identify work within a slow frame and the [Performance Dashboard](https://create.roblox.com/docs/performance-optimization/monitor) to check trends after publishing.
 
+## Measure animation cost
+
+When many actors repeat a motion, compare [clip playback and live pose calculation](../../weppy-roblox-game-feel-guide/references/game-feel-patterns.md#choose-how-to-play-the-motion) on the same rigs. Keep the same visible actor count, movement and corrections. Note differences such as scanning the scene versus using cached actors.
+
+- Measure first use and retained memory separately. Reuse a loaded track on its Animator when appropriate. Check what remains after actors leave.
+- Warm up both versions, vary run order and measure without recording. Compare typical and slow frames. Include engine [animation evaluation](https://create.roblox.com/docs/performance-optimization/microprofiler/tag-table) alongside script work. Elapsed time between callbacks can include unrelated work.
+- Report the measured interval and whole-frame time separately. Distinguish a stress test from the expected crowd on a target device. If reducing distant updates, verify that important attack cues remain timely.
+
 ## Let clients find candidates and servers decide outcomes
 
 - **Pickup.** The client finds nearby items and highlights the one under the cursor. On interaction it sends the item ID. On the server, bound request frequency and verify that the item exists, is within reach and can be claimed by this player. If two players request it together, claim it once before awarding it. The server can skip continuously scanning each player's view.

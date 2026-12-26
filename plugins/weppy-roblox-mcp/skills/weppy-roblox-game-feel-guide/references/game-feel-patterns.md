@@ -10,15 +10,31 @@ For a forceful swing, plant the supporting foot and shift weight through the kne
 
 For procedural motion, sample each phase by elapsed time relative to its duration. For example, a drive can use squared progress and the return can ease out. Keep contact aligned with the actual hit window as speed changes. Watch at play speed for stiff synchronized joints, a drifting grip or a snap on interruption.
 
+### Choose how to play the motion
+
+Follow the creator's workflow. For a repeatable motion, first look for a compatible clip to play through an `AnimationTrack`, including on custom rigs. If none fits, author a clip or [bake a scripted sequence](#bake-a-repeatable-motion). If the same gait just gets faster, try adjusting playback speed. If stride length, support or posture changes, compare a distinct run cycle or blend. Check foot slip against actual travel through starts, turns, stops and loop boundaries.
+
+Calculate adjustments for aim, terrain height, residual recoil or impact direction at runtime. A common flinch can use the incoming direction relative to the target, scaled by strength and resistance. A simple spinning shaft may need only a script.
+
+When mixing layers, identify who moves the root and who writes each joint. For a grip adjustment on a `Motor6D`, apply it in [PreSimulation](https://create.roblox.com/docs/performance-optimization/microprofiler/task-scheduler) to the fresh pose from the Animator. If the joint has no fresh pose, use an unmodified baseline so the previous correction cannot accumulate. On interruption, remove only the correction you still own.
+
+### Bake a repeatable motion
+
+Baking saves poses as keyframes so a track can replay them. Use the project's authoring tools and keep the editable source. Try one representative action on the actual rig before converting a set.
+
+1. Sample the fixed motion at known times. For a `KeyframeSequence`, build each keyframe's poses in the target rig's joint hierarchy. Preserve preparation, contact, recovery and any loop seam. Leave live corrections out. For a stationary strike, separate the body's motion from travel controlled by the game.
+2. To reduce keys, interpolate between retained poses and restore samples where a foot or tool tip drifts most. A small shoulder error can move a long tool far. Check both the joint rotations and the tool tip at the scales used in play.
+3. [Compare playback](../../weppy-roblox-mcp-guide/references/qa-direction.md#compare-motion) on the target rig, including between keys. When the track takes over, disable the original calculation for the baked layer. Check [repeated playback cost](../../weppy-roblox-project-guide/references/performance.md#measure-animation-cost) if performance motivates the change. Follow the [animation asset workflow](../../weppy-roblox-assets-guide/references/asset-library.md#animation-clips) for local previews and authorized uploads.
+
 ## Combat impact
 
 **Feedback per event.** Give immediate input acknowledgement where the rules allow. Make hit and miss distinguishable with cues appropriate to the target, even if it resists movement. One sweep might play a single impact sound with a local spark on each victim. Keep separate strikes distinct. If using [damage numbers](../../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#damage-numbers), anchor them to the same contact.
 
-**First implementation.** Read the action's timing, hit rule and weapon or character setup. For rapid fire, a short recoil and muzzle cue can acknowledge each shot while the aim stays steady. Show a target reaction at the confirmed contact point on a hit. An unobstructed miss has only the firing cues. For a dodgeable slam, a raised pose and a readable danger area can anticipate the strike, followed by a localized impact when the existing hit window opens and a recovery pose as control returns. Choose movement that reads with the actual rig and gameplay camera. Match the game's visual style and reduce layered effects if repeated use hides the next attack. Try the action at normal speed, including a miss and a repeat or interruption, before copying its timing to other abilities.
+**First implementation.** Read the action's timing and hit rule, then [choose the motion](#choose-how-to-play-the-motion) for the weapon or character. For rapid fire, a short recoil and muzzle cue can acknowledge each shot while the aim stays steady. Show a target reaction at the confirmed contact point on a hit. An unobstructed miss has only the firing cues. For a dodgeable slam, a raised pose and a readable danger area can anticipate the strike, followed by a localized impact when the existing hit window opens and a recovery pose as control returns. Choose movement that reads with the actual rig and gameplay camera. Match the game's visual style and reduce layered effects if repeated use hides the next attack. Try the action at normal speed, including a miss and a repeat or interruption, before copying its timing to other abilities.
 
-**A traveling energy orb.** On local input, show the cast and launch flash immediately if the skill should feel responsive. While the flash is visible, read the firing Attachment after the character pose updates each frame. Start the orb at the launch position and let it follow its own path as the character moves or turns.
+**A traveling energy orb.** When local feedback fits, acknowledge input with the cast pose. At launch, read the firing Attachment after the pose updates and start the flash and orb there. An instant shot can do both on input. Cancelling during wind-up should leave no shot. The flash can follow the muzzle while the orb moves independently.
 
-If the game predicts contact, show a brief cue only when the orb reaches a target under the local hit rule. When the server confirms a hit, show any missing impact at the confirmed position, even if the firing Attachment has moved. Match the cast and target to cues already shown so the shooter hears the launch and sees each intended impact once. On rejection, let provisional cues end. See [Skills and gameplay effects](../../weppy-roblox-project-guide/references/combat-skills.md) for result handling.
+If the game predicts contact, show a brief cue only when the orb reaches a target under the local hit rule. When the server confirms a hit, show any missing impact at the confirmed position, even if the firing Attachment has moved. Use [prediction and confirmation](../../weppy-roblox-project-guide/references/combat-skills.md#prediction-and-confirmation) to distinguish successive hits on one target from a repeat of the same result.
 
 For an unclear attack footprint or a burst that obscures the next attack, see the [boss ground slam](studio-vfx.md#boss-ground-slam).
 
@@ -26,7 +42,7 @@ For an unclear attack footprint or a burst that obscures the next attack, see th
 
 **Options:**
 
-- Align the contact pose, hit sound, and a readable reaction with the confirmed hit. One clear cue may be enough; all feedback channels do not need to fire together.
+- Time the contact pose to the strike. If confirmation arrives later, add the missing hit cue without replaying the swing.
 - Consider a brief, selective pause of the attacker's or target's visible animation at contact when a punctuated, stylized impact fits. Hitstop is distinct from gameplay stun: pausing presentation need not change movement, collision, damage timing, or input acceptance.
 - Use anticipation, contact, and recovery to distinguish a heavy attack from a quick one when that rhythm is part of the design. Changing gameplay wind-up or recovery also changes balance and needs to be within the requested scope.
 - Small camera or controller feedback can complement the hit when wanted. Respect camera stability and reduced-motion preferences; a clear pose, sound, or localized effect may already communicate enough.

@@ -1542,27 +1542,27 @@ set the audio listener type/target.
 
 ## Tool: `manage_animation`
 
-[PRO] Animation: load, play, stop animations. Get animation tracks from humanoid/controller.
+[PRO] Load, play, and stop animation tracks. Query playing tracks on a Humanoid or AnimationController.
 
 ### `manage_animation.load`
 
-load an animation on a Humanoid/AnimationController.
+Load an animation on a Humanoid or AnimationController and return its trackId.
 
 - Tier: `pro`
 - Route: `plugin`
 - Execution mode: `unspecified`
 - Param aliases: none
-- Required params: none
+- Required params:
+  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Required for load and get_tracks. Play and stop select the track by trackId and ignore path.
+  - `animationId` - string - Roblox animation asset ID (e.g., "rbxassetid://1234567"). Required for load.
 - Optional params:
-  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Used by: load, play, stop, get_tracks.
-  - `animationId` - string - Roblox animation asset ID (e.g., "rbxassetid://1234567"). Used by: load.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
 ### `manage_animation.play`
 
-play a loaded animation track.
+Play a loaded animation track by trackId.
 
 - Tier: `pro`
 - Route: `plugin`
@@ -1571,18 +1571,18 @@ play a loaded animation track.
 - Required params:
   - `trackId` - string - Animation track identifier returned by load. Used by: play (required), stop (required).
 - Optional params:
-  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Used by: load, play, stop, get_tracks.
+  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Required for load and get_tracks. Play and stop select the track by trackId and ignore path.
   - `speed` - number - Playback speed multiplier. Used by: play. Default: 1.
   - `fadeTime` - number - Fade time in seconds when starting/stopping. Used by: play, stop. Default: 0.1.
   - `weight` - number - Animation weight (0-1) for blending. Used by: play. Default: 1.
-  - `priority` - "Core" | "Idle" | "Movement" | "Action" | "Action2" | "Action3" | "Action4" - Animation priority. Used by: play.
+  - `priority` - "Core" | "Idle" | "Movement" | "Action" | "Action2" | "Action3" | "Action4" - Accepted by play for compatibility. The current handler ignores this parameter and leaves the track priority unchanged.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
 ### `manage_animation.stop`
 
-stop a playing animation.
+Stop a loaded animation track by trackId.
 
 - Tier: `pro`
 - Route: `plugin`
@@ -1591,7 +1591,7 @@ stop a playing animation.
 - Required params:
   - `trackId` - string - Animation track identifier returned by load. Used by: play (required), stop (required).
 - Optional params:
-  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Used by: load, play, stop, get_tracks.
+  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Required for load and get_tracks. Play and stop select the track by trackId and ignore path.
   - `fadeTime` - number - Fade time in seconds when starting/stopping. Used by: play, stop. Default: 0.1.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -1599,15 +1599,15 @@ stop a playing animation.
 
 ### `manage_animation.get_tracks`
 
-list all loaded animation tracks.
+Query playing tracks on a Humanoid or AnimationController. Only tracks registered by WEPPY include a trackId.
 
 - Tier: `pro`
 - Route: `plugin`
 - Execution mode: `unspecified`
 - Param aliases: none
-- Required params: none
+- Required params:
+  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Required for load and get_tracks. Play and stop select the track by trackId and ignore path.
 - Optional params:
-  - `path` - string - Path to the Humanoid, AnimationController, or Model containing one. Used by: load, play, stop, get_tracks.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
