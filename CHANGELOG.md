@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.24.0] - 2026-12-26
+
+Update the MCP server and Roblox Studio plugin together, then restart Studio.
+
+### Features
+
+- **Plan lighter models with AI** — WEPPY can suggest which parts need collisions, which details can stay decorative, and where to reuse meshes and textures. With Pro, inspect existing models to find copies that use different assets or surface settings.
+- **Compare playtest performance** — With Pro, measure frame time and memory use during a specific part of a Studio playtest. Compare matching runs in the dashboard to see whether a change helped when models first appeared or while they stayed on screen.
+- **Review a published experience** — With Pro and the appropriate Roblox permissions, compare metrics such as daily active users and average playtime across two periods. Investigate alerts and inspect individual sessions for device type, minimum frame rate, and peak memory use. Basic lists supported performance measurements and Roblox metrics.
+- **Resume asset uploads** — With Pro, review files, ownership, and estimated costs before submitting a batch. If an upload stops, check the status of each item and retry eligible failures without resubmitting completed items. You can also review asset versions, dependencies, and package version notes with the required Roblox permissions.
+
+### Bug Fixes
+
+- **Keep UI layout requests on track** — A folder name containing “Review” could cause WEPPY to return review instructions when you asked for a layout. WEPPY now checks your request before switching to a UI review.
+
 ## [2.23.6] - 2026-12-26
 
 Update the MCP server and Roblox Studio plugin together, then restart Studio.

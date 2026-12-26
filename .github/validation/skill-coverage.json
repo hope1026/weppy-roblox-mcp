@@ -1,8 +1,11 @@
 {
   "version": 1,
   "trackedTools": [
+    "manage_analytics",
     "manage_assets",
     "manage_open_cloud_assets",
+    "manage_performance",
+    "manage_physics",
     "manage_studio",
     "manage_ui",
     "manage_sync"
@@ -29,6 +32,11 @@
       "skill": "weppy-roblox-assets-guide",
       "reference": "references/generated-assets.md",
       "actions": ["manage_assets.generate_model"]
+    },
+    "mesh-usage": {
+      "skill": "weppy-roblox-assets-guide",
+      "reference": "references/generated-assets.md",
+      "actions": ["manage_assets.inspect_mesh_usage"]
     },
     "creator-store": {
       "skill": "weppy-roblox-assets-guide",
@@ -58,7 +66,24 @@
         "manage_open_cloud_assets.link",
         "manage_open_cloud_assets.update",
         "manage_open_cloud_assets.info",
+        "manage_open_cloud_assets.list_versions",
+        "manage_open_cloud_assets.list_dependencies",
+        "manage_open_cloud_assets.list_package_notes",
         "manage_open_cloud_assets.operation_status"
+      ]
+    },
+    "asset-upload-jobs": {
+      "skill": "weppy-roblox-assets-guide",
+      "reference": "references/asset-upload-jobs.md",
+      "actions": [
+        "manage_open_cloud_assets.prepare_upload_job",
+        "manage_open_cloud_assets.check_upload_job",
+        "manage_open_cloud_assets.list_upload_jobs",
+        "manage_open_cloud_assets.get_upload_job",
+        "manage_open_cloud_assets.run_upload_job",
+        "manage_open_cloud_assets.refresh_upload_job",
+        "manage_open_cloud_assets.recover_upload_job",
+        "manage_open_cloud_assets.write_upload_job"
       ]
     },
     "studio-ui-preview": {
@@ -121,6 +146,56 @@
         "manage_ui.delete",
         "manage_ui.preview",
         "manage_ui.check"
+      ]
+    },
+    "streaming-readiness": {
+      "skill": "weppy-roblox-project-guide",
+      "reference": "references/performance.md",
+      "actions": ["workspace_state.streaming_readiness"]
+    },
+    "playtest-performance": {
+      "skill": "weppy-roblox-mcp-guide",
+      "reference": "references/playtest.md",
+      "actions": [
+        "manage_performance.capabilities",
+        "manage_performance.stats",
+        "manage_performance.scene",
+        "manage_performance.sample",
+        "manage_performance.memory",
+        "manage_performance.profile",
+        "manage_performance.list_runs",
+        "manage_performance.analyze_run",
+        "manage_performance.compare_runs"
+      ]
+    },
+    "production-analytics": {
+      "skill": "weppy-roblox-mcp-guide",
+      "reference": "references/production-analytics.md",
+      "actions": [
+        "manage_analytics.capabilities",
+        "manage_analytics.metrics",
+        "manage_analytics.dimension_values",
+        "manage_analytics.query",
+        "manage_analytics.compare",
+        "manage_analytics.operation",
+        "manage_analytics.alerts",
+        "manage_analytics.incidents",
+        "manage_performance.live_sessions",
+        "manage_performance.live_session",
+        "manage_performance.server_filters",
+        "manage_performance.servers",
+        "manage_performance.server_logs",
+        "manage_performance.client_logs"
+      ]
+    },
+    "collision-groups": {
+      "skill": "weppy-roblox-project-guide",
+      "reference": "references/performance.md",
+      "actions": [
+        "manage_physics.get_groups",
+        "manage_physics.register_group",
+        "manage_physics.set_collidable",
+        "manage_physics.audit_geometry"
       ]
     },
     "sync": {

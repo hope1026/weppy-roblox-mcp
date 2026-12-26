@@ -26,7 +26,7 @@ jobs:
           const expectedSkills = [
             {
               name: 'weppy-roblox-mcp-guide',
-              references: ['mcp-actions.md', 'multi-studio-routing.md', 'ui-studio.md', 'playtest.md', 'qa-direction.md', 'chat-and-player-text.md'],
+              references: ['mcp-actions.md', 'multi-studio-routing.md', 'ui-studio.md', 'playtest.md', 'production-analytics.md', 'qa-direction.md', 'chat-and-player-text.md'],
             },
             {
               name: 'weppy-roblox-sync-guide',
@@ -34,7 +34,7 @@ jobs:
             },
             {
               name: 'weppy-roblox-assets-guide',
-              references: ['asset-library.md', 'creator-store.md', 'generated-assets.md', 'local-image-preview.py', 'studio-upload.md', 'open-cloud-upload.md'],
+              references: ['asset-library.md', 'asset-upload-jobs.md', 'creator-store.md', 'generated-assets.md', 'local-image-preview.py', 'studio-upload.md', 'open-cloud-upload.md'],
             },
             {
               name: 'weppy-roblox-environment-guide',
@@ -255,6 +255,26 @@ jobs:
               throw new Error(`Duplicate workflow action mapping: ${exception.action}`);
             }
             mappedActions.add(exception.action);
+          }
+
+          const jobActions = [...generatedActions.matchAll(/^### `(manage_open_cloud_assets\.[a-z_]+_upload_jobs?)`$/gm)]
+            .map((match) => match[1]);
+          const assetReferences = [
+            ['open-cloud-assets', 'references/open-cloud-upload.md', ['manage_open_cloud_assets.list_package_notes']],
+            ['asset-upload-jobs', 'references/asset-upload-jobs.md', jobActions],
+          ];
+          for (const [groupName, reference, actions] of assetReferences) {
+            const group = coverage.groups?.[groupName];
+            if (group?.skill !== 'weppy-roblox-assets-guide' || group.reference !== reference || actions.length === 0) {
+              throw new Error(`Invalid asset workflow reference: ${groupName}`);
+            }
+            const markdown = fs.readFileSync(path.join(root, 'plugins/weppy-roblox-mcp/skills', group.skill, reference), 'utf8');
+            for (const action of actions) {
+              if (!group.actions.includes(action) || !markdown.includes('`' + action + '`')
+                || !generatedActions.includes('### `' + action + '`')) {
+                throw new Error(`Missing asset workflow guidance for ${action}: ${reference}`);
+              }
+            }
           }
 
           console.log('✓ Public repo WEPPY Roblox AI Toolkit layout verified');

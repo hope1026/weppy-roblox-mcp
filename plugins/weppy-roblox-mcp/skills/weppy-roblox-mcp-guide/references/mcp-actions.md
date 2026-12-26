@@ -1614,11 +1614,11 @@ Query playing tracks on a Humanoid or AnimationController. Only tracks registere
 
 ## Tool: `manage_physics`
 
-[PRO] Physics collision groups: register, set collidable between groups, list groups.
+[PRO] Manage collision groups and inspect collision geometry in Workspace or a specified WorldModel.
 
 ### `manage_physics.register_group`
 
-register a new collision group with PhysicsService.
+register a collision group in Workspace or a specified independent WorldModel.
 
 - Tier: `pro`
 - Route: `plugin`
@@ -1627,13 +1627,14 @@ register a new collision group with PhysicsService.
 - Required params:
   - `groupName` - string - Collision group name. Used by: register_group (required).
 - Optional params:
+  - `worldRoot` - object - Optional collision-group target inside the selected Studio. Defaults to Workspace. A WorldModel that uses Workspace collision groups can be read here, with Workspace reported as the source. To change the shared groups, explicitly target Workspace.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
 ### `manage_physics.set_collidable`
 
-set whether two groups can collide.
+set and verify whether two registered groups can collide in Workspace or a specified independent WorldModel.
 
 - Tier: `pro`
 - Route: `plugin`
@@ -1644,13 +1645,14 @@ set whether two groups can collide.
   - `group2` - string - Second collision group name. Used by: set_collidable (required).
   - `collidable` - boolean - Whether the two groups can collide. Used by: set_collidable (required).
 - Optional params:
+  - `worldRoot` - object - Optional collision-group target inside the selected Studio. Defaults to Workspace. A WorldModel that uses Workspace collision groups can be read here, with Workspace reported as the source. To change the shared groups, explicitly target Workspace.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
 ### `manage_physics.get_groups`
 
-list all registered collision groups.
+list the selected world's registered collision groups and report the actual source world.
 
 - Tier: `pro`
 - Route: `plugin`
@@ -1658,6 +1660,29 @@ list all registered collision groups.
 - Param aliases: none
 - Required params: none
 - Optional params:
+  - `worldRoot` - object - Optional collision-group target inside the selected Studio. Defaults to Workspace. A WorldModel that uses Workspace collision groups can be read here, with Workspace reported as the source. To change the shared groups, explicitly target Workspace.
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
+### `manage_physics.audit_geometry`
+
+Inspect collision settings of selected objects or sourcePath in Edit. Use worldRoot for an independent WorldModel. Optional rays observe one segment each. Optional collision property comparison reads two distinct parts. Turn on Collision fidelity in Studio Visualization Options before recording an overlay capture reference.
+
+- Tier: `pro`
+- Route: `plugin`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `worldRoot` - object - Optional collision-group target inside the selected Studio. Defaults to Workspace. A WorldModel that uses Workspace collision groups can be read here, with Workspace reported as the source. To change the shared groups, explicitly target Workspace.
+  - `comparisonPath` - string - Path to a separate part of the same class and world. Requires sourcePath to identify one MeshPart or PartOperation. Compares CollisionFidelity and CollisionPrecision settings.
+  - `geometryProbes` - array<object> - Optional rays against specific audited parts in the selected WorldRoot. Uses Default collision group and respects CanCollide.
+  - `overlayEvidence` - object - Only supply after confirming the Studio native Collision fidelity overlay appears on the audited part in the referenced capture.
+  - `sourcePath` - string - One unambiguous Studio instance path. Restricts the Edit diagnostic to that subtree.
+  - `maxDescendants` - integer - Maximum descendants to visit, excluding scan roots. Default 2000.
+  - `maxDepth` - integer - Maximum depth below a scan root. Default 16.
+  - `maxResults` - integer - Maximum rows returned per evidence category. Default 30.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
@@ -2178,7 +2203,7 @@ snap position to grid.
 
 ### `spatial_query.collision`
 
-AABB collision check.
+Estimate world-axis-aligned bounding-box overlap. Evidence source is aabb_broad_phase.
 
 - Tier: `pro`
 - Route: `plugin`
@@ -2195,7 +2220,7 @@ AABB collision check.
 
 ## Tool: `manage_assets`
 
-[PRO] Asset management: insert models by ID, get asset info, search creator store, insert free models/packages, export selection JSON, generate/review Roblox models, round-trip .rbxm files through Asset Library, and generate local thumbnails.
+[PRO] Asset management: insert models by ID, get asset info, search creator store, insert free models/packages, export selection JSON, inspect MeshPart references, generate/review Roblox models, round-trip .rbxm files through Asset Library, and generate local thumbnails.
 
 ### `manage_assets.insert`
 
@@ -2314,7 +2339,7 @@ return a JSON snapshot of the current Studio selection.
   - `format` - string - Export format. Used by: export_selection_json.
   - `includeProperties` - boolean - Include all properties in export. Used by: export_selection_json. Default: false.
   - `includeChildren` - boolean - Include children in export. Used by: export_selection_json. Default: false.
-  - `maxDepth` - number - Maximum depth for recursive child export. Used by: export_selection_json. Default: 5.
+  - `maxDepth` - number - Maximum depth below the root. For inspect_mesh_usage, use an integer from 1 to 64 (default 16). Also used by export_selection_json (default 5), review_model, and generate_model.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
@@ -2355,7 +2380,7 @@ serialize one Studio instance path to a local Asset Library .rbxm asset.
 - Param aliases: none
 - Required params:
   - `category` - string - For search, use model (default), decal (Creator Store listing), or image (the backing image of a matching decal). Also used by export_selection_rbxm, export_path_rbxm, review_model, generate_model, import_rbxm, and generate_thumbnail. upload_asset may omit this and use assetType/selection auto-detection.
-  - `sourcePath` - string - Studio instance path to export, review, or upload. Used by: export_path_rbxm, review_model, upload_asset.
+  - `sourcePath` - string - Studio instance path. Used by export_path_rbxm, review_model, inspect_mesh_usage, and upload_asset. For inspect_mesh_usage, provide one unambiguous path such as game.Workspace.Showcase or omit it to use the current selection.
 - Optional params:
   - `contextId` - string - Optional execution context identifier. Used to continue an existing context for mutating actions.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
@@ -2388,7 +2413,7 @@ Inspect the model, project named parts in the current Studio view for a focused 
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: export_selection_rbxm, export_path_rbxm, review_model, import_rbxm, generate_thumbnail. Default: place.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
-  - `sourcePath` - string - Studio instance path to export, review, or upload. Used by: export_path_rbxm, review_model, upload_asset.
+  - `sourcePath` - string - Studio instance path. Used by export_path_rbxm, review_model, inspect_mesh_usage, and upload_asset. For inspect_mesh_usage, provide one unambiguous path such as game.Workspace.Showcase or omit it to use the current selection.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `description` - string - Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, upload_asset.
   - `thumbnailMode` - "none" | "auto" - Optional preview policy for export_selection_rbxm, export_path_rbxm, and review_model. Omit or use auto to follow the Asset Library setting for assets created with WEPPY. Use none to skip automatic creation for this save.
@@ -2401,9 +2426,26 @@ Inspect the model, project named parts in the current Studio view for a focused 
   - `modelExpectations` - object - Optional checks for review_model. An empty object requests observed appearance only. Supply target values from the user, source asset, or measured scene requirements.
   - `visualReview` - object - Plan one revision from the current Studio view. Supply a visible goal, any observation from the actual capture, exact part names in revision priority order to project on screen, and features to preserve. Repeat from the same view after editing.
   - `expectedGroups` - array<string> - Expected child/group names for generated or reviewed model QA. Used by: review_model, generate_model.
-  - `maxDescendants` - number - Maximum descendants to inspect during model QA. Used by: review_model, generate_model. Default: 500.
-  - `maxDepth` - number - Maximum depth for recursive child export. Used by: export_selection_json. Default: 5.
+  - `maxDescendants` - number - Maximum descendants to inspect, excluding roots. For inspect_mesh_usage, use an integer from 1 to 10000 (default 2000). Also used by review_model and generate_model (default 500).
+  - `maxDepth` - number - Maximum depth below the root. For inspect_mesh_usage, use an integer from 1 to 64 (default 16). Also used by export_selection_json (default 5), review_model, and generate_model.
   - `readiness` - "ready" | "review" | "blocked" - Optional readiness gate for Asset Library registration decisions. Used by: review_model, generate_model.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
+### `manage_assets.inspect_mesh_usage`
+
+Inspect a path or the current selection in Studio Edit mode. Report MeshPart references, surface variants, and part flags without changing the scene. Draw calls, FPS and memory are unmeasured.
+
+- Tier: `pro`
+- Route: `plugin`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `sourcePath` - string - Studio instance path. Used by export_path_rbxm, review_model, inspect_mesh_usage, and upload_asset. For inspect_mesh_usage, provide one unambiguous path such as game.Workspace.Showcase or omit it to use the current selection.
+  - `maxDescendants` - number - Maximum descendants to inspect, excluding roots. For inspect_mesh_usage, use an integer from 1 to 10000 (default 2000). Also used by review_model and generate_model (default 500).
+  - `maxDepth` - number - Maximum depth below the root. For inspect_mesh_usage, use an integer from 1 to 64 (default 16). Also used by export_selection_json (default 5), review_model, and generate_model.
+  - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
@@ -2436,8 +2478,8 @@ Generate a Roblox Model in Studio with GenerationService from a prompt and optio
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `expectedUse` - "decorative" | "interactive" | "vehicle" | "character" | "unknown" - Expected model use for QA heuristics. Used by: review_model, generate_model. Default: unknown.
   - `expectedGroups` - array<string> - Expected child/group names for generated or reviewed model QA. Used by: review_model, generate_model.
-  - `maxDescendants` - number - Maximum descendants to inspect during model QA. Used by: review_model, generate_model. Default: 500.
-  - `maxDepth` - number - Maximum depth for recursive child export. Used by: export_selection_json. Default: 5.
+  - `maxDescendants` - number - Maximum descendants to inspect, excluding roots. For inspect_mesh_usage, use an integer from 1 to 10000 (default 2000). Also used by review_model and generate_model (default 500).
+  - `maxDepth` - number - Maximum depth below the root. For inspect_mesh_usage, use an integer from 1 to 64 (default 16). Also used by export_selection_json (default 5), review_model, and generate_model.
   - `readiness` - "ready" | "review" | "blocked" - Optional readiness gate for Asset Library registration decisions. Used by: review_model, generate_model.
   - `anchorMode` - "none" | "all" - How to anchor generated BaseParts before review/export. Used by: generate_model. Default: all.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -2459,7 +2501,7 @@ Upload the current selection or sourcePath through Studio-local AssetService wit
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `category` - string - For search, use model (default), decal (Creator Store listing), or image (the backing image of a matching decal). Also used by export_selection_rbxm, export_path_rbxm, review_model, generate_model, import_rbxm, and generate_thumbnail. upload_asset may omit this and use assetType/selection auto-detection.
   - `assetType` - "auto" | "model" | "mesh" | "image" - Roblox Studio-local upload asset type. Used by: upload_asset. Default: auto, which selects Model/Mesh/Image from the selected Studio object.
-  - `sourcePath` - string - Studio instance path to export, review, or upload. Used by: export_path_rbxm, review_model, upload_asset.
+  - `sourcePath` - string - Studio instance path. Used by export_path_rbxm, review_model, inspect_mesh_usage, and upload_asset. For inspect_mesh_usage, provide one unambiguous path such as game.Workspace.Showcase or omit it to use the current selection.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `description` - string - Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, upload_asset.
   - `creatorType` - "user" | "group" - Optional Roblox creator type for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registration actions. Omit to use the logged-in Studio user.
@@ -2511,7 +2553,7 @@ generate or replace the thumbnail of an Asset Library .rbxm asset and save a mov
 
 ## Tool: `manage_open_cloud_assets`
 
-[PRO] Roblox Open Cloud asset upload: preflight diagnostics, credential status, category capabilities, Asset Library-backed API key and official Studio MCP uploads, existing asset linking, updates, metadata reads, and operation polling. Does not expose delete/archive/restore actions.
+[PRO] Roblox Open Cloud asset upload: preflight diagnostics, credential status, category capabilities, Asset Library-backed API key and official Studio MCP uploads, existing asset linking, updates, metadata and version reads, dependency lookups, package notes, operation polling, and resumable upload jobs. Does not expose delete/archive/restore actions.
 
 ### `manage_open_cloud_assets.preflight`
 
@@ -2587,7 +2629,7 @@ link an existing non-Decal Roblox asset ID and local source file to the Asset Li
 - Execution mode: `mutating`
 - Param aliases: none
 - Required params:
-  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required).
+  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required), list_versions (required), list_dependencies (required).
   - `filePath` - string - Local file path on the MCP server machine. Used by: upload, link, update.
   - `category` - "image" | "decal" | "audio" | "mesh" | "model" | "video" | "animation" - WEPPY asset category. Used by: upload, link, update. The link action does not support decal because it requires the backing Image asset ID.
 - Optional params:
@@ -2608,7 +2650,7 @@ update an existing Roblox asset through Open Cloud.
 - Execution mode: `mutating`
 - Param aliases: none
 - Required params:
-  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required).
+  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required), list_versions (required), list_dependencies (required).
   - `category` - "image" | "decal" | "audio" | "mesh" | "model" | "video" | "animation" - WEPPY asset category. Used by: upload, link, update. The link action does not support decal because it requires the backing Image asset ID.
 - Optional params:
   - `contextId` - string - Optional execution context identifier. Used to continue an existing context for mutating actions.
@@ -2634,9 +2676,178 @@ read Roblox asset metadata through Open Cloud.
 - Execution mode: `readonly`
 - Param aliases: none
 - Required params:
-  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required).
+  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required), list_versions (required), list_dependencies (required).
 - Optional params:
   - `readMask` - array<string> - Asset metadata fields to retrieve. Used by: info.
+
+### `manage_open_cloud_assets.list_versions`
+
+read a page of registered Roblox asset versions using an Open Cloud API key with asset:read. Publishing history for a Place does not establish the version running in production.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required), list_versions (required), list_dependencies (required).
+- Optional params:
+  - `profileId` - string - Optional Open Cloud profile for version, dependency or package note reads. Omit to use the environment key or active profile.
+  - `pageSize` - number - Integer page limit. list_versions uses 1 through 50 (default 8). list_dependencies uses 1 through 500 (default 50).
+  - `pageToken` - string - Opaque nextPageToken from a previous page. Keep the same asset, credentials, and query when continuing.
+  - `publishedOnly` - boolean - Use the Roblox published version filter in list_versions. For a Place this reports publishing history.
+
+### `manage_open_cloud_assets.list_dependencies`
+
+read a page of dependencies for one registered Roblox asset version using the experimental Open Cloud API. Use assetId and any assetVersion from system_info.publish_asset_check. Access statuses describe Roblox dependency records. Verify permissions for the target Experience separately.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required), list_versions (required), list_dependencies (required).
+- Optional params:
+  - `versionNumber` - string - Positive source version number as a decimal string for list_dependencies. Use sourceVersionNumber from the preceding result when continuing a page.
+  - `profileId` - string - Optional Open Cloud profile for version, dependency or package note reads. Omit to use the environment key or active profile.
+  - `pageSize` - number - Integer page limit. list_versions uses 1 through 50 (default 8). list_dependencies uses 1 through 500 (default 50).
+  - `pageToken` - string - Opaque nextPageToken from a previous page. Keep the same asset, credentials, and query when continuing.
+
+### `manage_open_cloud_assets.list_package_notes`
+
+Read package version notes with asset.package:read. Choose assetId with optional versionNumbers or up to 25 packageVersions. A missing note does not establish that the asset is a package.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `assetId` - string - Roblox asset ID. Used by: link (required), update (required), info (required), list_versions (required), list_dependencies (required).
+  - `versionNumbers` - array<string> - Optional distinct version numbers for the one package assetId, as positive decimal strings.
+  - `packageVersions` - array<object> - Distinct package asset/version pairs. Omit assetId and versionNumbers when using this list.
+  - `profileId` - string - Optional Open Cloud profile for version, dependency or package note reads. Omit to use the environment key or active profile.
+
+### `manage_open_cloud_assets.prepare_upload_job`
+
+Dry-run an upload manifest, persist its local draft and review costs, ownership and issues. No upload or ID map is written. Use an explicit scope and a published placeId for place.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
+  - `manifest` - object - Upload plan for up to 100 local or Asset Library sources. Use a decimal Creator ID. Set an explicit expectedPrice on every item or in defaults. Keep API keys in Dashboard.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
+
+### `manage_open_cloud_assets.check_upload_job`
+
+Revalidate the saved manifest, sources, credentials, review and prices without submitting. Returns current approval conditions.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
+
+### `manage_open_cloud_assets.list_upload_jobs`
+
+List locally saved upload jobs in a specific scope. Set placeId for place.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
+
+### `manage_open_cloud_assets.get_upload_job`
+
+Inspect a saved job and per-item status without contacting Roblox.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
+
+### `manage_open_cloud_assets.run_upload_job`
+
+Submit only explicitly approved pending items, or selected retryable failures. Do not use for processing or unknown outcomes. Verify the full cost with the user.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
+  - `approvalToken` - string - Current token from the checked job. Check again if the project, job or credentials changed. Only use after explicit user confirmation.
+  - `confirmUpload` - boolean - True only after the user approves the displayed sources, owner, review and maximum Robux fee for this submission.
+  - `expectedTotalPrice` - integer - Maximum total Robux amount for the reviewed manifest, including jobs with a zero fee.
+  - `reviewedKeys` - array<string> - Keys the user explicitly reviewed and accepted for this run. Use an empty list if no items require review.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
+  - `retryKeys` - array<string> - Retry only these eligible failed items. Omit to submit remaining prepared items.
+
+### `manage_open_cloud_assets.refresh_upload_job`
+
+Check existing operations and reconcile local progress without creating assets.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
+
+### `manage_open_cloud_assets.recover_upload_job`
+
+Verify a user-confirmed existing asset for a submission of unknown outcome. Does not submit a new upload.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
+  - `key` - string - Item key whose upload outcome needs verification.
+  - `robloxAssetId` - string - Positive decimal ID independently confirmed by the user for a previous submission of unknown outcome.
+  - `confirmRecovery` - boolean - True after the user verifies the submitted file and existing Roblox ID belong together.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
+
+### `manage_open_cloud_assets.write_upload_job`
+
+After all IDs are verified, atomically save asset-ids.json in the WEPPY job folder. Requires explicit confirmation.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
+  - `approvalToken` - string - Current token from the checked job. Check again if the project, job or credentials changed. Only use after explicit user confirmation.
+  - `confirmWriteback` - boolean - True to atomically store the complete set of IDs in the WEPPY job folder. No game scripts are modified.
+- Optional params:
+  - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.operation_status`
 
@@ -2737,7 +2948,7 @@ get real-time sync progress and bandwidth.
 
 ## Tool: `workspace_state`
 
-[PRO] Workspace state: full sync, snapshot, recent changes, viewport info, clear history, metadata, scripts, selection info, clear cache.
+[PRO] Workspace state: full sync, snapshot, recent changes, viewport info, clear history, metadata, scripts, selection info, clear cache, and read-only Edit streaming readiness.
 
 ### `workspace_state.sync`
 
@@ -2865,6 +3076,24 @@ clear state cache.
 - Param aliases: none
 - Required params: none
 - Optional params:
+  - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+
+### `workspace_state.streaming_readiness`
+
+Inspect Workspace streaming settings and bounded model and script candidates in Edit. Returns source locations and review hints. Use a separate Place copy to test conversion.
+
+- Tier: `pro`
+- Route: `plugin`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `sourcePath` - string - One unambiguous Studio instance path. Restricts the Edit diagnostic to that subtree.
+  - `maxDescendants` - integer - Maximum descendants to visit, excluding scan roots. Default 2000.
+  - `maxDepth` - integer - Maximum depth below a scan root. Default 16.
+  - `maxResults` - integer - Maximum rows returned per evidence category. Default 30.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
@@ -4230,6 +4459,439 @@ Legacy raw_luau diagnostic. Unavailable where the runner would inject Edit scrip
   - `contextId` - string - Optional execution context identifier. Used to continue an existing context for mutating actions.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
+
+## Tool: `manage_performance`
+
+Measure an existing Studio test, compare saved runs, or inspect specific published sessions, servers and logs. Use manage_analytics for aggregate trends.
+
+### `manage_performance.capabilities`
+
+Explain supported targets or check the selected session agent without collecting a sample.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `sessionId` - string - Active WEPPY structured session ID, required with role for Studio measurements. For capabilities supply both or neither.
+  - `role` - "client" | "server" - Use client for the single Play client, or server for the Play or Run server.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.stats`
+
+Read current role-specific timing, network rates, memory and instance counts. Rendering is client-only.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Active WEPPY structured session ID, required with role for Studio measurements. For capabilities supply both or neither.
+  - `role` - "client" | "server" - Use client for the single Play client, or server for the Play or Run server.
+- Optional params:
+  - `phase` - string - Optional short checkpoint label. Include to retain the summary in this test report. No labels containing personal information.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.scene`
+
+Read one bounded Scene Analysis breakdown for the running agent. Triangles require a Play client.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Active WEPPY structured session ID, required with role for Studio measurements. For capabilities supply both or neither.
+  - `role` - "client" | "server" - Use client for the single Play client, or server for the Play or Run server.
+- Optional params:
+  - `phase` - string - Optional short checkpoint label. Include to retain the summary in this test report. No labels containing personal information.
+  - `view` - "triangles" | "instances" | "scripts" | "unparented" | "animation" | "audio" - Scene view. Client defaults to triangles (draw calls and triangles per render pass). Server defaults to instances. Memory views are scripts, animation and audio. Unparented counts retained instances.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.sample`
+
+Summarize Stats in a short interval. Includes per-metric sample counts and p95 for at least 20 values.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Active WEPPY structured session ID, required with role for Studio measurements. For capabilities supply both or neither.
+  - `role` - "client" | "server" - Use client for the single Play client, or server for the Play or Run server.
+- Optional params:
+  - `phase` - string - Optional short checkpoint label. Include to retain the summary in this test report. No labels containing personal information.
+  - `durationMs` - integer - Observation duration in milliseconds. Default 1000.
+  - `intervalMs` - integer - Requested sample interval in milliseconds, default 50. The agent collects at most 128 samples.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.memory`
+
+Read role-specific memory usage by engine tag and actual tracking status.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Active WEPPY structured session ID, required with role for Studio measurements. For capabilities supply both or neither.
+  - `role` - "client" | "server" - Use client for the single Play client, or server for the Play or Run server.
+- Optional params:
+  - `phase` - string - Optional short checkpoint label. Include to retain the summary in this test report. No labels containing personal information.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.profile`
+
+Read only new Studio process frames from an already active MicroProfiler capture. This never changes capture settings.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `sessionId` - string - Active WEPPY structured session ID, required with role for Studio measurements. For capabilities supply both or neither.
+  - `role` - "client" | "server" - Use client for the single Play client, or server for the Play or Run server.
+- Optional params:
+  - `phase` - string - Optional short checkpoint label. Include to retain the summary in this test report. No labels containing personal information.
+  - `durationMs` - integer - Observation duration in milliseconds. Default 1000.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.list_runs`
+
+List local test reports for an explicit published Place or a verified local copy.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `localCopyId` - string - Verified local test copy ID. A name or Place ID zero alone cannot identify a local report.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `limit` - integer - Maximum rows to return. Default 20.
+  - `cursor` - string - Opaque nextCursor from list_runs in the same scope.
+
+### `manage_performance.analyze_run`
+
+Read saved performance summaries and test evidence from a single report.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `runId` - string - Saved run ID returned by list_runs or recordId from a structured test result.
+- Optional params:
+  - `localCopyId` - string - Verified local test copy ID. A name or Place ID zero alone cannot identify a local report.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.compare_runs`
+
+Compare one saved run to its baseline. Returns reasons when conditions, roles or evidence do not match.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `runId` - string - Saved run ID returned by list_runs or recordId from a structured test result.
+  - `baselineRunId` - string - Reference run in the same verified scope as runId.
+- Optional params:
+  - `localCopyId` - string - Verified local test copy ID. A name or Place ID zero alone cannot identify a local report.
+  - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
+  - `targetAlias` - string - Optional Studio alias to check against the pinned session.
+  - `placeId` - number - Optional Place ID to check against the pinned session.
+
+### `manage_performance.live_sessions`
+
+Query published session metadata with Roblox Open Cloud. Results cover at most the newest 500 matches. Capture flags indicate availability only.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Session searches need QueryPlaySessions access. Server and log reads need universe:read.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `profileId` - string - Optional existing Open Cloud credential profile ID. Never provide an API key.
+  - `filters` - object - Optional Open Cloud filters for the last 31 days. Combine different fields with AND. Numeric bounds are inclusive.
+  - `limit` - integer - Maximum rows to return. Default 20.
+
+### `manage_performance.live_session`
+
+Read one published session by GUID within the selected universe. The query covers the last 31 days.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Session searches need QueryPlaySessions access. Server and log reads need universe:read.
+  - `playSessionId` - string - Roblox play session GUID from live_sessions.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `profileId` - string - Optional existing Open Cloud credential profile ID. Never provide an API key.
+
+### `manage_performance.server_filters`
+
+List available filters for an explicit published Place.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Session searches need QueryPlaySessions access. Server and log reads need universe:read.
+  - `robloxPlaceId` - string - Published Roblox Place ID as a decimal string. Independent of the optional Studio authorization window.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - Optional existing Open Cloud credential profile ID. Never provide an API key.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `filterField` - "EngineVersion" | "PlaceVersion" | "ServerRegion" | "ALL" - Server filter to discover.
+
+### `manage_performance.servers`
+
+List active or stopped jobs for a specific version. Time filters apply per page. Check serverLogTarget before requesting logs.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Session searches need QueryPlaySessions access. Server and log reads need universe:read.
+  - `robloxPlaceId` - string - Published Roblox Place ID as a decimal string. Independent of the optional Studio authorization window.
+  - `versionNumber` - string - Published Place version as a positive decimal string.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - Optional existing Open Cloud credential profile ID. Never provide an API key.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `startTime` - string - RFC 3339 start timestamp. Use UTC for cross-source comparisons.
+  - `endTime` - string - Inclusive RFC 3339 end timestamp for the server or log window.
+  - `maxPageSize` - integer - Default 25. Use 1 to 100 for logs. Only servers supports 0 for the remote count.
+  - `pageToken` - string - Use nextPageToken in the same project with the same target, authentication, filters and page size.
+  - `orderBy` - "uptime" | "uptime desc" | "message_timestamp" | "message_timestamp desc" | "log_severity" | "log_severity desc" - Order servers by uptime. Order logs by timestamp or severity.
+  - `status` - "active" | "shut_down" | "restarted" | "roblox_restarted" | "crashed" | "out_of_memory" | "moderated" | "pending" | "developer_restarted" | "unspecified" - Server state to request.
+
+### `manage_performance.server_logs`
+
+Read a bounded page of server logs for a specific published job and version. Keep sensitive log contents private.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Session searches need QueryPlaySessions access. Server and log reads need universe:read.
+  - `robloxPlaceId` - string - Published Roblox Place ID as a decimal string. Independent of the optional Studio authorization window.
+  - `versionNumber` - string - Published Place version as a positive decimal string.
+  - `jobId` - string - Exact game server job GUID from servers or a verified live session.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - Optional existing Open Cloud credential profile ID. Never provide an API key.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `startTime` - string - RFC 3339 start timestamp. Use UTC for cross-source comparisons.
+  - `endTime` - string - Inclusive RFC 3339 end timestamp for the server or log window.
+  - `maxPageSize` - integer - Default 25. Use 1 to 100 for logs. Only servers supports 0 for the remote count.
+  - `pageToken` - string - Use nextPageToken in the same project with the same target, authentication, filters and page size.
+  - `orderBy` - "uptime" | "uptime desc" | "message_timestamp" | "message_timestamp desc" | "log_severity" | "log_severity desc" - Order servers by uptime. Order logs by timestamp or severity.
+  - `severities` - array<"output" | "info" | "warning" | "error"> - Log levels to include for the selected server or client session.
+
+### `manage_performance.client_logs`
+
+Read logs for the selected published client session on the specified job. Never infer a player or job from an alert.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Session searches need QueryPlaySessions access. Server and log reads need universe:read.
+  - `robloxPlaceId` - string - Published Roblox Place ID as a decimal string. Independent of the optional Studio authorization window.
+  - `jobId` - string - Exact game server job GUID from servers or a verified live session.
+  - `playSessionId` - string - Roblox play session GUID from live_sessions.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - Optional existing Open Cloud credential profile ID. Never provide an API key.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `versionNumber` - string - Published Place version as a positive decimal string.
+  - `startTime` - string - RFC 3339 start timestamp. Use UTC for cross-source comparisons.
+  - `endTime` - string - Inclusive RFC 3339 end timestamp for the server or log window.
+  - `maxPageSize` - integer - Default 25. Use 1 to 100 for logs. Only servers supports 0 for the remote count.
+  - `pageToken` - string - Use nextPageToken in the same project with the same target, authentication, filters and page size.
+  - `orderBy` - "uptime" | "uptime desc" | "message_timestamp" | "message_timestamp desc" | "log_severity" | "log_severity desc" - Order servers by uptime. Order logs by timestamp or severity.
+  - `severities` - array<"output" | "info" | "warning" | "error"> - Log levels to include for the selected server or client session.
+
+## Tool: `manage_analytics`
+
+Explore official Roblox metrics for a published experience. Query or compare time periods and read alerts. Use manage_performance for a single session or server.
+
+### `manage_analytics.capabilities`
+
+Explain available reads, permissions, limits, and how to choose an authentication provider. Works offline.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params: none
+
+### `manage_analytics.metrics`
+
+Discover supported metric IDs, units, retention windows, granularities and dimensions without reading game data.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `category` - string - Filter the local catalog by category, such as retention, performance-stability, funnels or economy.
+  - `metric` - string - Exact case-sensitive metric from metrics, or the alert metric for incidents.
+  - `search` - string - Case-insensitive search within the local catalog.
+  - `limit` - integer - Catalog page size 1 to 25 (default 10). For queries use only with None and a breakdown. For dimension_values use None or omit granularity.
+  - `cursor` - string - The nextCursor from the same catalog search.
+
+### `manage_analytics.dimension_values`
+
+Discover values for dimensions such as Platform, FunnelName or CurrencyType in the chosen universe and interval.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Do not substitute a Place ID.
+  - `metric` - string - Exact case-sensitive metric from metrics, or the alert metric for incidents.
+  - `startTime` - string - RFC 3339 start timestamp. Use UTC for cross-source comparisons.
+  - `endTime` - string - RFC 3339 end timestamp. Metric buckets are aligned to UTC.
+  - `dimensions` - array<string> - Supported dimensions whose values to look up. Includes filter-only dimensions.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - An existing Open Cloud profile ID for provider apiKey. Never include a key or token.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `granularity` - "OneMinute" | "HalfHour" | "OneHour" | "OneDay" | "OneWeek" | "OneMonth" | "None" - Select a bucket size supported by this metric. None requests a single aggregate.
+  - `filter` - array<object> - Filters for this metric. Funnel queries require a FunnelName filter. Use dimension_values to find game-specific options.
+  - `limit` - integer - Catalog page size 1 to 25 (default 10). For queries use only with None and a breakdown. For dimension_values use None or omit granularity.
+
+### `manage_analytics.query`
+
+Read one official indicator across a UTC interval. For totals choose None only when supported. Keep projected or missing values distinct.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Do not substitute a Place ID.
+  - `metric` - string - Exact case-sensitive metric from metrics, or the alert metric for incidents.
+  - `granularity` - "OneMinute" | "HalfHour" | "OneHour" | "OneDay" | "OneWeek" | "OneMonth" | "None" - Select a bucket size supported by this metric. None requests a single aggregate.
+  - `startTime` - string - RFC 3339 start timestamp. Use UTC for cross-source comparisons.
+  - `endTime` - string - RFC 3339 end timestamp. Metric buckets are aligned to UTC.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - An existing Open Cloud profile ID for provider apiKey. Never include a key or token.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `breakdown` - array<string> - Dimensions to group by. Use filter-only names in filter instead.
+  - `filter` - array<object> - Filters for this metric. Funnel queries require a FunnelName filter. Use dimension_values to find game-specific options.
+  - `limit` - integer - Catalog page size 1 to 25 (default 10). For queries use only with None and a breakdown. For dimension_values use None or omit granularity.
+
+### `manage_analytics.compare`
+
+Compare completed UTC periods using the same filters, groups and aggregation. Returns reasons when a change cannot be established.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Do not substitute a Place ID.
+  - `metric` - string - Exact case-sensitive metric from metrics, or the alert metric for incidents.
+  - `granularity` - "OneMinute" | "HalfHour" | "OneHour" | "OneDay" | "OneWeek" | "OneMonth" | "None" - Select a bucket size supported by this metric. None requests a single aggregate.
+  - `startTime` - string - RFC 3339 start timestamp. Use UTC for cross-source comparisons.
+  - `endTime` - string - RFC 3339 end timestamp. Metric buckets are aligned to UTC.
+  - `baselineStartTime` - string - Inclusive start of the reference period for compare.
+  - `baselineEndTime` - string - Exclusive end of the reference period. Use matching whole buckets.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - An existing Open Cloud profile ID for provider apiKey. Never include a key or token.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+  - `breakdown` - array<string> - Dimensions to group by. Use filter-only names in filter instead.
+  - `filter` - array<object> - Filters for this metric. Funnel queries require a FunnelName filter. Use dimension_values to find game-specific options.
+  - `limit` - integer - Catalog page size 1 to 25 (default 10). For queries use only with None and a breakdown. For dimension_values use None or omit granularity.
+
+### `manage_analytics.operation`
+
+Check a pending dimension, metric or comparison request once. Reuse the same authentication provider, project, profile and Universe.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Do not substitute a Place ID.
+  - `operationId` - string - Temporary WEPPY identifier returned when done is false. Omit original filters and never pass a URL.
+- Optional params:
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+  - `profileId` - string - An existing Open Cloud profile ID for provider apiKey. Never include a key or token.
+  - `studioPlaceId` - string - Decimal Place ID to choose one published Studio window of this Universe for provider studio. This selects the authorizing window.
+
+### `manage_analytics.alerts`
+
+Read up to 20 current alerts with matchedInResponse and truncated. Requires an Open Cloud API key with analytics alert read access.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Do not substitute a Place ID.
+- Optional params:
+  - `profileId` - string - An existing Open Cloud profile ID for provider apiKey. Never include a key or token.
+  - `alertIds` - array<string> - Positive decimal alert IDs.
+  - `severities` - array<"SEV_0" | "SEV_1" | "SEV_2"> - Which alert severities to include.
+  - `metrics` - array<string> - Filter configured alerts by exact metric names.
+  - `firingStatus` - "OK" | "Firing" - Current alert state.
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
+
+### `manage_analytics.incidents`
+
+Read alert occurrences and recoveries in the last 30 days and get a UTC window for a separate investigation. API key only.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `universeId` - string - Published Roblox Universe ID as a positive decimal string. Do not substitute a Place ID.
+  - `startTime` - string - RFC 3339 start timestamp. Use UTC for cross-source comparisons.
+  - `endTime` - string - RFC 3339 end timestamp. Metric buckets are aligned to UTC.
+- Optional params:
+  - `profileId` - string - An existing Open Cloud profile ID for provider apiKey. Never include a key or token.
+  - `alertIds` - array<string> - Positive decimal alert IDs.
+  - `severities` - array<"SEV_0" | "SEV_1" | "SEV_2"> - Which alert severities to include.
+  - `metric` - string - Exact case-sensitive metric from metrics, or the alert metric for incidents.
+  - `provider` - "apiKey" | "studio" - Use the configured Open Cloud key by default. Select studio to use the official MCP permissions of an open published Place. No automatic switching.
 
 ## Tool: `batch_execute`
 

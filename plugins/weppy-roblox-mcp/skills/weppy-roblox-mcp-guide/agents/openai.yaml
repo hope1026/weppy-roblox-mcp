@@ -1,4 +1,4 @@
 interface:
   display_name: "WEPPY Roblox MCP Guide"
-  short_description: "Roblox QA, playtests, Studio actions and UI Studio"
+  short_description: "Roblox QA, playtests, published analytics and Studio actions"
   default_prompt: "Use $weppy-roblox-mcp-guide to check the affected player experience, choose the right evidence and report what remains unverified."
