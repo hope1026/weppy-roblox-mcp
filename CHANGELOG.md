@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+
+## [2.24.1] - 2026-12-27
+
+Update the MCP server and Roblox Studio plugin together, then restart Studio.
+
+### Stability
+
+- **More precise playtest diagnostics** — WEPPY now distinguishes where a playtest request failed, including frame checks, input delivery, and releasing held input. Failed key validation identifies the affected field.
+- **Clearer property read diagnostics** — Failed property reads now distinguish access restrictions, missing properties, and other read errors.
+
 ## [2.24.0] - 2026-12-26
 
 Update the MCP server and Roblox Studio plugin together, then restart Studio.
