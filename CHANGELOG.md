@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+
+## [2.24.2] - 2026-12-30
+
+Update the MCP server and Roblox Studio plugin together, then restart Studio.
+
+### Features
+
+- **Use multiple test profiles in one playtest** — In Dashboard → Playtest → Test Values, check the profiles you want to use together. Each profile keeps its groups and displays live values. With Pro, change values or run actions directly from each profile. The Studio Test tab shares the same active selection.
+
+### Bug Fixes
+
+- **Review local changes when Sync starts or reconnects** — When changes on both sides need a decision, Sync opens a review that shows the differences and lets you choose which version to keep for each file. Sync rechecks the files before applying your choices.
+
 ## [2.24.1] - 2026-12-27
 
 Update the MCP server and Roblox Studio plugin together, then restart Studio.
