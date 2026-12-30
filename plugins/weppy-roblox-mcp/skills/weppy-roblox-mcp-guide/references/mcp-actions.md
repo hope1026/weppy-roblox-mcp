@@ -2878,7 +2878,9 @@ get sync status for the current connected place.
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params: none
-- Optional params: none
+- Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
 ### `manage_sync.history`
 
@@ -2890,6 +2892,8 @@ get change history.
 - Param aliases: none
 - Required params: none
 - Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
   - `query` - object - Query parameters for history. Used by: history.
 
@@ -2903,6 +2907,8 @@ get the effective version 2 sync policy and capabilities.
 - Param aliases: none
 - Required params: none
 - Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
 
 ### `manage_sync.read_file`
@@ -2917,6 +2923,8 @@ read a synced file.
   - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
   - `instancePath` - string - Instance path for file read/write. Used by: read_file, write_file.
 - Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
 
 ### `manage_sync.write_file`
@@ -2932,6 +2940,8 @@ write to a synced file.
   - `instancePath` - string - Instance path for file read/write. Used by: read_file, write_file.
   - `content` - string - File content to write. Used by: write_file.
 - Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
   - `resolutionIntent` - object - For an explicit simple Value edit, bind the requested value in content to the observed Studio value and local version. Requires artifact=value. Check status_current_place for confirmed results.
 
@@ -2944,7 +2954,9 @@ get real-time sync progress and bandwidth.
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params: none
-- Optional params: none
+- Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
 
 ## Tool: `workspace_state`
 
