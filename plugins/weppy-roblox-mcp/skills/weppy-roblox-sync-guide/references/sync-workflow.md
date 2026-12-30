@@ -12,6 +12,14 @@ WEPPY sync mirrors Roblox Studio content into local files under `weppy-project-s
 6. Use Sync history, progress, and read/write actions for inspection and targeted edits.
 7. Stop Sync in the Studio plugin before changing project root or when Studio disconnects.
 
+## Multiple local Places
+
+When local windows share Place ID zero, select the exact Studio with `clientId` or `targetAlias` on each `manage_sync` call. For file reads and writes also pass `placeId: 0`. Check the returned `syncRoot` in `status_current_place` before editing files. WEPPY keeps local registrations outside the game. Different files named Village can use `place_0_Village` and `place_0_Village_2`. The Studio Sync tab and Dashboard Sync details show the source file and working folder. An unverified name alone cannot identify either folder.
+
+If the path is unavailable, continue Studio tasks that don't depend on a mirror. Use **Check again** in Sync. When offered, a creator can explicitly choose a new isolated folder. If the same active session later verifies an unregistered path without conflicting evidence, WEPPY retains that folder and its pending work. A read-only window cannot take ownership.
+
+After Save As or a conflicting registration, stop Sync in that window, compare the candidates and choose a folder before restarting. Review pending changes before applying them. Leave other folders intact. A move or rename can require confirmation. Avoid changing the project root while local Sync is active.
+
 ## Apply a Git change to an open Place
 
 Reuse the Edit window for the intended Place. If the project copies Git sources into the WEPPY mirror, use its existing procedure and check the effective direction for each affected scope. An edit to an existing script uses `scriptSource`; a new ModuleScript also needs `structure`. When Studio owns structure, create the Instance under the intended parent in Edit, then align its source through the allowed direction. When local structure changes are allowed, apply the creation through the mirror.

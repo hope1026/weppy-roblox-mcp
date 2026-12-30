@@ -19,6 +19,16 @@ tests/
   fixtures/                  files loaded by repeatable tests
 ```
 
+### Git and staging
+
+Keep the creator’s existing workflow. For a new project, offer one recommendation using what you already know about the team, update schedule and player data.
+
+- **Solo prototype in one Place.** Start with Studio version history or local backups. A short movement experiment can wait for Git and staging until the first shared build.
+- **Ongoing development.** Keep authored scripts, gameplay data and asset references in Git. Make small commits and test each change in Studio. If Studio owns the world, record its saved version alongside the commit. Give each resource one writer and keep secrets and generated mirrors out of Git.
+- **Team or multi-Place releases.** Use short feature branches and review changes before merging. Test shared code in every affected Place. Tag the tested commit and record each published Place version so the team can restore a compatible set.
+
+Even a small game may need staging before changing saves, purchases or travel. Recommend a separate private Roblox experience with test data and its own Place IDs. Places within one experience share data stores. For example, test a dungeon reward by returning to the village and rejoining with the reward intact. Check the production targets and recovery plan before release. A recommendation alone does not authorize creating a repository or publishing.
+
 ### Place scripts and gameplay data
 
 Use the same scope and service paths under `scripts/` and `contents/` in both roots:

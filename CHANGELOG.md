@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.25.0] - 2026-12-31
+
+Update the MCP server and Roblox Studio plugin together, then restart Studio.
+
+### Before You Update
+
+- **Back up pending local Sync changes** — The first Sync after this update creates a new working folder for each local Place. Your old folders and files remain on disk. WEPPY does not transfer pending changes automatically, so apply them in Studio or back them up before updating. Published Places keep their existing Sync folders.
+
+### Features
+
+- **Work on multiple local Places at once** — Open different .rbxl or .rbxlx files in separate Studio windows. Even files with the same name can sync independently. Stopping Sync in one window leaves the others running.
+- **Check the source file and working folder** — In the Dashboard or the Studio plugin, open Sync to see the file path and compare folders. When you reopen a verified file in the same project, WEPPY can reconnect it without adding attributes or objects to your game.
+
+### Stability
+
+- **Review folder changes after Save As** — Sync pauses writes to the previous folder when the source path changes. Stop Sync in that window, choose a working folder, and restart to review pending changes. Read-only windows cannot take over another window’s folder.
+
+### Documentation
+
+- **Choose a development workflow** — When starting a new game, the AI can recommend Git practices and a separate staging experience based on your team size and the risks of updating saves, purchases, or travel between Places.
+
 ## [2.24.2] - 2026-12-30
 
 Update the MCP server and Roblox Studio plugin together, then restart Studio.

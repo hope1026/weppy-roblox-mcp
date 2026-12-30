@@ -15,6 +15,8 @@ For an existing game, read its project instructions, one comparable feature and 
 
 For a new game, first read [game direction](../weppy-roblox-game-design-guide/references/game-direction.md), including when the creator delegates the build. If the kind of game is still open, [choose the game before building](../weppy-roblox-game-design-guide/SKILL.md#choose-the-game-before-building) before setting up the project. Once chosen or delegated, carry the agreed player decision into [the first playable scene](../weppy-roblox-game-design-guide/references/playable-loops.md#build-and-review-one-scene). A narrow implementation change can go straight to its existing owner.
 
+Once the first playable feature is clear, briefly recommend a [Git workflow and staging plan](references/project-layout.md#git-and-staging) that fits the team and the risk to players. Explain the main reason and continue with the agreed work.
+
 For a new game, start with the [recommended project layout](references/project-layout.md#start-a-game). Use matching `game/` and `dev/` folders for scripts, upload sources, gameplay data and Place presets. Create or reuse the intended Studio Place. Existing games keep their established authoring sources, including Rojo projects with a build workflow.
 
 When the build includes a new HUD, use the [UI art choice](../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#choose-the-ui-art) while planning the first scene.
