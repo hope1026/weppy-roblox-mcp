@@ -22,6 +22,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.children`
 
@@ -39,6 +40,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.find_child`
 
@@ -53,6 +55,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.find_descendant`
 
@@ -67,6 +70,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.wait_for_child`
 
@@ -82,6 +86,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.class_info`
 
@@ -97,6 +102,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.search_name`
 
@@ -114,6 +120,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.search_class`
 
@@ -130,6 +137,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.search_property`
 
@@ -147,6 +155,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.search_tag`
 
@@ -163,6 +172,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.file_tree`
 
@@ -178,6 +188,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.project_structure`
 
@@ -193,6 +204,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.descendants`
 
@@ -209,6 +221,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `query_instances.ancestors`
 
@@ -224,6 +237,7 @@ Query Roblox instances: get, children, find child/descendant, wait for child, cl
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `mutate_instances`
 
@@ -244,6 +258,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.create_with_props`
 
@@ -260,6 +275,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.delete`
 
@@ -275,6 +291,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.clone`
 
@@ -294,6 +311,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.move`
 
@@ -310,6 +328,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.rename`
 
@@ -326,6 +345,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.pivot`
 
@@ -344,6 +364,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.create_tree`
 
@@ -358,6 +379,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.mass_create`
 
@@ -371,6 +393,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.mass_delete`
 
@@ -384,6 +407,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.mass_duplicate`
 
@@ -398,6 +422,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.smart_duplicate`
 
@@ -417,6 +442,7 @@ Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `mutate_instances.scatter`
 
@@ -441,6 +467,7 @@ clone template instances onto natural ground positions in a region: ray-snapped 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_properties`
 
@@ -459,6 +486,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.set`
 
@@ -474,6 +502,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.get_all`
 
@@ -488,6 +517,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.set_multiple`
 
@@ -502,6 +532,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.get_attr`
 
@@ -516,6 +547,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.set_attr`
 
@@ -531,6 +563,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.get_all_attrs`
 
@@ -544,6 +577,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.delete_attr`
 
@@ -558,6 +592,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.add_tag`
 
@@ -572,6 +607,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.remove_tag`
 
@@ -586,6 +622,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.check_tag`
 
@@ -600,6 +637,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.get_tags`
 
@@ -613,6 +651,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.get_tagged`
 
@@ -630,6 +669,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.set_calculated`
 
@@ -646,6 +686,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.set_relative`
 
@@ -664,6 +705,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.mass_set`
 
@@ -679,6 +721,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.mass_get`
 
@@ -693,6 +736,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_properties.modify_children`
 
@@ -711,6 +755,7 @@ Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_scripts`
 
@@ -730,6 +775,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.set_source`
 
@@ -745,6 +791,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.create`
 
@@ -761,6 +808,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.delete`
 
@@ -774,6 +822,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.edit_replace`
 
@@ -792,6 +841,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.edit_insert`
 
@@ -810,6 +860,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.edit_delete`
 
@@ -826,6 +877,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.search`
 
@@ -844,6 +896,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.replace`
 
@@ -862,6 +915,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.get_dependencies`
 
@@ -875,6 +929,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_scripts.validate`
 
@@ -892,6 +947,7 @@ validate raw Luau source or an existing Script path without starting a playtest.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_ui`
 
@@ -932,6 +988,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.design_brief`
 
@@ -949,6 +1006,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.create_tree`
 
@@ -963,6 +1021,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.update`
 
@@ -979,6 +1038,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.delete`
 
@@ -992,6 +1052,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.preview`
 
@@ -1008,6 +1069,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.design_list`
 
@@ -1022,6 +1084,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.design_get`
 
@@ -1036,6 +1099,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.design_save`
 
@@ -1052,6 +1116,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.design_delete`
 
@@ -1066,6 +1131,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_ui.check`
 
@@ -1086,6 +1152,7 @@ Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_lighting`
 
@@ -1105,6 +1172,7 @@ set Lighting service properties.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_lighting.atmosphere`
 
@@ -1121,6 +1189,7 @@ set Atmosphere properties.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_lighting.sky`
 
@@ -1137,6 +1206,7 @@ set Sky properties.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_lighting.terrain_props`
 
@@ -1152,6 +1222,7 @@ set Terrain water/visual properties.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_lighting.time`
 
@@ -1168,6 +1239,7 @@ set time of day.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_lighting.mood`
 
@@ -1184,6 +1256,7 @@ apply a complete environment mood preset (Lighting, Atmosphere, Sky, ColorCorrec
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_selection`
 
@@ -1200,6 +1273,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_selection.set`
 
@@ -1213,6 +1287,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_selection.clear`
 
@@ -1225,6 +1300,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_selection.cached`
 
@@ -1250,6 +1326,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_selection.details`
 
@@ -1264,6 +1341,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_selection.add`
 
@@ -1277,6 +1355,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_selection.remove`
 
@@ -1290,6 +1369,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_selection.watch`
 
@@ -1302,6 +1382,7 @@ Get, set, or clear selection. [PRO] context, details, add/remove items, watch ch
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_camera`
 
@@ -1320,6 +1401,7 @@ get current camera position, rotation, FOV, viewport size.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_camera.focus_path`
 
@@ -1339,6 +1421,7 @@ move camera to focus on instance by path.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_camera.focus_position`
 
@@ -1359,6 +1442,7 @@ move camera to focus on world position.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_camera.suggest`
 
@@ -1375,6 +1459,7 @@ get suggested camera view for a target.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_camera.screenshot`
 
@@ -1389,6 +1474,7 @@ get suggested camera view for a target.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_tween`
 
@@ -1410,6 +1496,7 @@ create a new tween with target properties.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_tween.play`
 
@@ -1425,6 +1512,7 @@ play a created tween.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_tween.pause`
 
@@ -1440,6 +1528,7 @@ pause a running tween.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_tween.cancel`
 
@@ -1455,6 +1544,7 @@ cancel a tween.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_audio`
 
@@ -1478,6 +1568,7 @@ play a sound (creates Sound if needed).
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_audio.stop`
 
@@ -1493,6 +1584,7 @@ stop a playing sound.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_audio.pause`
 
@@ -1508,6 +1600,7 @@ pause a playing sound.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_audio.resume`
 
@@ -1523,6 +1616,7 @@ resume a paused sound.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_audio.set_listener`
 
@@ -1539,6 +1633,7 @@ set the audio listener type/target.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_animation`
 
@@ -1559,6 +1654,7 @@ Load an animation on a Humanoid or AnimationController and return its trackId.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_animation.play`
 
@@ -1579,6 +1675,7 @@ Play a loaded animation track by trackId.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_animation.stop`
 
@@ -1596,6 +1693,7 @@ Stop a loaded animation track by trackId.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_animation.get_tracks`
 
@@ -1611,6 +1709,7 @@ Query playing tracks on a Humanoid or AnimationController. Only tracks registere
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_physics`
 
@@ -1631,6 +1730,7 @@ register a collision group in Workspace or a specified independent WorldModel.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_physics.set_collidable`
 
@@ -1649,6 +1749,7 @@ set and verify whether two registered groups can collide in Workspace or a speci
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_physics.get_groups`
 
@@ -1664,6 +1765,7 @@ list the selected world's registered collision groups and report the actual sour
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_physics.audit_geometry`
 
@@ -1686,6 +1788,7 @@ Inspect collision settings of selected objects or sourcePath in Edit. Use worldR
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_effects`
 
@@ -1706,6 +1809,7 @@ emit a burst of particles from a ParticleEmitter.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_effects.clear`
 
@@ -1721,6 +1825,7 @@ clear all particles from a ParticleEmitter or all emitters under an instance.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_effects.toggle`
 
@@ -1737,6 +1842,7 @@ enable or disable a ParticleEmitter, Beam, Trail, or other effect.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_terrain`
 
@@ -1756,6 +1862,7 @@ enable or disable a ParticleEmitter, Beam, Trail, or other effect.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.fill_ball`
 
@@ -1771,6 +1878,7 @@ enable or disable a ParticleEmitter, Beam, Trail, or other effect.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.fill_cylinder`
 
@@ -1787,6 +1895,7 @@ enable or disable a ParticleEmitter, Beam, Trail, or other effect.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.fill_wedge`
 
@@ -1804,6 +1913,7 @@ fill shapes with material. clear_region/clear_bounds: clear terrain. replace_mat
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.clear_region`
 
@@ -1817,6 +1927,7 @@ fill shapes with material. clear_region/clear_bounds: clear terrain. replace_mat
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.clear_bounds`
 
@@ -1833,6 +1944,7 @@ clear terrain.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.replace_material`
 
@@ -1851,6 +1963,7 @@ swap materials in region. colors_get/colors_set: manage material colors. read_vo
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.colors_get`
 
@@ -1864,6 +1977,7 @@ swap materials in region. colors_get/colors_set: manage material colors. read_vo
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.colors_set`
 
@@ -1880,6 +1994,7 @@ manage material colors.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.read_voxel`
 
@@ -1895,6 +2010,7 @@ single voxel. read_voxels/write_voxels: bulk voxels. generate: procedural terrai
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.read_voxels`
 
@@ -1909,6 +2025,7 @@ single voxel. read_voxels/write_voxels: bulk voxels. generate: procedural terrai
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.write_voxels`
 
@@ -1927,6 +2044,7 @@ bulk voxels.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.generate`
 
@@ -1953,6 +2071,7 @@ natural procedural terrain: multi-octave fBm, slope-based materials, smooth surf
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_terrain.smooth`
 
@@ -1969,6 +2088,7 @@ smooth terrain.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `spatial_query`
 
@@ -1993,6 +2113,7 @@ single ray.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.find_ground`
 
@@ -2012,6 +2133,7 @@ ground below point.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.check_placement`
 
@@ -2032,6 +2154,7 @@ collision-free placement check.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.multi_raycast`
 
@@ -2051,6 +2174,7 @@ batch rays.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.scan_area`
 
@@ -2071,6 +2195,7 @@ heightmap generation.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.find_flat`
 
@@ -2090,6 +2215,7 @@ flat areas for building.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.find_spawn`
 
@@ -2109,6 +2235,7 @@ spawn positions.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.analyze_walkable`
 
@@ -2128,6 +2255,7 @@ walkability grid.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.spatial_map`
 
@@ -2147,6 +2275,7 @@ all BasePart positions.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.find_space`
 
@@ -2166,6 +2295,7 @@ empty space for object.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.bounds`
 
@@ -2182,6 +2312,7 @@ bounding box.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.snap_grid`
 
@@ -2200,6 +2331,7 @@ snap position to grid.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `spatial_query.collision`
 
@@ -2217,6 +2349,7 @@ Estimate world-axis-aligned bounding-box overlap. Evidence source is aabb_broad_
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_assets`
 
@@ -2239,6 +2372,7 @@ insert model by asset ID.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.info`
 
@@ -2254,6 +2388,7 @@ get asset metadata.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.search`
 
@@ -2273,6 +2408,7 @@ Search free models in Studio, or query public Creator Store decals and their bac
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.search_insert`
 
@@ -2290,6 +2426,7 @@ search and insert first match.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.insert_free`
 
@@ -2308,6 +2445,7 @@ insert free model.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.insert_package`
 
@@ -2325,6 +2463,7 @@ insert package.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.export_selection_json`
 
@@ -2343,6 +2482,7 @@ return a JSON snapshot of the current Studio selection.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.export_selection_rbxm`
 
@@ -2369,6 +2509,7 @@ serialize the current Studio selection to a local Asset Library .rbxm asset.
   - `creatorId` - string - Optional Roblox user or group ID for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registration actions.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.export_path_rbxm`
 
@@ -2396,6 +2537,7 @@ serialize one Studio instance path to a local Asset Library .rbxm asset.
   - `creatorId` - string - Optional Roblox user or group ID for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registration actions.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.review_model`
 
@@ -2431,6 +2573,7 @@ Inspect the model, project named parts in the current Studio view for a focused 
   - `readiness` - "ready" | "review" | "blocked" - Optional readiness gate for Asset Library registration decisions. Used by: review_model, generate_model.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.inspect_mesh_usage`
 
@@ -2448,6 +2591,7 @@ Inspect a path or the current selection in Studio Edit mode. Report MeshPart ref
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.generate_model`
 
@@ -2484,6 +2628,7 @@ Generate a Roblox Model in Studio with GenerationService from a prompt and optio
   - `anchorMode` - "none" | "all" - How to anchor generated BaseParts before review/export. Used by: generate_model. Default: all.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.upload_asset`
 
@@ -2508,6 +2653,7 @@ Upload the current selection or sourcePath through Studio-local AssetService wit
   - `creatorId` - string - Optional Roblox user or group ID for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registration actions.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.import_rbxm`
 
@@ -2530,6 +2676,7 @@ import an Asset Library .rbxm asset into Studio under a target parent.
   - `name` - string - Optional name for inserted instance.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_assets.generate_thumbnail`
 
@@ -2550,6 +2697,7 @@ generate or replace the thumbnail of an Asset Library .rbxm asset and save a mov
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_open_cloud_assets`
 
@@ -2881,6 +3029,7 @@ get sync status for the current connected place.
 - Optional params:
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.history`
 
@@ -2896,6 +3045,7 @@ get change history.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
   - `query` - object - Query parameters for history. Used by: history.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.policy`
 
@@ -2910,6 +3060,7 @@ get the effective version 2 sync policy and capabilities.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.read_file`
 
@@ -2926,6 +3077,7 @@ read a synced file.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.write_file`
 
@@ -2944,6 +3096,7 @@ write to a synced file.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
   - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
   - `resolutionIntent` - object - For an explicit simple Value edit, bind the requested value in content to the observed Studio value and local version. Requires artifact=value. Check status_current_place for confirmed results.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.progress`
 
@@ -2957,6 +3110,7 @@ get real-time sync progress and bandwidth.
 - Optional params:
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `workspace_state`
 
@@ -2976,6 +3130,7 @@ fetch current Workspace state (hierarchy, history, stats).
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.snapshot`
 
@@ -2990,6 +3145,7 @@ get full instance tree structure.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.changes`
 
@@ -3005,6 +3161,7 @@ get recent changes (added/removed/modified).
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.viewport`
 
@@ -3021,6 +3178,7 @@ get camera position, FOV, viewport size, selection bounds.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.clear_history`
 
@@ -3035,6 +3193,7 @@ clear change history.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.metadata`
 
@@ -3049,6 +3208,7 @@ get workspace metadata.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.scripts`
 
@@ -3063,6 +3223,7 @@ get script list.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.selection_info`
 
@@ -3077,6 +3238,7 @@ get selection info.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.clear_cache`
 
@@ -3091,6 +3253,7 @@ clear state cache.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `workspace_state.streaming_readiness`
 
@@ -3109,6 +3272,7 @@ Inspect Workspace streaming settings and bounded model and script candidates in 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_logs`
 
@@ -3133,6 +3297,7 @@ retrieve logs with optional level/limit/since/sinceSeq filters.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_logs.clear`
 
@@ -3147,6 +3312,7 @@ clear internal log buffer without resetting seq.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_logs.errors`
 
@@ -3162,6 +3328,7 @@ quick access to recent errors only.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_settings`
 
@@ -3189,6 +3356,346 @@ enable or disable Dashboard auto-open from the next MCP Server start.
 - Required params:
   - `enabled` - boolean - Whether Dashboard should open automatically when WEPPY MCP Server starts. Used by: set_dashboard_auto_open.
 - Optional params: none
+
+## Tool: `manage_project`
+
+Optional WEPPY projects. Register Places and Local or Roblox targets with or without environments. Use list or status first. Never infer an environment from the file or publish state. Confirm protected changes in Studio or Dashboard and retry the identical request.
+
+### `manage_project.list`
+
+List projects, connections and current revision.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `projectKey` - string - Stable key of the registered project.
+
+### `manage_project.get`
+
+Inspect project configuration.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+- Optional params: none
+
+### `manage_project.list_targets`
+
+Find registered targets.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+- Optional params:
+  - `placeKey` - string - Logical Place key shared across environments.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `targetId` - string - Registered target ID.
+  - `type` - "local" | "roblox"
+
+### `manage_project.status`
+
+Check actual connections and protection.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `placeKey` - string - Logical Place key shared across environments.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `targetId` - string - Registered target ID.
+  - `type` - "local" | "roblox"
+
+### `manage_project.activity`
+
+Read operation outcomes, including unconfirmed stages.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `targetId` - string - Registered target ID.
+
+### `manage_project.resolve_target`
+
+Resolve one verified registered target.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+- Optional params:
+  - `placeKey` - string - Logical Place key shared across environments.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `targetId` - string - Registered target ID.
+  - `type` - "local" | "roblox"
+
+### `manage_project.validate_target`
+
+Compare registration with current Studio identity.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+- Optional params:
+  - `placeKey` - string - Logical Place key shared across environments.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `targetId` - string - Registered target ID.
+  - `type` - "local" | "roblox"
+
+### `manage_project.create_project`
+
+Create a project without requiring environments.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `name` - string - Display name of the project, Place or environment.
+- Optional params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.update_project`
+
+Rename a project.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `name` - string - Display name of the project, Place or environment.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.remove_project`
+
+Remove project registrations.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.create_environment`
+
+Add an optional environment with a write policy.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `name` - string - Display name of the project, Place or environment.
+- Optional params:
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `policy` - "allow" | "confirm" | "protect"
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.update_environment`
+
+Edit environment name or policy.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+- Optional params:
+  - `name` - string - Display name of the project, Place or environment.
+  - `policy` - "allow" | "confirm" | "protect"
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.remove_environment`
+
+Remove an environment.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.register_place`
+
+Register a logical Place.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `placeKey` - string - Logical Place key shared across environments.
+- Optional params:
+  - `name` - string - Display name of the project, Place or environment.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.update_place`
+
+Rename a Place without changing its key.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `placeKey` - string - Logical Place key shared across environments.
+  - `name` - string - Display name of the project, Place or environment.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.remove_place`
+
+Remove a logical Place registration.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `placeKey` - string - Logical Place key shared across environments.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.add_target`
+
+Register a target using a connection, file or Roblox identity. Supply projectKey or a new project name.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `placeKey` - string - Logical Place key shared across environments.
+  - `type` - "local" | "roblox"
+- Optional params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `targetId` - string - Registered target ID.
+  - `clientId` - string - Exact connected Studio client to register.
+  - `filePath` - string - Local .rbxl or .rbxlx file for this machine only.
+  - `placeId` - integer - Published Roblox Place ID.
+  - `universeId` - integer - Published Roblox universe ID.
+  - `creatorType` - "User" | "Group"
+  - `creatorId` - integer
+  - `url` - string - Roblox Place URL.
+  - `name` - string - Display name of the project, Place or environment.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.update_target`
+
+Rebind a target or change its optional environment.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `targetId` - string - Registered target ID.
+- Optional params:
+  - `placeKey` - string - Logical Place key shared across environments.
+  - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `type` - "local" | "roblox"
+  - `clientId` - string - Exact connected Studio client to register.
+  - `filePath` - string - Local .rbxl or .rbxlx file for this machine only.
+  - `placeId` - integer - Published Roblox Place ID.
+  - `universeId` - integer - Published Roblox universe ID.
+  - `creatorType` - "User" | "Group"
+  - `creatorId` - integer
+  - `url` - string - Roblox Place URL.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.remove_target`
+
+Detach one target.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `targetId` - string - Registered target ID.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.set_default`
+
+Set a default target.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `targetId` - string - Registered target ID.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.share_project`
+
+Explicitly save portable project settings to weppy.project.json.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `requestId` - string - Stable operation ID for an edit or retry.
 
 ## Tool: `manage_community`
 
@@ -3855,6 +4362,7 @@ System info: ping, connection status, usage tier, and read-only Studio preflight
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `system_info.connection`
 
@@ -3876,6 +4384,7 @@ System info: ping, connection status, usage tier, and read-only Studio preflight
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `system_info.place_info`
 
@@ -3888,6 +4397,7 @@ System info: ping, connection status, usage tier, and read-only Studio preflight
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `system_info.services`
 
@@ -3900,6 +4410,7 @@ System info: ping, connection status, usage tier, and read-only Studio preflight
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `system_info.preflight`
 
@@ -3914,6 +4425,7 @@ diagnose Studio connection, identity, state, publish status, and security capabi
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `system_info.publish_asset_check`
 
@@ -3928,6 +4440,7 @@ Scan the selected Edit Place before Roblox publishing. Reports local or temporar
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_studio`
 
@@ -3945,6 +4458,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.device_list`
 
@@ -3957,6 +4471,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.device_get`
 
@@ -3969,6 +4484,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.device_set`
 
@@ -3987,6 +4503,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.device_reset`
 
@@ -3999,6 +4516,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.test_profile_get`
 
@@ -4011,6 +4529,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.test_profile_set`
 
@@ -4024,6 +4543,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.test_profile_reset`
 
@@ -4036,6 +4556,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.experience_language_get`
 
@@ -4048,6 +4569,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.experience_language_set`
 
@@ -4061,6 +4583,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.play_start`
 
@@ -4077,6 +4600,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.play_stop`
 
@@ -4089,6 +4613,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.play_pause`
 
@@ -4101,6 +4626,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.play_resume`
 
@@ -4113,6 +4639,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.play_status`
 
@@ -4125,6 +4652,7 @@ Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.test_session_start`
 
@@ -4147,6 +4675,7 @@ Start a structured Play-default test session. For call_test_adapter, use target.
   - `contextId` - string - Optional execution context identifier. Used to continue an existing context for mutating actions.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_control_get`
 
@@ -4163,6 +4692,7 @@ Read a Place-scoped Playtest Control Profile or active runtime lease status.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_prepare`
 
@@ -4178,6 +4708,7 @@ Read Place-scoped Playtest readiness, local profiles, and the last verified adap
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_binding_candidates`
 
@@ -4196,6 +4727,7 @@ Read actual supported fields from the current Edit selection or a bounded Play r
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_profile_save`
 
@@ -4234,6 +4766,7 @@ Create, update, delete, or explicitly copy a Place-scoped local Playtest value p
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_adapter_plan`
 
@@ -4269,6 +4802,7 @@ Preview a Studio-only registration with role, source, hash, diff and usages. New
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_adapter_apply`
 
@@ -4285,6 +4819,7 @@ Apply one unexpired reviewed managed Test Adapter plan only when the target, def
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_source_open`
 
@@ -4303,6 +4838,7 @@ Open a verified server or client project ModuleScript in Edit without executing 
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_control_apply`
 
@@ -4320,6 +4856,7 @@ Apply typed Playtest Control values to an active target-pinned lease.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_control_reset`
 
@@ -4335,6 +4872,7 @@ Restore all values owned by an active Playtest Control lease.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.playtest_action_execute`
 
@@ -4356,6 +4894,7 @@ Execute one validated Action from an active Playtest profile without adding it t
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.test_session_frame`
 
@@ -4433,6 +4972,7 @@ Read a bounded page of structured test session status and step evidence.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.test_session_stop`
 
@@ -4448,6 +4988,7 @@ Request cancellation and bounded teardown for a structured test session.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_studio.run_test`
 
@@ -4471,6 +5012,7 @@ Legacy raw_luau diagnostic. Unavailable where the runner would inject Edit scrip
   - `contextId` - string - Optional execution context identifier. Used to continue an existing context for mutating actions.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `manage_performance`
 
@@ -4491,6 +5033,7 @@ Explain supported targets or check the selected session agent without collecting
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.stats`
 
@@ -4508,6 +5051,7 @@ Read current role-specific timing, network rates, memory and instance counts. Re
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.scene`
 
@@ -4526,6 +5070,7 @@ Read one bounded Scene Analysis breakdown for the running agent. Triangles requi
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.sample`
 
@@ -4545,6 +5090,7 @@ Summarize Stats in a short interval. Includes per-metric sample counts and p95 f
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.memory`
 
@@ -4562,6 +5108,7 @@ Read role-specific memory usage by engine tag and actual tracking status.
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.profile`
 
@@ -4580,6 +5127,7 @@ Read only new Studio process frames from an already active MicroProfiler capture
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.list_runs`
 
@@ -4597,6 +5145,7 @@ List local test reports for an explicit published Place or a verified local copy
   - `placeId` - number - Optional Place ID to check against the pinned session.
   - `limit` - integer - Maximum rows to return. Default 20.
   - `cursor` - string - Opaque nextCursor from list_runs in the same scope.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.analyze_run`
 
@@ -4613,6 +5162,7 @@ Read saved performance summaries and test evidence from a single report.
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.compare_runs`
 
@@ -4630,6 +5180,7 @@ Compare one saved run to its baseline. Returns reasons when conditions, roles or
   - `clientId` - string - Optional Studio connection ID to check against the pinned session. This is not the Play client role.
   - `targetAlias` - string - Optional Studio alias to check against the pinned session.
   - `placeId` - number - Optional Place ID to check against the pinned session.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_performance.live_sessions`
 
@@ -4919,6 +5470,7 @@ Read alert occurrences and recoveries in the last 30 days and get a UTC window f
   - `placeId` - number - Optional Studio target selector for the entire batch. Per-item selectors inside commands[].args are rejected.
   - `clientId` - string - Optional Studio target selector for the entire batch. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `execute_luau`
 
@@ -4936,4 +5488,5 @@ Read alert occurrences and recoveries in the last 30 days and get a UTC window f
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this Luau execution to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
