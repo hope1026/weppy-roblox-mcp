@@ -18,7 +18,7 @@ For a new game or advice about whether the gameplay works, [match the design req
 ## Workflow
 
 1. Check connection, tier, and connected Studio targets before mutating Studio. Use Basic-safe status actions first when available.
-2. If more than one Studio target is connected, read `references/multi-studio-routing.md`, select one target, and keep its selector on related calls. For an existing model, keep the same `clientId` while comparing it in Studio, use the [Asset Library reference](../weppy-roblox-assets-guide/references/asset-library.md) if it needs importing, and finish a comparison-only request with your observations.
+2. For project registration, optional environments or multiple connected Studio targets, read `references/multi-studio-routing.md`, select one target, and keep its selector on related calls. For an existing model, keep the same `clientId` while comparing it in Studio, use the [Asset Library reference](../weppy-roblox-assets-guide/references/asset-library.md) if it needs importing, and finish a comparison-only request with your observations.
 3. When creating, editing, or reviewing player-to-player chat or player-written text visible to others, read `references/chat-and-player-text.md` before designing or changing the feature.
 4. Choose the narrowest MCP action that matches the request. Read `references/mcp-actions.md` for exact action names, params, tier, route, and aliases.
 5. For UI work, consult `references/ui-studio.md` for optional planning/review and authorized creation/repair. Briefs and visual review are design aids, not approval gates. Keep observed facts, official platform guidance, and AI recommendations distinct. For world, character, and UI presentation choices, consider the available `weppy-roblox-game-presentation-guide`.
@@ -29,7 +29,7 @@ For a new game or advice about whether the gameplay works, [match the design req
 ## References
 
 - `references/mcp-actions.md`: generated MCP tool/action/parameter reference.
-- `references/multi-studio-routing.md`: deterministic target selection and selector precedence.
+- `references/multi-studio-routing.md`: optional project registration, environment protection and deterministic Studio selection.
 - `references/ui-studio.md`: UI Studio design brief, create/update, preview, and Design Check loop.
 - `references/playtest.md`: playtest controls, automated test runner, logs, screenshot limits, and [read-only performance evidence](references/playtest.md#collect-performance-evidence).
 - `references/production-analytics.md`: published metrics and period comparisons, alerts, play sessions, servers, and logs.

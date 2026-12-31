@@ -6,6 +6,19 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.25.2] - 2026-12-31
+
+### Added
+
+- **Manage multiple Places in one project** — Register local files and Roblox Places from Projects in the Dashboard, the Studio plugin, or your AI assistant. You can keep using WEPPY without a project or add environments later.
+- **Choose where changes go** — Connect Development, Staging, Production, or custom environments to local files or Roblox experiences. By default, Production requires approval before WEPPY applies changes. Check the target and activity before retrying an interrupted operation.
+- **Keep your folder layout** — Share weppy.project.json through Git. Files inside the project use relative paths. Each developer connects external files privately.
+
+### Update guidance
+
+Update the MCP server and plugin together, save your work, and reopen Studio. If upgrading from before 2.25.0, apply or back up pending local Sync changes first. Your first sync creates a new working folder and leaves previous folders in place.
+
 ## [2.25.1] - 2026-12-31
 
 ### Fixed
