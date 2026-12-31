@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.25.1] - 2026-12-31
+
+### Fixed
+
+- **Studio connects again after the 2.25.0 update** — Fixed a startup error that prevented the WEPPY plugin from connecting to the MCP server. Update the server and plugin to 2.25.1, save your work, then restart Studio.
+
 ## [2.25.0] - 2026-12-31
 
 Update the MCP server and Roblox Studio plugin together, then restart Studio.
