@@ -9,6 +9,13 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.26.2] - 2027-01-01
+
+### Bug Fixes
+
+- **Project usage reporting** — Project page and tab visits, registrations, source management changes, and selective sync outcomes now appear in usage reporting. Approving an AI request counts its outcome once under the original request.
+
 ## [2.26.1] - 2027-01-01
 
 ### Bug Fixes
