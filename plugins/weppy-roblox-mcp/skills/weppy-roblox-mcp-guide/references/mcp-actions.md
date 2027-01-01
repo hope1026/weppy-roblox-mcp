@@ -3102,7 +3102,7 @@ Apply selected scripts once. Basic Studio to local, [PRO] local to Studio. The p
   - `itemIds` - array<string> - Only explicitly selected ready items from the preview.
   - `requestId` - string - Stable request identifier. Keep for the same request.
 - Optional params:
-  - `sourceIntent` - object - Scope of an edit to a registered source. sync_once permits only mode and reuses the top-level selection. Script write_file requires mode, planId and itemIds together.
+  - `sourceIntent` - object - Set mode shared for a shared source in either direction. sync_once reuses the top-level plan and selected items. Script write_file requires mode, planId and itemIds together.
   - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
 
 ### `manage_sync.status_current_place`
@@ -3184,7 +3184,7 @@ write to a synced file.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
   - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
   - `resolutionIntent` - object - For an explicit simple Value edit, bind the requested value in content to the observed Studio value and local version. Requires artifact=value. Check status_current_place for confirmed results.
-  - `sourceIntent` - object - Scope of an edit to a registered source. sync_once permits only mode and reuses the top-level selection. Script write_file requires mode, planId and itemIds together.
+  - `sourceIntent` - object - Set mode shared for a shared source in either direction. sync_once reuses the top-level plan and selected items. Script write_file requires mode, planId and itemIds together.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.progress`
@@ -3516,7 +3516,7 @@ enable or disable Dashboard auto-open from the next MCP Server start.
 
 ## Tool: `manage_project`
 
-Optional WEPPY projects. Register Places and Local or Roblox targets with or without environments. Use list or status first. Never infer an environment from the file or publish state. Review protected changes in Studio or Dashboard, then use request_status with the original requestId.
+Optional WEPPY projects. Register Places and Local or Roblox targets with or without environments. Use list or status first. Never infer an environment from the file or publish state. Use request_status with the original requestId. If a conversation review is offered, present its scope and wait for the user decision. Otherwise ask the user to review in Studio or Dashboard.
 
 ### `manage_project.list`
 
@@ -3700,7 +3700,7 @@ Remove project registrations.
 
 ### `manage_project.create_environment`
 
-Add an optional environment with a write policy.
+Omit policy for the default (confirm for production, allow otherwise). An existing registration retains its policy.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3910,6 +3910,21 @@ Replace supplied complete sections. Review changed source mappings before activa
   - `build` - object - Optional output directory only. No publishing or deployment.
   - `requestId` - string - Stable operation ID for an edit or retry.
 
+### `manage_project.respond_to_request`
+
+Relay one explicit follow-up decision for an offered review in this conversation only. Never infer consent from the original request, quotes or other chats. Do not resend the edit. Check request_status for the result.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `originalRequestId` - string - Original pending operation in this conversation. Use a distinct requestId for delivery.
+  - `reviewId` - string - Conversation review returned for this exact pending operation.
+  - `decision` - "approve" | "reject" - Relay only a clear decision from the user after presenting this review in the same conversation.
+- Optional params:
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
 ### `manage_project.request_status`
 
 Read progress and item results for a request from this AI session, including one-time Sync without a project. Never starts or retries work.
@@ -3974,6 +3989,25 @@ Scan a registered local Place for test markers and inspect a verified Studio Edi
   - `revision` - integer - Current project revision.
   - `targetId` - string - Explicit target in this project.
 - Optional params: none
+
+### `manage_sources.edit_script`
+
+Edit one registered source after a full script preview. Select the intended placements of that file. Recheck Edit separately. For OFF use preview_once and sync_once.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+  - `sourceIntent` - object - Explicit scope of a reviewed registered script edit.
+  - `source` - string - Replacement text for one registered local script from the selected preview.
+- Optional params:
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `localOnly` - boolean - Keep this version out of Studio, including active folder sync.
 
 ### `manage_sources.apply`
 
