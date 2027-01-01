@@ -12,6 +12,8 @@ With Pro, the connected AI can inspect an Edit-mode model or selection for share
 
 Pro can inspect or configure collision groups in Workspace or an independent preview world. A group lookup reports when the preview world uses Workspace groups.
 
+Studio Folder Sync watches the Place and local folder. Source Mapping links each registered script to one editable file. On Pro, Project Source Apply can send requested edits to selected Studio windows with folder sync off. New Production environments ask on the first edit. Other new environments allow ordinary edits by default. Saved policies take precedence. In a supported AI chat, reply to the pending review to approve or reject it.
+
 Sync starts Off on first use. Start on connection is also Off. Saved settings always take precedence, including explicitly saved Off and false values. The default first-use workflow is Studio First, so Studio is the source for the initial synchronization. The Studio plugin owns Sync start, stop, and policy editing; the MCP server and Dashboard expose the effective policy read-only.
 
 The workflows are Studio First, Bidirectional Review, Local Code, Studio World, and Custom. Custom uses the Script Source, Properties, Structure, and Service Properties semantic scopes. Content Changes and Structure Changes application modes are separate from scope direction. Local file deletion does not delete a Studio instance by default; applying it to Studio is an additional opt-in and is separate from UI Studio history cleanup. Basic is limited to Studio-to-local Sync, while Pro can use the additional workflow directions allowed by the effective policy.

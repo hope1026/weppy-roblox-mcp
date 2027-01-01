@@ -10,13 +10,21 @@ Each Studio script has one editable local file. Follow its verified source rule 
 4. Use **Sync → Changes and conflicts** for registered code, including the current version before applying or restoring an item. Find original-to-library links under **Assets** and test definitions under **Playtest**. The project settings define paths and destinations.
 5. A requested [working folder switch](../../weppy-roblox-mcp-guide/references/multi-studio-routing.md#project-folders) requires all Sync and Play sessions to be idle. Check every connected Studio and preserve unresolved work.
 
+## Project Source Apply
+
+Studio Folder Sync watches a Place and its local folder. Source Mapping selects the one editable file for each script. Project Source Apply records whether a change reached the intended Studio Edit. A creator can request a feature change without enabling folder sync.
+
+1. For an existing registered script, use a full `manage_sources.preview` with `kind: "script"` and no target filter. Match the file and its consumers, compare the current source, and check the permitted direction. Preserve unrelated changes. On Pro, use `manage_sources.edit_script` with the project key, revision, plan ID, selected item IDs for one file, full replacement `source`, stable request ID and `sourceIntent.mode` of `place` or `shared`. Only edit a shared file for a shared change. For a local-only request set `localOnly: true` before writing and stop after verification. Never bypass a hold by editing the file a second way.
+2. For each requested placement, check the actual transfer state. When active, verify the automatic result first. If a transfer is still needed, take a fresh preview and use `manage_sources.apply` for eligible items. When Off, use the one-time procedure below with `reverse`. Keep different environments, policies and shared versus individual selections in separate requests. A disconnected or waiting Place does not prevent independent work in another Place.
+3. An enabled but idle connection is waiting. Read the reported reason, resolve a pending review or reconnect, then compare again. Do not use the Off flow for a paused, waiting or unknown session. Wait through Play and compare again in Edit. Follow [request review](../../weppy-roblox-mcp-guide/references/multi-studio-routing.md#review-a-pending-request) if asked. Report the file, Edit and saved Place results separately.
+
 ## Selected one-time sync
 
 When Sync is Off, direct edits affect just the chosen location. For a requested transfer, use the standalone actions below. They work with or without project registration. The plugin’s existing full sync still runs its entire configured workflow once.
 
 1. Call `manage_sync.preview_once` for existing scripts in an idle Edit session. Pass `direction: "forward"` for Studio → local or `"reverse"` for local → Studio. Provide a single Studio selector with `instancePaths`, or the registered `projectKey`, `revision` and explicit `targets` with their own paths. Inspect the source, class, direction, consumers, exclusions and review reasons. Basic supports forward. Reverse and shared Studio deployment require Pro.
 2. Select only verified items from the unexpired comparison. Send `manage_sync.sync_once` with the original `planId`, selected `itemIds` and a stable `requestId`. Do not resend selectors or override direction. A selection allows at most 200 placements. Leave blocked, conflicting or uncertain items for review.
-3. For a shared file, confirm the full consumer list before changing it. Use `sourceIntent.mode` of `shared` only for an explicitly shared request. A single Studio choice does not authorize propagation. For a Place-specific change, review separation first.
+3. For a shared file, confirm the full consumer list before changing it. Send `sourceIntent.mode` of `shared` in either direction for an explicitly shared request. For `reverse` choose only the intended destinations. For `forward` verify every consumer before changing the common file. A single Studio choice does not authorize propagation. For a Place-specific change, review separation first.
 4. Check each result. If the response is lost, query `manage_project.request_status` in the same session with the original request ID before considering another action. A pending approval resumes when the user confirms it. A one-time run leaves Sync Off.
 
 ## Multiple local Places

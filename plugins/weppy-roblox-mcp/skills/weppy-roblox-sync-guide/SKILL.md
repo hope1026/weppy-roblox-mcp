@@ -12,7 +12,7 @@ Use this skill when local files and Roblox Studio state must stay aligned throug
 ## Workflow
 
 1. Identify the exact Studio, Place and local file in [Sync workflow](references/sync-workflow.md). A project or named environment is optional. For registered scripts use the verified game source. Other scripts keep their Place mirror.
-2. When Sync is Off, keep it off for direct edits. Use `manage_sync.preview_once` and `manage_sync.sync_once` when the creator asks for a one-time transfer. Start continuous Sync in Edit mode. Sync policy editing stays in the Studio plugin.
+2. When Sync is Off, keep it off for direct edits. Use `manage_sync.preview_once` and `manage_sync.sync_once` for a one-time transfer, including [applying a requested change to a mapped source](references/sync-workflow.md#project-source-apply). Start continuous Sync in Edit mode. Sync policy editing stays in the Studio plugin.
 3. Check the effective direction and apply mode before writing. On Pro use `manage_sync.status_current_place` and `manage_sync.policy`. On Basic inspect the plugin or Dashboard and use Studio → local for selected transfers.
 4. Edit one side once. Use Studio for `forward`, the verified local file for `reverse`, and choose one side for `bidirectional`. Do not copy registered code into the mirror.
 5. Wait for Edit mode and reconciliation after play. Report pending items separately from verified changes.

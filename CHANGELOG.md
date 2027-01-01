@@ -10,6 +10,21 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.26.3] - 2027-01-01
+
+### Features
+
+- **Approve changes in chat** — In a supported AI conversation, review the affected Places and reply to approve or reject the pending change. You can still use Studio or the Dashboard.
+- **Set approvals by environment** — New Production environments ask before the first edit. After a successful write, further edits to the same target on that connection can proceed. Other new environments allow ordinary edits by default. WEPPY keeps your saved policies.
+- **Apply a source edit with folder sync off** — With Pro, your AI assistant can send a requested script change to selected Studio windows once, when the sync direction allows it. You can also ask to keep an edit local.
+
+### Bug Fixes
+
+- **Keep working across Places** — A missing sync folder or a waiting Studio window no longer blocks independent edits in other verified Places. The Dashboard shows which transfers need attention.
+- **Recover after saving a Place** — If Studio replaces a file at the same path, WEPPY can recheck the document and its scripts while preserving pending changes and backups.
+- **See what happened after approval** — Studio and the Dashboard show results for the selected Place, including blocked or incomplete changes. Retrying the same request avoids applying a completed edit twice.
+
 ## [2.26.2] - 2027-01-01
 
 ### Bug Fixes
