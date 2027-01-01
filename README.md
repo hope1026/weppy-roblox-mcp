@@ -162,13 +162,13 @@ WEPPY Assets turns a natural-language asset request into a Studio-ready result.
 
 ### 4) Sync: Keep full project context stable for AI
 
-AI reads a local mirror of your Studio project. Review pending local changes before applying them to Studio.
+Existing games keep their folders and Sync settings. Each Studio script has one editable local file. A linked script uses its chosen source file. Other scripts use the Place’s local mirror. Review pending local changes before applying them to Studio.
 
 - Sync starts Off on first use. Start on connection is also Off. Saved settings always take precedence, including a saved Off value. The first-use workflow is Studio First, so the first synchronization treats Studio as the source.
 - Choose Studio First, Bidirectional Review, Local Code, Studio World, or Custom. Custom groups changes into four semantic scopes: Script Source, Properties, Structure, and Service Properties.
 - Content Changes and Structure Changes application modes are shown separately from scope direction. Local file deletion does not delete a Studio instance by default; applying a deletion to Studio requires an additional opt-in and is separate from UI Studio history cleanup.
 - **Review Changes** lists local edits waiting for manual application. **Review Conflicts** lists files changed differently in Studio and locally; compare both versions before choosing one.
-- Basic uses Studio-to-local Sync. Pro adds the richer workflow directions, history, and support for up to five Places.
+- With Sync Off, compare selected scripts and save them from Studio to local files once. This works on Basic without registering a project. Pro adds local-to-Studio transfers, bidirectional Sync, history and support for up to five Places.
 - The WEPPY MCP Server and WEPPY Roblox Studio Plugin must come from the same release. Update both together, then restart Roblox Studio before reconnecting if their versions do not match.
 
 ![Sync workflow - Studio and local files synchronized in real time](https://raw.githubusercontent.com/hope1026/weppy-roblox-mcp/main/docs/assets/screenshots/plugin/sync/sync-overview.png)
@@ -228,7 +228,7 @@ UI Studio lets AI agents create in-game UI that matches your game's style, or an
 
 The [Roblox game design guide](plugins/weppy-roblox-mcp/skills/weppy-roblox-game-design-guide/SKILL.md) helps you choose what players do, what they earn, and how the next attempt changes. Use it to develop a game idea or tune progression in an existing game.
 
-The [Roblox project guide](plugins/weppy-roblox-mcp/skills/weppy-roblox-project-guide/SKILL.md) recommends matching `game/` and `dev/` folders for scripts, upload sources, gameplay data, and Place presets in new games. For an existing game, it helps your agent find where to edit a gameplay value and follows the project's Studio or Git workflow.
+The [Roblox project guide](plugins/weppy-roblox-mcp/skills/weppy-roblox-project-guide/SKILL.md) follows your existing folders and Studio or Git workflow. It offers layout options only when you start a project for a new game or ask for help organizing files. You can keep your current layout or group game sources, assets and Sync files in separate folders under `weppy-project/` or directly in your working folder.
 
 The WEPPY AI Agent Plugin also provides game presentation guidance for worlds, characters, and UI. It helps agents choose a direction from a short game request, with suggestions for icon alignment, HUD readability, item tiers, stat comparisons, button states, and image parts. These are adaptable choices, including image-free designs, rather than fixed layouts or mandatory styles.
 

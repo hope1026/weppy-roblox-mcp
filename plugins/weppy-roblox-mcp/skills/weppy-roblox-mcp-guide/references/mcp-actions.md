@@ -787,6 +787,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `path` - string - Path to the script instance. Used by: get_source, set_source, delete, edit_replace, edit_insert, edit_delete, search, get_dependencies, replace, validate.
   - `source` - string - Script source code. Used by: set_source (required), create (optional initial source), validate (one of source or path is required).
 - Optional params:
+  - `sourceIntent` - object - Scope of an edit to a registered source. Use a reviewed placement from manage_sources.preview; specify place or shared scope.
   - `validate` - boolean - Requests full validation details when Dashboard script write validation is enabled. Used by: set_source, edit_replace, edit_insert, edit_delete.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -837,6 +838,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `endLine` - number - Ending line number, 1-based inclusive. Used by: get_source (paired with startLine), edit_replace, edit_delete. get_source requires an integer.
   - `newLines` - string - New content to replace specified lines. Used by: edit_replace. Can be multi-line.
 - Optional params:
+  - `sourceIntent` - object - Scope of an edit to a registered source. Use a reviewed placement from manage_sources.preview; specify place or shared scope.
   - `validate` - boolean - Requests full validation details when Dashboard script write validation is enabled. Used by: set_source, edit_replace, edit_insert, edit_delete.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -855,6 +857,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `afterLine` - number - Line number after which to insert. Used by: edit_insert. Use 0 to insert at beginning.
   - `content` - string - Content to insert. Used by: edit_insert. Can be multi-line.
 - Optional params:
+  - `sourceIntent` - object - Scope of an edit to a registered source. Use a reviewed placement from manage_sources.preview; specify place or shared scope.
   - `lines` - string - Content to insert after afterLine. Used by: edit_insert. Can be multi-line. Alias for content.
   - `validate` - boolean - Requests full validation details when Dashboard script write validation is enabled. Used by: set_source, edit_replace, edit_insert, edit_delete.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
@@ -873,6 +876,7 @@ Manage script source code: read, write, create, delete, edit lines, search, and 
   - `startLine` - number - Starting line number, 1-based inclusive. Used by: get_source (paired with endLine), edit_replace, edit_delete. get_source requires an integer.
   - `endLine` - number - Ending line number, 1-based inclusive. Used by: get_source (paired with startLine), edit_replace, edit_delete. get_source requires an integer.
 - Optional params:
+  - `sourceIntent` - object - Scope of an edit to a registered source. Use a reviewed placement from manage_sources.preview; specify place or shared scope.
   - `validate` - boolean - Requests full validation details when Dashboard script write validation is enabled. Used by: set_source, edit_replace, edit_insert, edit_delete.
   - `placeId` - number - Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for this Roblox placeId. If no matching active client exists, the call fails instead of falling back to another Place.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
@@ -2499,6 +2503,9 @@ serialize the current Studio selection to a local Asset Library .rbxm asset.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: export_selection_rbxm, export_path_rbxm, review_model, import_rbxm, generate_thumbnail. Default: place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `description` - string - Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, upload_asset.
@@ -2527,6 +2534,9 @@ serialize one Studio instance path to a local Asset Library .rbxm asset.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: export_selection_rbxm, export_path_rbxm, review_model, import_rbxm, generate_thumbnail. Default: place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
   - `description` - string - Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, upload_asset.
@@ -2554,6 +2564,9 @@ Inspect the model, project named parts in the current Studio view for a focused 
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: export_selection_rbxm, export_path_rbxm, review_model, import_rbxm, generate_thumbnail. Default: place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `sourcePath` - string - Studio instance path. Used by export_path_rbxm, review_model, inspect_mesh_usage, and upload_asset. For inspect_mesh_usage, provide one unambiguous path such as game.Workspace.Showcase or omit it to use the current selection.
   - `displayName` - string - Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model, generate_model, upload_asset.
@@ -2671,6 +2684,9 @@ import an Asset Library .rbxm asset into Studio under a target parent.
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: export_selection_rbxm, export_path_rbxm, review_model, import_rbxm, generate_thumbnail. Default: place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `targetParent` - string - Studio parent path for imported/generated instances. Used by: import_rbxm, generate_model. Default: game.Workspace.
   - `name` - string - Optional name for inserted instance.
@@ -2694,6 +2710,9 @@ generate or replace the thumbnail of an Asset Library .rbxm asset and save a mov
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: export_selection_rbxm, export_path_rbxm, review_model, import_rbxm, generate_thumbnail. Default: place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this also acts as an optional Studio target selector.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
@@ -2759,6 +2778,9 @@ upload a local file using an API key, or use official Studio MCP to upload asset
   - `provider` - "apiKey" | "studio" - Upload method. studio uses the game open in Roblox Studio. If setup is missing, direct the user to the MCP menu at the bottom-right of the editor to enable the connection and approve asset access and the source folder. Mesh uses apiKey.
   - `continueDecal` - boolean - Confirm continuing an existing Studio Decal upload with the same original file after its Decal ID is available. Does not create another Decal.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
   - `description` - string - Roblox asset description. Used by: upload, link, update.
   - `creatorType` - "user" | "group" - Asset creator owner type. Used by: upload, update. Defaults to saved credential metadata when available.
@@ -2785,6 +2807,9 @@ link an existing non-Decal Roblox asset ID and local source file to the Asset Li
   - `contextSummary` - ExecutionContextSummary - Optional structured execution context attached to this tool call.
   - `replayMetadata` - ExecutionReplayMetadata - Optional replay-ready metadata attached to this tool call.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
   - `displayName` - string - Roblox asset display name. Used by: upload, link, update.
   - `description` - string - Roblox asset description. Used by: upload, link, update.
@@ -2888,6 +2913,9 @@ Dry-run an upload manifest, persist its local draft and review costs, ownership 
   - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
   - `manifest` - object - Upload plan for up to 100 local or Asset Library sources. Use a decimal Creator ID. Set an explicit expectedPrice on every item or in defaults. Keep API keys in Dashboard.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.check_upload_job`
@@ -2902,6 +2930,9 @@ Revalidate the saved manifest, sources, credentials, review and prices without s
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
   - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.list_upload_jobs`
@@ -2915,6 +2946,9 @@ List locally saved upload jobs in a specific scope. Set placeId for place.
 - Required params:
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.get_upload_job`
@@ -2929,6 +2963,9 @@ Inspect a saved job and per-item status without contacting Roblox.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
   - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.run_upload_job`
@@ -2947,6 +2984,9 @@ Submit only explicitly approved pending items, or selected retryable failures. D
   - `expectedTotalPrice` - integer - Maximum total Robux amount for the reviewed manifest, including jobs with a zero fee.
   - `reviewedKeys` - array<string> - Keys the user explicitly reviewed and accepted for this run. Use an empty list if no items require review.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
   - `retryKeys` - array<string> - Retry only these eligible failed items. Omit to submit remaining prepared items.
 
@@ -2962,6 +3002,9 @@ Check existing operations and reconcile local progress without creating assets.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
   - `jobId` - string - Local job ID of up to 64 letters, digits, hyphens or underscores. Start with a letter or digit. Use the original project and scope.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.recover_upload_job`
@@ -2979,6 +3022,9 @@ Verify a user-confirmed existing asset for a submission of unknown outcome. Does
   - `robloxAssetId` - string - Positive decimal ID independently confirmed by the user for a previous submission of unknown outcome.
   - `confirmRecovery` - boolean - True after the user verifies the submitted file and existing Roblox ID belong together.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.write_upload_job`
@@ -2995,6 +3041,9 @@ After all IDs are verified, atomically save asset-ids.json in the WEPPY job fold
   - `approvalToken` - string - Current token from the checked job. Check again if the project, job or credentials changed. Only use after explicit user confirmation.
   - `confirmWriteback` - boolean - True to atomically store the complete set of IDs in the WEPPY job folder. No game scripts are modified.
 - Optional params:
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ### `manage_open_cloud_assets.operation_status`
@@ -3011,11 +3060,50 @@ read a managed upload by libraryAssetId and category or an API key operation by 
   - `libraryAssetId` - string - Asset Library item ID returned by upload. Use with category and scope to resume the same managed upload in operation_status.
   - `category` - "image" | "decal" | "audio" | "mesh" | "model" | "video" | "animation" - WEPPY asset category. Used by: upload, link, update. The link action does not support decal because it requires the backing Image asset ID.
   - `scope` - "place" | "shared" - Asset Library scope. Used by: upload, link. Defaults to place.
+  - `projectKey` - string - Registered integrated project key. Must match the active project.
+  - `placeKey` - string - Stable Place key for the selected project library. Does not select a Studio window.
+  - `targetId` - string - Optional registered target in the selected project. Must agree with the Place selection.
   - `placeId` - number - Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scope require an explicit target Place ID.
 
 ## Tool: `manage_sync`
 
-[PRO] Project sync management: status, history, effective policy, and synced file access.
+Compare and sync selected existing scripts once while Sync stays off. Basic: Studio to local. [PRO]: local to Studio, status, history, policy and synced file access.
+
+### `manage_sync.preview_once`
+
+Compare while Sync is off. Supply one Studio selector and instancePaths OR projectKey, revision and targets. No raw source is returned.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `direction` - "forward" | "reverse" - Required for preview_once. forward: Studio to local. [PRO] reverse: local to Studio.
+- Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
+  - `placeId` - number - Place ID for sync operations. For preview_once, a Place ID alone must identify exactly one published Studio window.
+  - `instancePaths` - array<string> - For a single explicitly selected Studio connection. Use unique existing script paths, e.g. game.ServerScriptService.Main.
+  - `projectKey` - string - Registered project for a multi-target preview. Requires revision and targets.
+  - `revision` - integer - Project registry revision returned by manage_project.
+  - `targets` - array<object> - Registered targets only. Do not combine with a Studio selector, projectTarget or top-level instancePaths.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
+
+### `manage_sync.sync_once`
+
+Apply selected scripts once. Basic Studio to local, [PRO] local to Studio. The plan fixes direction and targets.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `planId` - string - Unexpired preview_once plan issued to this session.
+  - `itemIds` - array<string> - Only explicitly selected ready items from the preview.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+- Optional params:
+  - `sourceIntent` - object - Scope of an edit to a registered source. sync_once permits only mode and reuses the top-level selection. Script write_file requires mode, planId and itemIds together.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
 
 ### `manage_sync.status_current_place`
 
@@ -3027,8 +3115,8 @@ get sync status for the current connected place.
 - Param aliases: none
 - Required params: none
 - Optional params:
-  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
-  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.history`
@@ -3041,9 +3129,9 @@ get change history.
 - Param aliases: none
 - Required params: none
 - Optional params:
-  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
-  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
-  - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
+  - `placeId` - number - Place ID for sync operations. For preview_once, a Place ID alone must identify exactly one published Studio window.
   - `query` - object - Query parameters for history. Used by: history.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
@@ -3057,9 +3145,9 @@ get the effective version 2 sync policy and capabilities.
 - Param aliases: none
 - Required params: none
 - Optional params:
-  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
-  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
-  - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
+  - `placeId` - number - Place ID for sync operations. For preview_once, a Place ID alone must identify exactly one published Studio window.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.read_file`
@@ -3071,11 +3159,11 @@ read a synced file.
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params:
-  - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
+  - `placeId` - number - Place ID for sync operations. For preview_once, a Place ID alone must identify exactly one published Studio window.
   - `instancePath` - string - Instance path for file read/write. Used by: read_file, write_file.
 - Optional params:
-  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
-  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
   - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
@@ -3088,14 +3176,15 @@ write to a synced file.
 - Execution mode: `unspecified`
 - Param aliases: none
 - Required params:
-  - `placeId` - number - Place ID for sync operations. Used by: history, policy, read_file, write_file.
+  - `placeId` - number - Place ID for sync operations. For preview_once, a Place ID alone must identify exactly one published Studio window.
   - `instancePath` - string - Instance path for file read/write. Used by: read_file, write_file.
   - `content` - string - File content to write. Used by: write_file.
 - Optional params:
-  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
-  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
   - `artifact` - "value" - Select the existing ValueBase .value.json instead of the default artifact.
   - `resolutionIntent` - object - For an explicit simple Value edit, bind the requested value in content to the observed Studio value and local version. Requires artifact=value. Check status_current_place for confirmed results.
+  - `sourceIntent` - object - Scope of an edit to a registered source. sync_once permits only mode and reuses the top-level selection. Script write_file requires mode, planId and itemIds together.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ### `manage_sync.progress`
@@ -3108,8 +3197,8 @@ get real-time sync progress and bandwidth.
 - Param aliases: none
 - Required params: none
 - Optional params:
-  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targetAlias and placeId.
-  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. Takes precedence over placeId.
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
 
 ## Tool: `workspace_state`
@@ -3332,7 +3421,75 @@ quick access to recent errors only.
 
 ## Tool: `manage_settings`
 
-WEPPY settings management. Read or change whether Dashboard opens automatically when the MCP Server starts.
+WEPPY settings management. Read and update Dashboard startup, Studio routing, validation, recording, timeout, and logging preferences.
+
+### `manage_settings.get_workspace`
+
+Inspect active storage, the next Sync location, and workspace readiness. Never starts Sync.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params: none
+
+### `manage_settings.preview_workspace_change`
+
+Check a registered project folder, affected connections and outstanding changes. Never creates or moves files.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Registered project with a verified root folder.
+- Optional params: none
+
+### `manage_settings.request_workspace_change`
+
+Request local review to switch to a previously checked folder. All Sync and Play sessions must be idle.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `planId` - string - Unexpired plan from preview_workspace_change.
+  - `requestId` - string - Stable operation ID. Check progress with manage_project.request_status.
+- Optional params: none
+
+### `manage_settings.get_runtime_settings`
+
+Read effective and saved preferences, update revisions, and connected Studio choices.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params: none
+
+### `manage_settings.update_runtime_settings`
+
+Update only supplied preferences with revision, or change Studio routing with routingVersion. Never mix both.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `revision` - string - Current settings revision from get_runtime_settings. Required for saved preferences.
+  - `routingVersion` - string - Current Studio routing version from get_runtime_settings. Required for routing changes.
+  - `studioRoutingMode` - "recentPriority" | "pinned"
+  - `pinnedTargetClientId` - string - Exact connected clientId required in pinned mode.
+  - `LOG_LEVEL` - "debug" | "info" | "warn" | "error"
+  - `ENABLE_LOCAL_HISTORY` - boolean
+  - `ENABLE_LOCAL_STATISTICS` - boolean
+  - `ENABLE_CONTEXT_CAPTURE` - boolean
+  - `SCRIPT_WRITE_VALIDATION_ENABLED` - boolean
+  - `REQUEST_TIMEOUT` - integer - Request timeout in milliseconds.
 
 ### `manage_settings.get_dashboard_auto_open`
 
@@ -3359,7 +3516,7 @@ enable or disable Dashboard auto-open from the next MCP Server start.
 
 ## Tool: `manage_project`
 
-Optional WEPPY projects. Register Places and Local or Roblox targets with or without environments. Use list or status first. Never infer an environment from the file or publish state. Confirm protected changes in Studio or Dashboard and retry the identical request.
+Optional WEPPY projects. Register Places and Local or Roblox targets with or without environments. Use list or status first. Never infer an environment from the file or publish state. Review protected changes in Studio or Dashboard, then use request_status with the original requestId.
 
 ### `manage_project.list`
 
@@ -3387,7 +3544,7 @@ Inspect project configuration.
 
 ### `manage_project.list_targets`
 
-Find registered targets.
+Find targets matching every supplied filter. Omit environmentId for all or use null for unassigned only.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3403,7 +3560,7 @@ Find registered targets.
 
 ### `manage_project.status`
 
-Check actual connections and protection.
+Check matching connections and protection. Omit environmentId for all or use null for unassigned only.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3476,6 +3633,41 @@ Create a project without requiring environments.
   - `projectKey` - string - Stable key of the registered project.
   - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
   - `requestId` - string - Stable operation ID for an edit or retry.
+  - `storage` - object - Only for an explicitly requested new game project. Use {layout:"integrated",location:"child"|"current",folders?:[...]}. Omit for existing registration. Never recommend a conversion during discovery, everyday use, or folder selection.
+
+### `manage_project.preview_storage`
+
+Compare layout or mirror changes only at the user’s explicit request. Does not create files or activate changes.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `mode` - "integrated" | "mirror" - Explicitly requested conversion of the project or just its verified previous sync mirror.
+- Optional params:
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `location` - "child" | "current" - Project folder under the workspace or the current workspace itself.
+  - `movePlaceFiles` - boolean - Only with integrated child transfers. Include editing Place files if explicitly selected. Defaults to false. Close those documents and verify their identity first.
+
+### `manage_project.apply_storage`
+
+Request a verified layout transfer after explicit user intent. The project owner reviews scope in Dashboard. Check request_status before retrying.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `mode` - "integrated" | "mirror" - Explicitly requested conversion of the project or just its verified previous sync mirror.
+  - `planId` - string - Server preview for these exact source and destination identities.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+- Optional params:
+  - `location` - "child" | "current" - Project folder under the workspace or the current workspace itself.
+  - `movePlaceFiles` - boolean - Only with integrated child transfers. Include editing Place files if explicitly selected. Defaults to false. Close those documents and verify their identity first.
 
 ### `manage_project.update_project`
 
@@ -3519,13 +3711,14 @@ Add an optional environment with a write policy.
   - `name` - string - Display name of the project, Place or environment.
 - Optional params:
   - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
+  - `purpose` - "development" | "staging" | "production" | "custom" - Explicit environment purpose. Never infer it from a name, ID, policy, or path.
   - `policy` - "allow" | "confirm" | "protect"
   - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
   - `requestId` - string - Stable operation ID for an edit or retry.
 
 ### `manage_project.update_environment`
 
-Edit environment name or policy.
+Edit environment name or policy. An environment with no purpose may be assigned one explicit purpose.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3536,6 +3729,7 @@ Edit environment name or policy.
   - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
 - Optional params:
   - `name` - string - Display name of the project, Place or environment.
+  - `purpose` - "development" | "staging" | "production" | "custom" - Explicit environment purpose. Never infer it from a name, ID, policy, or path.
   - `policy` - "allow" | "confirm" | "protect"
   - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
   - `requestId` - string - Stable operation ID for an edit or retry.
@@ -3618,6 +3812,7 @@ Register a target using a connection, file or Roblox identity. Supply projectKey
   - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
   - `targetId` - string - Registered target ID.
   - `clientId` - string - Exact connected Studio client to register.
+  - `generation` - integer - Observed connection generation when selecting a client. Refresh the list after reconnecting.
   - `filePath` - string - Local .rbxl or .rbxlx file for this machine only.
   - `placeId` - integer - Published Roblox Place ID.
   - `universeId` - integer - Published Roblox universe ID.
@@ -3644,6 +3839,7 @@ Rebind a target or change its optional environment.
   - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
   - `type` - "local" | "roblox"
   - `clientId` - string - Exact connected Studio client to register.
+  - `generation` - integer - Observed connection generation when selecting a client. Refresh the list after reconnecting.
   - `filePath` - string - Local .rbxl or .rbxlx file for this machine only.
   - `placeId` - integer - Published Roblox Place ID.
   - `universeId` - integer - Published Roblox universe ID.
@@ -3696,6 +3892,244 @@ Explicitly save portable project settings to weppy.project.json.
 - Optional params:
   - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
   - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.configure_sources`
+
+Replace supplied complete sections. Review changed source mappings before activation. Never include personal paths in shared settings.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+- Optional params:
+  - `sources` - object - Supply the entire section of version 2 roots, placeSources, scripts and assets. Each script direction defaults to inherit. Use forward for Studio to local or reverse for local to Studio, subject to Sync policy.
+  - `development` - object - Development feature descriptors. Registration never executes Luau.
+  - `build` - object - Optional output directory only. No publishing or deployment.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+
+### `manage_project.request_status`
+
+Read progress and item results for a request from this AI session, including one-time Sync without a project. Never starts or retries work.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `requestId` - string - Stable operation ID for an edit or retry.
+- Optional params: none
+
+## Tool: `manage_sources`
+
+Inspect configured game sources, compare scripts and link shared asset snapshots. Requires a registered project. Use preview before changes.
+
+### `manage_sources.preview`
+
+Compare each registered local source with Studio Edit, or inspect asset and test connections.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `assetKey` - string - Optional configured asset key.
+  - `libraryId` - string - Local shared Asset Library item ID.
+  - `kind` - "script" | "asset" | "feature" - Return only the selected kind in preview or activity.
+  - `libraryScope` - "place" | "shared" - Inspect items stored offline in the selected integrated project library. Select a registered placeKey or targetId for place scope.
+  - `placeKey` - string - Stable project Place key for libraryScope place, including unpublished Places.
+  - `category` - "image" | "decal" | "audio" | "model" | "mesh" | "animation" | "video" - Optional library category for a scoped preview.
+
+### `manage_sources.activity`
+
+Read recent source activity.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `kind` - "script" | "asset" | "feature" - Return only the selected kind in preview or activity.
+
+### `manage_sources.check_publish`
+
+Scan a registered local Place for test markers and inspect a verified Studio Edit when available. Partial evidence only.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `targetId` - string - Explicit target in this project.
+- Optional params: none
+
+### `manage_sources.apply`
+
+Apply selected script changes via a verified connection.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+  - `sourceIntent` - object - Explicit scope of a reviewed registered script edit.
+
+### `manage_sources.adopt`
+
+Review a selected edit for adoption into the source only.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+  - `sourceIntent` - object - Explicit scope of a reviewed registered script edit.
+
+### `manage_sources.separate`
+
+Separate one reviewed script from shared placement.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+  - `sourceIntent` - object - Explicit scope of a reviewed registered script edit.
+
+### `manage_sources.restore`
+
+Recover a selected version after comparing current state.
+
+- Tier: `pro`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+  - `sourceIntent` - object - Explicit scope of a reviewed registered script edit.
+
+### `manage_sources.link_asset`
+
+Link a reviewed original to a shared library snapshot.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `assetKey` - string - Optional configured asset key.
+  - `libraryId` - string - Local shared Asset Library item ID.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+
+### `manage_sources.refresh_asset`
+
+Preserve the previous version and link a new asset snapshot.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `assetKey` - string - Optional configured asset key.
+  - `libraryId` - string - Local shared Asset Library item ID.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+
+### `manage_sources.unlink_asset`
+
+Disconnect a local binding without deleting files.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `assetKey` - string - Optional configured asset key.
+  - `libraryId` - string - Local shared Asset Library item ID.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+
+### `manage_sources.restore_asset`
+
+Request confirmation to restore reviewed bytes from the connected snapshot.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+- Optional params:
+  - `targetId` - string - Explicit target in this project.
+  - `assetKey` - string - Optional configured asset key.
+  - `libraryId` - string - Local shared Asset Library item ID.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+  - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
 
 ## Tool: `manage_community`
 

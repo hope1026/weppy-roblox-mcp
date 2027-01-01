@@ -4,10 +4,10 @@ The WEPPY Roblox Explorer VSCode extension reads the local sync mirror. It does 
 
 ## Data Source
 
-Explorer reads from:
+Explorer reads the selected Place under the [verified mirror root](sync-workflow.md#multi-place).
 
 ```text
-weppy-project-sync/place_<id>/explorer/
+<mirror-root>/place_<id>/explorer/
 ```
 
 It uses service `_tree.json` files plus adjacent synced script, props, and value files to render the tree and resolve file opens.
@@ -16,7 +16,7 @@ The Explorer tree source and the generated sourcemap have different roles: Explo
 
 ## What To Check
 
-- Confirm the active place ID before interpreting Explorer output.
+- Confirm the exact Place folder before interpreting Explorer output. A local Place ID of zero can match multiple documents.
 - If Explorer looks stale, verify sync status and whether the active sync root changed.
 - Collision suffixes such as `~1` are path identity, not display decoration.
 - File watch refresh depends on the mirrored files changing; plugin disconnection or play-mode suppression can make Explorer appear unchanged.

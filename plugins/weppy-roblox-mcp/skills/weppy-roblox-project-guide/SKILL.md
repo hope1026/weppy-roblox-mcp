@@ -1,6 +1,6 @@
 ---
 name: weppy-roblox-project-guide
-description: Use for Roblox technical direction, architecture, reliability, multiplayer state, networking, saves, performance and scaling. Also use when starting or extending a game, placing Luau modules, modeling groups or abilities, editing gameplay data, sharing code across Places or choosing how to author UI.
+description: Use for Roblox technical direction, architecture, reliability, multiplayer state, networking, saves, performance and scaling. Also use when starting or extending a game, choosing a project folder layout, placing Luau modules, modeling groups or abilities, editing gameplay data, sharing code across Places or choosing how to author UI.
 ---
 
 # WEPPY Roblox Project Guide
@@ -17,7 +17,7 @@ For a new game, first read [game direction](../weppy-roblox-game-design-guide/re
 
 Once the first playable feature is clear, briefly recommend a [Git workflow and staging plan](references/project-layout.md#git-and-staging) that fits the team and the risk to players. Explain the main reason and continue with the agreed work.
 
-For a new game, start with the [recommended project layout](references/project-layout.md#start-a-game). Use matching `game/` and `dev/` folders for scripts, upload sources, gameplay data and Place presets. Create or reuse the intended Studio Place. Existing games keep their established authoring sources, including Rojo projects with a build workflow.
+Offer a [project layout](references/project-layout.md#start-a-game) only when creating a project for a new game or when the creator asks for layout advice, reorganization or a move. Keep existing games in place, including on first registration. For current paths or a requested transfer, follow [Project folders](../weppy-roblox-mcp-guide/references/multi-studio-routing.md#project-folders).
 
 When the build includes a new HUD, use the [UI art choice](../weppy-roblox-game-presentation-guide/references/game-ui-patterns.md#choose-the-ui-art) while planning the first scene.
 

@@ -1,6 +1,6 @@
 ---
 name: weppy-roblox-mcp-guide
-description: Use for Roblox QA, bug reproduction and fixes, regression tests, reviewing playtest evidence and release risks, including offline checks. Also use for Studio control, MCP actions, multiple Studio targets, UI Studio, playtests, saved performance comparisons, published Roblox analytics, alerts, session and server logs, Test Adapters, Roblox chat and player-written text visible to others.
+description: Use for Roblox QA, bug reproduction and fixes, regression tests, reviewing playtest evidence and release risks, including offline checks. Also use for WEPPY project registration, folder locations and transfers, Studio control, MCP actions, multiple Studio targets, UI Studio, playtests, saved performance comparisons, published Roblox analytics, alerts, session and server logs, Test Adapters, Roblox chat and player-written text visible to others.
 ---
 
 # WEPPY Roblox MCP Guide
@@ -18,7 +18,7 @@ For a new game or advice about whether the gameplay works, [match the design req
 ## Workflow
 
 1. Check connection, tier, and connected Studio targets before mutating Studio. Use Basic-safe status actions first when available.
-2. For project registration, optional environments or multiple connected Studio targets, read `references/multi-studio-routing.md`, select one target, and keep its selector on related calls. For an existing model, keep the same `clientId` while comparing it in Studio, use the [Asset Library reference](../weppy-roblox-assets-guide/references/asset-library.md) if it needs importing, and finish a comparison-only request with your observations.
+2. For project registration, folders or environments, read [Project folders](references/multi-studio-routing.md#project-folders). For multiple connected Studios, [select one target](references/multi-studio-routing.md#existing-studio-selectors) and keep its selector on related calls. For an existing model, keep the same `clientId` while comparing it in Studio, use the [Asset Library reference](../weppy-roblox-assets-guide/references/asset-library.md) if it needs importing, and finish a comparison-only request with your observations.
 3. When creating, editing, or reviewing player-to-player chat or player-written text visible to others, read `references/chat-and-player-text.md` before designing or changing the feature.
 4. Choose the narrowest MCP action that matches the request. Read `references/mcp-actions.md` for exact action names, params, tier, route, and aliases.
 5. For UI work, consult `references/ui-studio.md` for optional planning/review and authorized creation/repair. Briefs and visual review are design aids, not approval gates. Keep observed facts, official platform guidance, and AI recommendations distinct. For world, character, and UI presentation choices, consider the available `weppy-roblox-game-presentation-guide`.

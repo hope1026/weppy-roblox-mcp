@@ -137,7 +137,9 @@ codex plugin marketplace add hope1026/weppy-roblox-mcp
 codex plugin add weppy-roblox-ai-toolkit@hope1026-roblox-mcp
 ```
 
-The one-line installer tries these steps automatically after registering MCP for Codex. Restart Codex after installation. If the CLI is missing, outdated or fails, the MCP registration stays in place. Use Plugin Directory to install WEPPY AI Agent Plugin manually. Browser setup only registers MCP. The Roblox project guide helps the agent locate the editable source in existing games and recommends matching `game/` and `dev/` folders for scripts, upload sources, gameplay data, and Place presets in new games.
+The one-line installer tries these steps automatically after registering MCP for Codex. Restart Codex after installation. If the CLI is missing, outdated or fails, the MCP registration stays in place. Use Plugin Directory to install WEPPY AI Agent Plugin manually. Browser setup only registers MCP.
+
+The Roblox project guide follows your existing folders and Studio or Git workflow. It offers layout options only when you start a project for a new game or ask for help organizing files. You can keep your current layout or group game sources, assets and Sync files in separate folders under `weppy-project/` or directly in your working folder.
 
 Antigravity:
 

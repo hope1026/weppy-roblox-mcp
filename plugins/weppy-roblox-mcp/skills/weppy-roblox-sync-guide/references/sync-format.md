@@ -1,11 +1,11 @@
 # Sync Format Reference
 
-WEPPY uses sync file format v2: nested directories where each instance owns its own directory.
+WEPPY uses nested directories for both v2 and v3 mirrors. New empty Places use v3. Keep existing v2 files in their current format. A folder change does not authorize a format conversion.
 
 ## Directory Shape
 
 ```text
-weppy-project-sync/
+<mirror-root>/
 └── place_<id>/
     ├── explorer/
     │   ├── Workspace/
@@ -29,7 +29,7 @@ weppy-project-sync/
 
 ## `_tree.json`
 
-`_tree.json` is stored per service root at `explorer/{ServiceName}/_tree.json`. It records `name`, `className`, `childCount`, `children`, and `syncedAt`. It does not store `siblingIndex` or session debug fields.
+`_tree.json` is stored per service root at `explorer/{ServiceName}/_tree.json`. It records the hierarchy. For v3, check `.sync-meta.json` for sync times. Only v2 trees carry `syncedAt`.
 
 ## Collision Encoding
 

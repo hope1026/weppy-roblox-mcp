@@ -1,6 +1,6 @@
 # Asset upload jobs
 
-Use a Pro upload job when the creator wants to review several originals together or resume a saved submission. Keep the same WEPPY project, `scope`, and `jobId`. For Place scope, pass the same explicit published `placeId`. Use Shared for project-wide reuse.
+Use a Pro upload job when the creator wants to review several originals together or resume a saved submission. Resume where the job was created, with the same project, [library selectors](asset-library.md#library-scope), `scope` and `jobId`. For Place scope, pass the same explicit published `placeId`. A local `placeKey` alone cannot authorize a Studio upload. Use Shared for project-wide reuse.
 
 ## Prepare and review
 
