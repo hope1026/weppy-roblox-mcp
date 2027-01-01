@@ -2,14 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.26.4] - 2027-01-01
 
+### ⚠️ BREAKING CHANGES
 
+- **Project edits no longer ask for approval** — Requested changes can run in any configured environment, including Production, when the target and sync direction allow them. Previous approval settings no longer apply. Pending approval requests are canceled without applying their edits. Existing files are preserved. Ask your assistant to retry any unfinished work and remove approval steps from custom integrations.
 
+### Features
 
+- **Prepare a separate Place for testing or release** — With Lune installed, check a Staging or Production copy with your configured test exclusions and environment values. WEPPY checks the copy before you use it and leaves the development Place intact. This step does not publish your game.
+- **Let your assistant recover interrupted sync** — Your assistant can diagnose a stalled connection, compare Studio with local files, and resume safe transfers. When edits conflict, WEPPY keeps both versions for comparison.
 
+### Bug Fixes
 
-
-
+- **Keep working after saving a Place** — WEPPY can verify a file that Studio replaced at the same path, including when the save log and the file timestamp differ slightly.
+- **Resume work across multiple Places** — WEPPY checks what reached each Studio window before retrying a shared script edit. A disconnected window no longer holds up other verified targets.
 
 ## [2.26.3] - 2027-01-01
 

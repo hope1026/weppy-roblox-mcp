@@ -3067,7 +3067,7 @@ read a managed upload by libraryAssetId and category or an API key operation by 
 
 ## Tool: `manage_sync`
 
-Compare and sync selected existing scripts once while Sync stays off. Basic: Studio to local. [PRO]: local to Studio, status, history, policy and synced file access.
+Diagnose and recover a Sync session, or compare and sync selected existing scripts once while Sync stays off. Basic: Studio to local. [PRO]: local to Studio, status, history, policy and synced file access.
 
 ### `manage_sync.preview_once`
 
@@ -3098,7 +3098,7 @@ Apply selected scripts once. Basic Studio to local, [PRO] local to Studio. The p
 - Execution mode: `mutating`
 - Param aliases: none
 - Required params:
-  - `planId` - string - Unexpired preview_once plan issued to this session.
+  - `planId` - string - Unexpired plan for the exact operation issued to this session.
   - `itemIds` - array<string> - Only explicitly selected ready items from the preview.
   - `requestId` - string - Stable request identifier. Keep for the same request.
 - Optional params:
@@ -3200,6 +3200,34 @@ get real-time sync progress and bandwidth.
   - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
   - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
   - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
+
+### `manage_sync.diagnose`
+
+Inspect one connected Studio session and its sync startup failure without writing. Return a scoped recovery plan.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params: none
+- Optional params:
+  - `clientId` - string - Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. For preview_once all supplied selectors must agree.
+  - `targetAlias` - string - Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, such as studio-1. For preview_once all supplied selectors must agree.
+  - `projectTarget` - ProjectTarget - Optional registered Studio target. Omit environmentId for all environments or pass null for unassigned only. All selectors must agree. Use manage_project to resolve first.
+
+### `manage_sync.recover`
+
+Recover only selected items from diagnose. Read request_status before retrying.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `planId` - string - Unexpired plan for the exact operation issued to this session.
+  - `itemIds` - array<string> - Only explicitly selected ready items from the preview.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+- Optional params: none
 
 ## Tool: `workspace_state`
 
@@ -3448,7 +3476,7 @@ Check a registered project folder, affected connections and outstanding changes.
 
 ### `manage_settings.request_workspace_change`
 
-Request local review to switch to a previously checked folder. All Sync and Play sessions must be idle.
+Switch to a previously checked folder. All Sync and Play sessions must be idle.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3516,7 +3544,42 @@ enable or disable Dashboard auto-open from the next MCP Server start.
 
 ## Tool: `manage_project`
 
-Optional WEPPY projects. Register Places and Local or Roblox targets with or without environments. Use list or status first. Never infer an environment from the file or publish state. Use request_status with the original requestId. If a conversation review is offered, present its scope and wait for the user decision. Otherwise ask the user to review in Studio or Dashboard.
+Optional WEPPY projects. Register Places and Local or Roblox targets with or without environments. Use list or status first. Never infer an environment from the file or publish state. Use request_status with the original requestId. Diagnose storage issues with preview_repair and recover the selected items with repair.
+
+### `manage_project.validate_environment`
+
+Check saved Place inputs, test controls and destination settings before preparing isolated environment copies. Requires Lune to inspect Roblox files. Returns a plan for ready items only.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `fromEnvironmentId` - string - Source environment or explicit null for unassigned local Places.
+  - `toEnvironmentId` - string - Registered Staging or Production destination. Preparing a copy never publishes it.
+  - `targets` - array<object> - Source and destination target IDs for the same logical Place. Reuse the identical list when preparing.
+- Optional params: none
+
+### `manage_project.prepare_environment`
+
+Prepare and recheck selected copies under the project build output. Preserve source Places and never publish. Reuse the same requestId to check an uncertain result.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `fromEnvironmentId` - string - Source environment or explicit null for unassigned local Places.
+  - `toEnvironmentId` - string - Registered Staging or Production destination. Preparing a copy never publishes it.
+  - `targets` - array<object> - Source and destination target IDs for the same logical Place. Reuse the identical list when preparing.
+  - `planId` - string - Server preview for these exact source and destination identities.
+  - `itemIds` - array<string> - Selected ready item IDs from the matching plan.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+- Optional params: none
 
 ### `manage_project.list`
 
@@ -3653,7 +3716,7 @@ Compare layout or mirror changes only at the user’s explicit request. Does not
 
 ### `manage_project.apply_storage`
 
-Request a verified layout transfer after explicit user intent. The project owner reviews scope in Dashboard. Check request_status before retrying.
+Request a verified layout transfer after explicit user intent. Check request_status before retrying.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3700,7 +3763,7 @@ Remove project registrations.
 
 ### `manage_project.create_environment`
 
-Omit policy for the default (confirm for production, allow otherwise). An existing registration retains its policy.
+Choose an environment name and optionally its purpose.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3711,14 +3774,13 @@ Omit policy for the default (confirm for production, allow otherwise). An existi
   - `name` - string - Display name of the project, Place or environment.
 - Optional params:
   - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
-  - `purpose` - "development" | "staging" | "production" | "custom" - Explicit environment purpose. Never infer it from a name, ID, policy, or path.
-  - `policy` - "allow" | "confirm" | "protect"
+  - `purpose` - "development" | "staging" | "production" | "custom" - Explicit environment purpose. Never infer it from a name, ID, or path.
   - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
   - `requestId` - string - Stable operation ID for an edit or retry.
 
 ### `manage_project.update_environment`
 
-Edit environment name or policy. An environment with no purpose may be assigned one explicit purpose.
+Edit the environment name. An environment with no purpose may be assigned one explicit purpose.
 
 - Tier: `basic`
 - Route: `internal`
@@ -3729,8 +3791,7 @@ Edit environment name or policy. An environment with no purpose may be assigned 
   - `environmentId` - string - Optional environment ID. Set null to clear an assignment or select only unassigned targets.
 - Optional params:
   - `name` - string - Display name of the project, Place or environment.
-  - `purpose` - "development" | "staging" | "production" | "custom" - Explicit environment purpose. Never infer it from a name, ID, policy, or path.
-  - `policy` - "allow" | "confirm" | "protect"
+  - `purpose` - "development" | "staging" | "production" | "custom" - Explicit environment purpose. Never infer it from a name, ID, or path.
   - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
   - `requestId` - string - Stable operation ID for an edit or retry.
 
@@ -3907,22 +3968,7 @@ Replace supplied complete sections. Review changed source mappings before activa
 - Optional params:
   - `sources` - object - Supply the entire section of version 2 roots, placeSources, scripts and assets. Each script direction defaults to inherit. Use forward for Studio to local or reverse for local to Studio, subject to Sync policy.
   - `development` - object - Development feature descriptors. Registration never executes Luau.
-  - `build` - object - Optional output directory only. No publishing or deployment.
-  - `requestId` - string - Stable operation ID for an edit or retry.
-
-### `manage_project.respond_to_request`
-
-Relay one explicit follow-up decision for an offered review in this conversation only. Never infer consent from the original request, quotes or other chats. Do not resend the edit. Check request_status for the result.
-
-- Tier: `basic`
-- Route: `internal`
-- Execution mode: `mutating`
-- Param aliases: none
-- Required params:
-  - `originalRequestId` - string - Original pending operation in this conversation. Use a distinct requestId for delivery.
-  - `reviewId` - string - Conversation review returned for this exact pending operation.
-  - `decision` - "approve" | "reject" - Relay only a clear decision from the user after presenting this review in the same conversation.
-- Optional params:
+  - `build` - object - Output directory and optional candidate {exclude:[{sourceTargetId,sha256,path,className}],values:[{path,value,environmentId? or targetId?,kind?}]}. Use instance path arrays and non-secret values only.
   - `requestId` - string - Stable operation ID for an edit or retry.
 
 ### `manage_project.request_status`
@@ -3936,6 +3982,37 @@ Read progress and item results for a request from this AI session, including one
 - Required params:
   - `requestId` - string - Stable operation ID for an edit or retry.
 - Optional params: none
+
+### `manage_project.preview_repair`
+
+Inspect project registration, storage and verified mirror recovery without writing. Return a scoped recovery plan.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+- Optional params:
+  - `targetId` - string - Registered target ID.
+
+### `manage_project.repair`
+
+Recover only selected items from preview_repair. Read request_status before retrying.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Stable key of the registered project.
+  - `revision` - integer - Latest registry revision returned by list or status. Refresh after edits.
+  - `planId` - string - Server preview for these exact source and destination identities.
+  - `itemIds` - array<string> - Selected ready item IDs from the matching plan.
+  - `requestId` - string - Stable operation ID for an edit or retry.
+- Optional params:
+  - `targetId` - string - Registered target ID.
 
 ## Tool: `manage_sources`
 
@@ -3992,7 +4069,7 @@ Scan a registered local Place for test markers and inspect a verified Studio Edi
 
 ### `manage_sources.edit_script`
 
-Edit one registered source after a full script preview. Select the intended placements of that file. Recheck Edit separately. For OFF use preview_once and sync_once.
+Edit one registered source after a full script preview. Select placements within one environment. Recover and verify the selected edits, or set localOnly to exclude Studio.
 
 - Tier: `pro`
 - Route: `internal`
@@ -4147,7 +4224,7 @@ Disconnect a local binding without deleting files.
 
 ### `manage_sources.restore_asset`
 
-Request confirmation to restore reviewed bytes from the connected snapshot.
+Restore selected bytes from the connected snapshot.
 
 - Tier: `basic`
 - Route: `internal`
@@ -4164,6 +4241,37 @@ Request confirmation to restore reviewed bytes from the connected snapshot.
   - `libraryId` - string - Local shared Asset Library item ID.
   - `requestId` - string - Stable request identifier. Keep for the same request.
   - `retryOf` - object - Explicit retry after a fresh preview, only for confirmed failed operations of this requester.
+
+### `manage_sources.preview_reconcile`
+
+Inspect saved document identity, pending script history and merge recovery without writing. Return a scoped recovery plan.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `readonly`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `targetId` - string - Explicit target in this project.
+- Optional params: none
+
+### `manage_sources.reconcile`
+
+Recover only selected items from preview_reconcile. Read request_status before retrying.
+
+- Tier: `basic`
+- Route: `internal`
+- Execution mode: `mutating`
+- Param aliases: none
+- Required params:
+  - `projectKey` - string - Project key from manage_project.
+  - `revision` - integer - Current project revision.
+  - `targetId` - string - Explicit target in this project.
+  - `planId` - string - Opaque preview ID for this operation.
+  - `itemIds` - array<string> - Only reviewed item IDs.
+  - `requestId` - string - Stable request identifier. Keep for the same request.
+- Optional params: none
 
 ## Tool: `manage_community`
 

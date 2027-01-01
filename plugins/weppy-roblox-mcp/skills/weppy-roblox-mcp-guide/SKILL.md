@@ -29,7 +29,7 @@ For a new game or advice about whether the gameplay works, [match the design req
 ## References
 
 - `references/mcp-actions.md`: generated MCP tool/action/parameter reference.
-- `references/multi-studio-routing.md`: optional project registration, environment protection and deterministic Studio selection.
+- `references/multi-studio-routing.md`: optional project registration, environment-specific work, recovery and deterministic Studio selection.
 - `references/ui-studio.md`: UI Studio design brief, create/update, preview, and Design Check loop.
 - `references/playtest.md`: playtest controls, automated test runner, logs, screenshot limits, and [read-only performance evidence](references/playtest.md#collect-performance-evidence).
 - `references/production-analytics.md`: published metrics and period comparisons, alerts, play sessions, servers, and logs.
