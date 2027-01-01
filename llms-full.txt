@@ -73,7 +73,11 @@ Optional WEPPY AI Agent Plugin:
 
 The shared plugin id is `weppy-roblox-ai-toolkit`. Claude Code, Codex, Antigravity, and Grok use the same **WEPPY AI Agent Plugin** Roblox workflow skill payload. Other supported AI apps connect through the **WEPPY MCP Server**.
 
-The shared skills cover project structure, Studio control, Sync, assets, natural environments, game feel, and game presentation. The project guide follows existing Studio or Git authoring conventions and recommends matching `game/` and `dev/` folders for scripts, upload sources, gameplay data, and Place presets in new games. Game presentation guidance helps agents choose a suitable world, character, and UI direction from a short request. It offers context-dependent suggestions for icon alignment, HUD readability, item tiers, stat comparisons, overlapping states, and image parts such as scalable frames. Existing project choices take priority; layouts, imagery, and visual reviews remain optional, and image-free designs are supported.
+The shared skills cover project structure, Studio control, Sync, assets, natural environments, game feel, and game presentation.
+
+The Roblox project guide follows your existing folders and Studio or Git workflow. It offers layout options only when you start a project for a new game or ask for help organizing files. You can keep your current layout or group game sources, assets and Sync files in separate folders under `weppy-project/` or directly in your working folder.
+
+Game presentation guidance helps agents choose a suitable world, character, and UI direction from a short request. It offers context-dependent suggestions for icon alignment, HUD readability, item tiers, stat comparisons, overlapping states, and image parts such as scalable frames. Existing project choices take priority; layouts, imagery, and visual reviews remain optional, and image-free designs are supported.
 
 - Claude Code:
 

@@ -1,20 +1,27 @@
 # Sync Workflow Reference
 
-WEPPY sync mirrors Roblox Studio content into local files under `weppy-project-sync`.
+Each Studio script has one editable local file. Follow its verified source rule in `game-source/` or the creator’s chosen folder. Unmapped scripts stay in the [verified Place mirror](#multi-place) with hierarchy, properties, values and pending changes. Preserve the creator’s layout. Never treat the entire mirror as disposable cache.
 
 ## Lifecycle
 
-1. Check the connected place with `manage_sync.status_current_place`.
-2. Read the effective version 2 policy and capabilities with `manage_sync.policy`.
-3. If Sync is Off, the user starts it from the Studio plugin while Studio is in edit mode. MCP and the Dashboard are read-only policy surfaces.
-4. Let incremental Studio changes flow to files according to the effective semantic scope direction.
-5. Let allowed local file changes become reverse pending changes according to the effective policy.
-6. Use Sync history, progress, and read/write actions for inspection and targeted edits.
-7. Stop Sync in the Studio plugin before changing project root or when Studio disconnects.
+1. Check the active document and selected connection. Confirm its environment independently of whether it is a local file or a Roblox Place. For Pro, inspect `manage_sync.status_current_place` and `manage_sync.policy`. For registered files, compare with `manage_sources.preview` using the current project key, revision and `kind: "script"`.
+2. For continuous Sync, read the plugin’s active `scriptSource` direction and apply mode. Registered rules can inherit or narrow that direction. A missing, ambiguous or blocked source requires review. Never substitute another folder, a duplicate file, or a different Studio.
+3. Use a single writer. For Studio → local, edit Studio and keep local files read-only. For local → Studio, edit the single verified file. With two-way Sync, reconcile both versions before switching sides. Let Sync handle transfer. Check the resulting Edit and file separately.
+4. Use **Sync → Changes and conflicts** for registered code, including the current version before applying or restoring an item. Find original-to-library links under **Assets** and test definitions under **Playtest**. The project settings define paths and destinations.
+5. A requested [working folder switch](../../weppy-roblox-mcp-guide/references/multi-studio-routing.md#project-folders) requires all Sync and Play sessions to be idle. Check every connected Studio and preserve unresolved work.
+
+## Selected one-time sync
+
+When Sync is Off, direct edits affect just the chosen location. For a requested transfer, use the standalone actions below. They work with or without project registration. The plugin’s existing full sync still runs its entire configured workflow once.
+
+1. Call `manage_sync.preview_once` for existing scripts in an idle Edit session. Pass `direction: "forward"` for Studio → local or `"reverse"` for local → Studio. Provide a single Studio selector with `instancePaths`, or the registered `projectKey`, `revision` and explicit `targets` with their own paths. Inspect the source, class, direction, consumers, exclusions and review reasons. Basic supports forward. Reverse and shared Studio deployment require Pro.
+2. Select only verified items from the unexpired comparison. Send `manage_sync.sync_once` with the original `planId`, selected `itemIds` and a stable `requestId`. Do not resend selectors or override direction. A selection allows at most 200 placements. Leave blocked, conflicting or uncertain items for review.
+3. For a shared file, confirm the full consumer list before changing it. Use `sourceIntent.mode` of `shared` only for an explicitly shared request. A single Studio choice does not authorize propagation. For a Place-specific change, review separation first.
+4. Check each result. If the response is lost, query `manage_project.request_status` in the same session with the original request ID before considering another action. A pending approval resumes when the user confirms it. A one-time run leaves Sync Off.
 
 ## Multiple local Places
 
-When local windows share Place ID zero, select the exact Studio with `clientId` or `targetAlias` on each `manage_sync` call. For file reads and writes also pass `placeId: 0`. Check the returned `syncRoot` in `status_current_place` before editing files. WEPPY keeps local registrations outside the game. Different files named Village can use `place_0_Village` and `place_0_Village_2`. The Studio Sync tab and Dashboard Sync details show the source file and working folder. An unverified name alone cannot identify either folder.
+When local windows share Place ID zero, select the exact Studio with `clientId` or `targetAlias` on each new `manage_sync` selection. For file reads and writes also pass `placeId: 0`. Check the returned `syncRoot` in `status_current_place` before editing files. WEPPY keeps local registrations outside the game. Different files named Village can use `place_0_Village` and `place_0_Village_2`. The Studio Sync tab and Dashboard Sync details show the source file and working folder. An unverified name alone cannot identify either folder.
 
 If the path is unavailable, continue Studio tasks that don't depend on a mirror. Use **Check again** in Sync. When offered, a creator can explicitly choose a new isolated folder. If the same active session later verifies an unregistered path without conflicting evidence, WEPPY retains that folder and its pending work. A read-only window cannot take ownership.
 
@@ -22,7 +29,7 @@ After Save As or a conflicting registration, stop Sync in that window, compare t
 
 ## Apply a Git change to an open Place
 
-Reuse the Edit window for the intended Place. If the project copies Git sources into the WEPPY mirror, use its existing procedure and check the effective direction for each affected scope. An edit to an existing script uses `scriptSource`; a new ModuleScript also needs `structure`. When Studio owns structure, create the Instance under the intended parent in Edit, then align its source through the allowed direction. When local structure changes are allowed, apply the creation through the mirror.
+Reuse the Edit window for the intended Place. Use the verified source file for each mapped script. Preserve an existing Git-to-mirror process only for unmapped scripts, and check the effective direction for each affected scope. An edit to an existing script uses `scriptSource`; a new ModuleScript also needs `structure`. When Studio owns structure, create the Instance under the intended parent in Edit, then align its source through the allowed direction. When local structure changes are allowed, apply the creation through the mirror.
 
 For manual application, open **Review Changes** in the Studio plugin and apply the intended paths. Use **Review Conflicts** if both sides changed the same resource. Inspect the path, class and source in the same Edit window before reporting that the change reached Studio.
 
@@ -42,7 +49,7 @@ Local file deletion does not remove a Studio instance by default. Applying local
 
 ## Detector And Project Root Recovery
 
-Reverse detection uses a snapshot scanner, not an OS watcher. If status shows an inactive or suspended detector after full sync, run the supported manual rescan or restart path before editing local files. Changing the Dashboard project root stops active sync and starts a fresh full sync in the new root; it does not move or delete the previous sync directory.
+Reverse detection uses a snapshot scanner. If status shows an inactive or suspended detector after full sync, use the supported manual rescan or restart path before editing local files. After a requested working folder switch, verify the next Sync location. Start a fresh full sync from the plugin only when requested and ready.
 
 ## Workflows And Semantic Scopes
 
@@ -76,4 +83,8 @@ We recommend using the same product release for the WEPPY MCP Server and Studio 
 
 ## Multi-Place
 
-The project sync root is `${resolvedProjectRoot}/weppy-project-sync`. Place data is isolated in `place_<id>/` directories. The runtime keeps one active project sync root, stores place metadata separately, and keeps up to five synced Places active in memory before older contexts are evicted.
+Use `manage_settings.get_workspace` to check `projectSyncRoot`, the expected mirror root. Confirm the selected Studio's running Sync and its actual path before treating `actualSyncRoot` as active. A last-used folder or `nextProjectRoot` alone cannot identify an active mirror. Check the exact `place_*` directory, especially for [local files with ID zero](#multiple-local-places).
+
+Existing games normally use `weppy-project-sync/`. When the workspace reports `previous_mirror` as the location reason, keep using the verified project mirror in local app data. Its path can differ from the library and history folders. If `mirrorError`, a mismatch or conflicting ownership prevents verification, hold the affected writes and explain the reported paths. Never copy changes into a second folder.
+
+For projects already using the integrated layout, the mirror belongs in `sync/` under the project folder. Connecting with Sync Off can leave that directory absent. A recent Place record does not establish a full sync.

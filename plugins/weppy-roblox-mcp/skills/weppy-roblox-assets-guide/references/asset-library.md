@@ -2,12 +2,12 @@
 
 Use Asset Library for local, inspectable asset round-trips.
 
-1. Choose `scope="place"` unless the user explicitly needs a shared asset.
+1. Choose `scope="place"` unless the user explicitly needs a shared asset. Verify the [library scope](#library-scope) and select the exact Studio with `clientId` for Studio work.
 2. Export a selection or Studio path with `manage_assets.export_selection_rbxm` or `manage_assets.export_path_rbxm`.
 3. Use `manage_assets.review_model` before registration when model structure or bounds matter.
 4. Use `manage_assets.generate_thumbnail` for an existing Asset Library RBXM item. For [supported clips](#animation-clips) and ParticleEmitter or Trail presets, look for a short moving preview in the item details.
 5. Use `manage_assets.import_rbxm` to place the reviewed item back into Studio.
-6. Verify `assetLibraryAssetId`, scope, Place ID, source path, and imported Studio path.
+6. Verify `assetLibraryAssetId`, scope, intended Place, source path and imported Studio path.
 
 `manage_open_cloud_assets.upload` automatically copies its local source into the selected Asset Library scope and records the Roblox upload lifecycle on that item. For an existing ID, follow the [API key workflow](open-cloud-upload.md#api-key-uploads) to link the source without uploading again or to update the asset when explicitly requested.
 
@@ -21,6 +21,14 @@ Keep the editable rig and [motion source](../../weppy-roblox-game-feel-guide/ref
 
 ## Library scope
 
-The Dashboard lists these local Asset Library items. It does not query the complete Roblox inventory for a user or group.
+Use the location reported by `manage_settings.get_workspace`. Existing games keep their libraries and IDs. In an integrated project the default library is `asset-library/`, separate from Sync. Use its `projectKey` and the registered `placeKey` or matching `targetId` for Place scope. A filename or Place ID of zero cannot distinguish local files. If the selection disappears or no longer matches, stop and verify it again.
 
-Local Asset Library deletion removes only the Asset Library-owned local item. It never means remote Roblox asset deletion.
+For an integrated library, call `manage_sources.preview` with `projectKey`, current `revision`, `kind: "asset"` and `libraryScope: "place"` with a Place selector, or `libraryScope: "shared"` without a `placeKey`. This works with Sync Off. Omit `libraryScope` to inspect configured game sources. A shared listing can include one item still stored under a Place. Use the item's returned scope, ID and version.
+
+On a new checkout with `sourceReviewRequired`, specify `libraryScope` to browse stored items. The `source_review_required` warning means that adoption and usage are unverified. Do not confirm shared source rules on the user's behalf. Keep edits, uploads and Studio actions on hold until those rules are reviewed.
+
+When the creator chooses a library version for the game, review the exact targets and hash. Read `manage_project.get` first. Send the complete `sources` section with its current revision to `manage_project.configure_sources`, preserving other rules. The asset rule uses `key`, `category`, `targets` and a `libraryRef` containing `scope`, `libraryId`, `sha256` and, for Place storage, `placeKey`. Omit `root` and `path` on that rule. If the chosen version is missing, hold the change. Do not substitute the latest file.
+
+Report storage, selection for the game, observed usage, Roblox ID and permissions separately. A stored candidate may already be in use. Missing scans or failed lookups leave usage or permissions unknown. Only report a denial when confirmed. Choosing or sharing a local version neither uploads it nor grants Roblox access.
+
+The Dashboard lists local items. Removing a game reference keeps the library item and its ID. Deleting a local item does not delete the Roblox asset.

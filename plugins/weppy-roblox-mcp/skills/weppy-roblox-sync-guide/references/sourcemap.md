@@ -1,10 +1,9 @@
 # WEPPY Sourcemap Reference
 
-WEPPY writes a Rojo-style sourcemap for `luau-lsp`.
+WEPPY writes a Rojo-style sourcemap for `luau-lsp`. Resolve paths from the [verified mirror root](sync-workflow.md#multi-place).
 
-- Canonical per-Place file: `weppy-project-sync/place_<id>/sourcemap.json`
-- Active-Place representative: `weppy-project-sync/sourcemap.json`
-- `filePaths` are relative to `weppy-project-sync` and currently point to script files.
-- A full sync refreshes the Place sourcemap; changing the active Place refreshes the representative root file.
+- A completed full sync refreshes `place_<id>/sourcemap.json`. For a local Place, use its verified folder name.
+- `<mirror-root>/sourcemap.json` represents one Place. In the usual `weppy-project-sync/` layout it follows active Place changes. In the integrated layout it changes after a full sync. Reconnecting with Sync Off or transferring a single script does not refresh it.
+- `filePaths` are relative to the mirror root and point to script files.
 
-Use the Place file when a tool or editor must remain pinned to one Place. Use the root file only when following the current active Place is intended. Sourcemap output supports language tooling; Roblox Explorer still reads `_tree.json` and adjacent mirror files for its tree.
+Use the Place file to pin an editor to one Place. Check which Place the root file represents before relying on it. Roblox Explorer reads `_tree.json` and adjacent mirror files for its tree.

@@ -13,7 +13,7 @@ When a creator uses this method for the first time or Studio reports a missing s
 3. In the same settings window, open **MCP Permissions → Publish & manage assets** and enable **asset:read** and **asset:write**.
 4. Under **Open Cloud upload directories** (or **Upload folders**), select **Add directory**, choose the folder containing the original file, and click **Save**.
 
-For assets managed in Asset Library, approve the current Place's `assets` root once for all of its categories. For shared assets, approve the `shared-assets` root. The Dashboard upload window shows the exact folder with a copy button and selects the registered original by default. When uploading with the WEPPY tool, use the actual path of the registered original after Rescan. For an external original, ask the creator to approve the folder that contains it. [Asset Library folders](asset-library.md)
+Use the approval folder shown for the selected original in the Dashboard upload window. Existing libraries use the Place's `assets` or project `shared-assets` folder. For an integrated library, approve only the folder needed by that item. Keep other Place files private even when one item is shared. For an external original, approve its containing folder. Verify the registered original's actual path after Rescan. [Asset Library folders](asset-library.md#library-scope)
 
 Explain the editor action needed for the specific connection, scope, or folder error. WEPPY connects to the enabled Studio using the user's Roblox login. Keep the original in a folder the user approved. Continue once the user has finished the required setup. [Enable the Studio connection](https://create.roblox.com/docs/studio/mcp#enable-the-mcp-server-in-studio) · [Grant asset permissions and approve folders](https://create.roblox.com/docs/studio/mcp-open-cloud#manage-permissions)
 
@@ -29,7 +29,7 @@ Use MP4 or MOV, at most 5 minutes and 4096 × 2160 pixels. Roblox requires uploa
 
 ## API key uploads
 
-1. Choose `scope="place"` for the current game or `scope="shared"` for project-wide reuse. Place scope uses the current runtime Place ID unless `placeId` is provided and fails before upload when no Place is available.
+1. Choose `scope="place"` for one Place or `scope="shared"` for project-wide reuse. For Place scope verify the exact Place. In an integrated project, use the [library selectors](asset-library.md#library-scope) and keep them consistent through status checks.
 2. Call `manage_open_cloud_assets.preflight` to check the upload toggle, credential authentication, Assets Read/Write, Creator target, and optional file readiness without uploading.
 3. Call `manage_open_cloud_assets.credential_status` only when credential profile metadata is also needed, without exposing the raw API key.
 4. Call `manage_open_cloud_assets.capabilities` and confirm the file extension and category pair.

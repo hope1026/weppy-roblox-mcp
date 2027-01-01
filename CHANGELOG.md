@@ -7,6 +7,21 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.26.0] - 2027-01-01
+
+### Features
+
+- **Choose one source file per script** — Ask your AI assistant to connect a shared file to several Places or keep a script specific to one Place. Existing games can keep their folders and Sync settings without registering a project.
+- **Sync just the scripts you select** — In Edit mode with Sync off, compare Studio and local files and apply a selection once. Basic supports Studio to local. Sending local changes to Studio requires Pro and a policy that allows that direction.
+- **Organize new projects in one folder** — Choose the optional `weppy-project/` layout for code, shared and Place-specific assets, and environment files. Review existing files and pending edits before moving a project. Changing the working folder alone leaves your files in place.
+- **Share selected playtest settings** — Keep selected profiles and external test definitions in `weppy.project.json`. Review older settings before merging them. Personal profiles, credentials and permissions stay local.
+- **Review changes before publishing** — Ask your assistant to check the copy you intend to publish for test modules and references. Remove test-only code and controls from that copy and test without the plugin. Production changes require approval by default. Publishing to Roblox remains a separate step.
+
+### Update guidance
+
+Update the MCP server and Studio plugin together. Save your work and restart Studio. To change working folders, stop Play and Sync in all Studio windows first. Use Project Settings to manage file connections and Sync to review changes and recovery options.
+
 ## [2.25.2] - 2026-12-31
 
 ### Added
