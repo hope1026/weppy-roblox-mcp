@@ -8,6 +8,14 @@ All notable changes to this project will be documented in this file.
 
 
 
+
+## [2.26.1] - 2027-01-01
+
+### Bug Fixes
+
+- **Move an existing workspace into `weppy-project/`** — When you choose the integrated folder in Dashboard, WEPPY shows what it will transfer if the workspace already has Sync files or tool records. Confirm the transfer to start using the new location while keeping the original files as a recovery copy.
+- **Create a project after using MCP tools** — Empty folders created for local tool records no longer block project creation. After transferring existing records, open **Tool usage** to view history and statistics that are not tied to a Place.
+
 ## [2.26.0] - 2027-01-01
 
 ### Features
