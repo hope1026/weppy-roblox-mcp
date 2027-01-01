@@ -169,7 +169,8 @@ Existing games keep their folders and Sync settings. Each Studio script has one 
 - Content Changes and Structure Changes application modes are shown separately from scope direction. Local file deletion does not delete a Studio instance by default; applying a deletion to Studio requires an additional opt-in and is separate from UI Studio history cleanup.
 - **Review Changes** lists local edits waiting for manual application. **Review Conflicts** lists files changed differently in Studio and locally; compare both versions before choosing one.
 - Studio Folder Sync watches changes between a Place and its local folder. Source Mapping links each registered script to one editable file. With Pro, Project Source Apply can send a requested change to the selected Studio windows even when folder sync is off.
-- New Production environments ask on the first edit. Other new environments allow ordinary edits by default. Your saved policy takes precedence. In supported AI chats, you can approve or reject the pending change by replying to its summary.
+- Environments group Places, settings and test controls. Edit the selected targets directly. If Sync stalls, your AI can check the connection, repair project and script mappings, and verify which changes reached Studio.
+- Prepare separate Staging or Production copies from saved Place files. Inspect the excluded test code, warnings and results before publishing.
 - With Sync Off, compare selected scripts and save them from Studio to local files once. This works on Basic without registering a project. Pro adds local-to-Studio transfers, bidirectional Sync, history and support for up to five Places.
 - The WEPPY MCP Server and WEPPY Roblox Studio Plugin must come from the same release. Update both together, then restart Roblox Studio before reconnecting if their versions do not match.
 

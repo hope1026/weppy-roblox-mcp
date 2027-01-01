@@ -15,8 +15,20 @@ Each Studio script has one editable local file. Follow its verified source rule 
 Studio Folder Sync watches a Place and its local folder. Source Mapping selects the one editable file for each script. Project Source Apply records whether a change reached the intended Studio Edit. A creator can request a feature change without enabling folder sync.
 
 1. For an existing registered script, use a full `manage_sources.preview` with `kind: "script"` and no target filter. Match the file and its consumers, compare the current source, and check the permitted direction. Preserve unrelated changes. On Pro, use `manage_sources.edit_script` with the project key, revision, plan ID, selected item IDs for one file, full replacement `source`, stable request ID and `sourceIntent.mode` of `place` or `shared`. Only edit a shared file for a shared change. For a local-only request set `localOnly: true` before writing and stop after verification. Never bypass a hold by editing the file a second way.
-2. For each requested placement, check the actual transfer state. When active, verify the automatic result first. If a transfer is still needed, take a fresh preview and use `manage_sources.apply` for eligible items. When Off, use the one-time procedure below with `reverse`. Keep different environments, policies and shared versus individual selections in separate requests. A disconnected or waiting Place does not prevent independent work in another Place.
-3. An enabled but idle connection is waiting. Read the reported reason, resolve a pending review or reconnect, then compare again. Do not use the Off flow for a paused, waiting or unknown session. Wait through Play and compare again in Edit. Follow [request review](../../weppy-roblox-mcp-guide/references/multi-studio-routing.md#review-a-pending-request) if asked. Report the file, Edit and saved Place results separately.
+2. For each requested placement, check the actual transfer state. When active, verify the automatic result first. If a transfer is still needed, take a fresh preview and use `manage_sources.apply` for eligible items. When Off, use the one-time procedure below with `reverse`. Keep different environments, transfer directions and shared versus individual selections in separate requests. A disconnected or waiting Place does not prevent independent work in another Place.
+3. When Sync is enabled but waiting or failed, [recover the transfer](#recover-a-failed-transfer). Wait through Play and compare again in Edit. Report the file, Edit and saved Place results separately.
+
+## Recover a failed transfer
+
+During an edit or recovery request, diagnose and repair the affected scope directly. Stop after inspection for a read-only request.
+
+- **Sync failed to start or resume.** Use `manage_sync.diagnose` with one `clientId` or `targetAlias`, including for an unregistered game. Check the stage, cause, actual session and available actions. For a ready plan use `manage_sync.recover`. Keep the selected Sync mode and direction. Respect an explicit stop.
+- **Registration or storage changed.** Use `manage_project.preview_repair` with `projectKey`, `revision` and the affected `targetId`. Omit `targetId` only for a whole-project location check. Use `manage_project.repair` for the selected repair.
+- **A saved or reopened Place has stale script history.** Use `manage_sources.preview_reconcile` and `manage_sources.reconcile` with the project, latest revision and target. Recheck the actual document after a connection change.
+
+For each matching recovery action supply the unexpired `planId`, selected `itemIds` and a stable `requestId`. Repeat project scope for project and source repairs. Recompare when inputs or connections change. Read `manage_project.request_status` before retrying an uncertain operation. Never replay completed or unverified writes. For a confirmed failed write use a new ID plus `retryOf` referencing the failed request and its `operationIds`.
+
+Refresh the source comparison and apply only outstanding changes. WEPPY can apply an eligible script directly while folder Sync is unavailable. Keep OFF-only transfers separate. Verify each resulting script in Studio and on disk. If a conflict persists, preserve both versions and identify the unresolved choice.
 
 ## Selected one-time sync
 
@@ -25,13 +37,13 @@ When Sync is Off, direct edits affect just the chosen location. For a requested 
 1. Call `manage_sync.preview_once` for existing scripts in an idle Edit session. Pass `direction: "forward"` for Studio → local or `"reverse"` for local → Studio. Provide a single Studio selector with `instancePaths`, or the registered `projectKey`, `revision` and explicit `targets` with their own paths. Inspect the source, class, direction, consumers, exclusions and review reasons. Basic supports forward. Reverse and shared Studio deployment require Pro.
 2. Select only verified items from the unexpired comparison. Send `manage_sync.sync_once` with the original `planId`, selected `itemIds` and a stable `requestId`. Do not resend selectors or override direction. A selection allows at most 200 placements. Leave blocked, conflicting or uncertain items for review.
 3. For a shared file, confirm the full consumer list before changing it. Send `sourceIntent.mode` of `shared` in either direction for an explicitly shared request. For `reverse` choose only the intended destinations. For `forward` verify every consumer before changing the common file. A single Studio choice does not authorize propagation. For a Place-specific change, review separation first.
-4. Check each result. If the response is lost, query `manage_project.request_status` in the same session with the original request ID before considering another action. A pending approval resumes when the user confirms it. A one-time run leaves Sync Off.
+4. Check each result. If the response is lost, query `manage_project.request_status` in the same session with the original request ID before considering another action. A one-time run leaves Sync Off.
 
 ## Multiple local Places
 
 When local windows share Place ID zero, select the exact Studio with `clientId` or `targetAlias` on each new `manage_sync` selection. For file reads and writes also pass `placeId: 0`. Check the returned `syncRoot` in `status_current_place` before editing files. WEPPY keeps local registrations outside the game. Different files named Village can use `place_0_Village` and `place_0_Village_2`. The Studio Sync tab and Dashboard Sync details show the source file and working folder. An unverified name alone cannot identify either folder.
 
-If the path is unavailable, continue Studio tasks that don't depend on a mirror. Use **Check again** in Sync. When offered, a creator can explicitly choose a new isolated folder. If the same active session later verifies an unregistered path without conflicting evidence, WEPPY retains that folder and its pending work. A read-only window cannot take ownership.
+If the path is unavailable, continue Studio tasks that don't depend on a mirror. Use [Sync recovery](#recover-a-failed-transfer) for the affected target. When offered, a creator can explicitly choose a new isolated folder. If the same active session later verifies an unregistered path without conflicting evidence, WEPPY retains that folder and its pending work. A read-only window cannot take ownership.
 
 After Save As or a conflicting registration, stop Sync in that window, compare the candidates and choose a folder before restarting. Review pending changes before applying them. Leave other folders intact. A move or rename can require confirmation. Avoid changing the project root while local Sync is active.
 
