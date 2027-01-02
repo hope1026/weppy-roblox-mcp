@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+
+## [2.26.5] - 2027-01-02
+
+### Bug Fixes
+
+- **Preserve Windows script line endings** — WEPPY verifies CRLF scripts when Studio reads them as LF. Full Resync keeps the original local line endings when the two scripts have the same content.
+- **Keep syncing when you register an existing source** — When a registered source differs from an older Sync copy, WEPPY keeps both versions for review and continues syncing unrelated scripts.
+- **Recover Sync after saving a registered Place** — After you save to the same path, WEPPY can verify completed one-time script edits against the saved Place and resume working with it.
+- **Finish reviewing local deletions before Sync starts** — Apply or skip the deletion and Sync waits for the result. An automatic-deletion choice applies to future changes. Missing Workspace settings files are restored from Studio.
+- **Resume Sync after Playtest** — The Studio plugin can resume an existing Sync session when you return to Edit mode with your AI tool disconnected.
+
 ## [2.26.4] - 2027-01-01
 
 ### ⚠️ BREAKING CHANGES
